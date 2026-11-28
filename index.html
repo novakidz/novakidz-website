@@ -140,6 +140,21 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:4px solid var(-
   .lang button{padding:7px 12px}
   #mute{width:42px;height:42px}
 }
+
+
+/* Step 3: clear, consistent feedback when links and controls are used */
+.soc,.btn,.tab,.lang button,#mute,.latest-preview{
+  transition:filter .15s ease,box-shadow .15s ease;
+}
+@media(hover:hover){
+  .soc:hover,.btn:hover,.tab:hover,.lang button:hover,#mute:hover,.latest-preview:hover{
+    filter:brightness(1.07);
+  }
+}
+.soc:active,.btn:active,.tab:active,.lang button:active,#mute:active,.latest-preview:active{
+  filter:brightness(.94);
+}
+
 </style>
 </head>
 <body>
