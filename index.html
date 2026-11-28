@@ -155,6 +155,21 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:4px solid var(-
   filter:brightness(.94);
 }
 
+
+
+/* Step 4: make the learning and video cards feel responsive to interaction */
+.tile:not(.soon),.vt,.lt{
+  transition:filter .15s ease,box-shadow .15s ease;
+}
+@media(hover:hover){
+  .tile:not(.soon):hover,.vt:hover,.lt:hover{
+    filter:brightness(1.08);
+  }
+}
+.tile:not(.soon):active,.vt:active,.lt:active{
+  filter:brightness(.94);
+}
+
 </style>
 </head>
 <body>
