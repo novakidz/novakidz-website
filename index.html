@@ -170,6 +170,15 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:4px solid var(-
   filter:brightness(.94);
 }
 
+
+
+/* Step 5: respect visitors who prefer reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .soc,.btn,.tab,.lang button,#mute,.latest-preview,.tile,.vt,.lt{
+    transition:none!important;
+  }
+}
+
 </style>
 </head>
 <body>
