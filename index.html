@@ -299,7 +299,7 @@ document.querySelectorAll(".soon").forEach(function(t){t.addEventListener("click
 $("#nx").onclick=function(){$("#news").hidden=true};
 function say(t){if(muted||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=["en-US","ar-SA","id-ID"][LANG||0];u.rate=.55;u.pitch=1.3;setTimeout(function(){speechSynthesis.resume();speechSynthesis.speak(u)},80)}catch(e){}}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-var LN="ay,bee,see,dee,ee,eff,jee,aitch,eye,jay,kay,el,em,en,oh,pee,cue,ar,ess,tee,you,vee,double you,ex,why,zee".split(","),W="apple,ball,cat,dog,elephant,fish,grapes,hat,ice cream,juice,key,lion,moon,nose,orange,pizza,queen,rainbow,sun,tree,umbrella,violin,whale,xylophone,yellow,zebra".split(","),
+var LN="ah,bee,see,dee,ee,eff,jee,aitch,eye,jay,kay,el,em,en,oh,pee,cue,ar,ess,tee,you,vee,double you,ex,why,zee".split(","),W="apple,ball,cat,dog,elephant,fish,grapes,hat,ice cream,juice,key,lion,moon,nose,orange,pizza,queen,rainbow,sun,tree,umbrella,violin,whale,xylophone,yellow,zebra".split(","),
 WE="🍎,⚽,🐱,🐶,🐘,🐟,🍇,🎩,🍦,🧃,🔑,🦁,🌙,👃,🍊,🍕,👑,🌈,☀️,🌳,☂️,🎻,🐳,🎶,💛,🦓".split(","),
 NU="one,two,three,four,five,six,seven,eight,nine,ten".split(","),
 CO=[["red","#e5273a"],["orange","#ff7a00"],["yellow","#ffc400"],["green","#4fb80a"],["blue","#0a8fd6"],["purple","#7a4fd0"],["pink","#f0307f"],["brown","#8b5a2b"]],
