@@ -294,6 +294,15 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
   .soc,.lang button,#mute{transition:none!important}
 }
 
+
+/* Tap-to-play YouTube Shorts player */
+.vt{border:0;cursor:pointer;font-family:inherit}
+.latest-preview{width:min(100%,430px);font:inherit;cursor:pointer}
+.player-modal{z-index:20;flex-direction:column;gap:12px}
+.player-shell{position:relative;width:min(90vw,405px);max-height:82vh;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 16px 48px #0008}
+.player-shell iframe{display:block;width:100%;height:100%;border:0}
+.player-close{align-self:center;border:1px solid #ffffff55;border-radius:99px;padding:10px 20px;background:#fff;color:#17274f;font:600 16px Nunito,sans-serif;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -317,11 +326,11 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <div class="stage"><img id="star" class="star" src="/assets/nova-mascot.png" alt="Smiling yellow star mascot. Tap me!"></div>
 <div class="txt">
 <p>Let’s learn the ABCs together. Tap the star!</p>
-<a class="latest-preview" id="latest-preview" data-gate href="https://www.youtube.com/@novakidz55/videos" target="_blank" rel="noopener" aria-label="Watch the latest NovaKidz video" hidden>
+<button type="button" class="latest-preview" id="latest-preview" aria-label="Play the latest NovaKidz video" hidden>
 <img id="latest-thumb" src="" alt="" loading="lazy">
 <span class="latest-play" aria-hidden="true"></span>
 <span class="latest-copy"><strong>Newest video</strong><span id="latest-title">Loading latest video…</span></span>
-</a>
+</button>
 <a class="btn" data-gate href="https://youtube.com/@novakidz55?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe</a>
 </div>
 </div>
@@ -330,22 +339,22 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <section aria-labelledby="ov">
 <h2 id="ov">Our videos</h2>
 <div class="vids">
-<a class="vt" href="https://youtube.com/shorts/HaY1uXuNO5U" target="_blank" rel="noopener" aria-label="Watch video 1">
+<button class="vt" type="button" data-video-id="HaY1uXuNO5U" aria-label="Play video 1">
 <img src="https://i.ytimg.com/vi/HaY1uXuNO5U/hqdefault.jpg" alt="" loading="lazy">
 <span><i aria-hidden="true"></i>Watch</span>
-</a>
-<a class="vt" href="https://youtube.com/shorts/PgXBaqkRZ9g" target="_blank" rel="noopener" aria-label="Watch video 2">
+</button>
+<button class="vt" type="button" data-video-id="PgXBaqkRZ9g" aria-label="Play video 2">
 <img src="https://i.ytimg.com/vi/PgXBaqkRZ9g/hqdefault.jpg" alt="" loading="lazy">
 <span><i aria-hidden="true"></i>Watch</span>
-</a>
-<a class="vt" href="https://youtube.com/shorts/iJjdtPcCEAU" target="_blank" rel="noopener" aria-label="Watch video 3">
+</button>
+<button class="vt" type="button" data-video-id="iJjdtPcCEAU" aria-label="Play video 3">
 <img src="https://i.ytimg.com/vi/iJjdtPcCEAU/hqdefault.jpg" alt="" loading="lazy">
 <span><i aria-hidden="true"></i>Watch</span>
-</a>
-<a class="vt" href="https://youtube.com/shorts/nTKZnHfiEN8" target="_blank" rel="noopener" aria-label="Watch video 4">
+</button>
+<button class="vt" type="button" data-video-id="nTKZnHfiEN8" aria-label="Play video 4">
 <img src="https://i.ytimg.com/vi/nTKZnHfiEN8/hqdefault.jpg" alt="" loading="lazy">
 <span><i aria-hidden="true"></i>Watch</span>
-</a>
+</button>
 </div>
 </section>
 
@@ -383,6 +392,12 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 </main>
 
 <div id="news" class="news" role="status" hidden><p>Coming soon! Grown-ups, get news when it’s ready.</p><a class="btn g" data-gate href="https://whatsapp.com/channel/0029Vb967WS1t90jUahJsg35" target="_blank" rel="noopener">WhatsApp</a><button class="x" id="nx" aria-label="Close">×</button></div>
+
+<div id="video-player" class="modal player-modal" role="dialog" aria-modal="true" aria-label="Nova Kidz video player" hidden>
+  <div class="player-shell"><iframe id="video-frame" title="Nova Kidz YouTube video" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <button id="video-close" class="player-close" type="button">Close video ✕</button>
+</div>
+
 <footer>© 2026 Nova Kidz. Learn. Play. Grow.</footer>
 
 <div id="gate" class="modal" role="dialog" aria-modal="true" aria-labelledby="gq" hidden>
@@ -472,6 +487,25 @@ try{localStorage.setItem("nk",n)}catch(e){}}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(+b.dataset.l)}});
 setLang(LANG);
 
+
+/* User-initiated embedded playback: one YouTube player at a time. */
+(function videoPlayback(){
+  var modal=document.getElementById("video-player"),frame=document.getElementById("video-frame"),close=document.getElementById("video-close"),latest=document.getElementById("latest-preview");
+  if(!modal||!frame||!close)return;
+  function play(id){
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id||""))return;
+    frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
+    modal.hidden=false;document.body.style.overflow="hidden";close.focus();
+  }
+  function stop(){modal.hidden=true;frame.src="about:blank";document.body.style.overflow="";}
+  document.querySelectorAll(".vt[data-video-id]").forEach(function(button){button.addEventListener("click",function(){play(button.dataset.videoId)})});
+  if(latest)latest.addEventListener("click",function(){play(latest.dataset.videoId)});
+  close.addEventListener("click",stop);
+  modal.addEventListener("click",function(event){if(event.target===modal)stop()});
+  document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!modal.hidden)stop()});
+  window.novaKidzPlayVideo=play;
+})();
+
 (function loadLatestVideo(){
   var card=document.getElementById("latest-preview");
   if(!card)return;
@@ -484,8 +518,8 @@ setLang(LANG);
       image.src=v.thumbnail;
       image.alt=v.title;
       title.textContent=v.title;
-      card.href=v.url;
-      card.setAttribute("aria-label","Watch latest video: "+v.title);
+      card.dataset.videoId=v.videoId;
+      card.setAttribute("aria-label","Play latest video: "+v.title);
       card.hidden=false;
     })
     .catch(function(){card.hidden=true});
