@@ -826,9 +826,9 @@ updateLanguageControls();
     items=[];
     document.querySelectorAll(".vt[data-video-id]").forEach(function(button){
       var id=button.dataset.videoId;
-      if(id&&!items.some(function(item){return item.id===id}))items.push({id:id,title:"Nova Kidz video"});
+      if(id&&!items.some(function(item){return item.id===id}))items.push({id:id,title:["Nova Kidz video","فيديو نوفا كيدز","Video Nova Kidz"][EXPLAIN]});
     });
-    if(latest&&latest.dataset.videoId&&!items.some(function(item){return item.id===latest.dataset.videoId}))items.push({id:latest.dataset.videoId,title:document.getElementById("latest-title").textContent||"Latest Nova Kidz video"});
+    if(latest&&latest.dataset.videoId&&!items.some(function(item){return item.id===latest.dataset.videoId}))items.push({id:latest.dataset.videoId,title:document.getElementById("latest-title").textContent||["Latest Nova Kidz video","أحدث فيديو من نوفا كيدز","Video terbaru Nova Kidz"][EXPLAIN]});
   }
   function unload(index){
     var frame=slides[index]&&slides[index].querySelector("iframe");
