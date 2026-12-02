@@ -374,6 +374,107 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
   #pick .tile{transition:none!important}
 }
 
+
+/* Learning Room refinement — a focused, child-friendly learning surface */
+.learning-room{
+  width:min(100%,900px);
+  margin:34px auto 0;
+  padding:clamp(18px,3.5vw,30px);
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:color-mix(in srgb,var(--card) 82%,transparent);
+  box-shadow:0 12px 32px #0b3a7a12;
+}
+.learning-room h2{margin:0 0 18px}
+.learning-room .tabs{
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  gap:9px;
+  max-width:100%;
+  margin:0 auto 16px;
+  padding:3px 2px 10px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.learning-room .tab{
+  flex:0 0 auto;
+  min-height:46px;
+  padding:10px 17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  font-size:15px;
+  white-space:nowrap;
+  box-shadow:0 2px 7px #0b3a7a0b;
+  transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.learning-room .tab[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--blu),#3978e8);
+  border-color:transparent;
+  box-shadow:0 5px 14px #008bd433;
+}
+.learning-room .say{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:58px;
+  margin:0 0 17px;
+  padding:10px 16px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:clamp(19px,4vw,25px);
+  line-height:1.35;
+  text-wrap:balance;
+}
+.learning-room .letters{
+  grid-template-columns:repeat(auto-fit,minmax(58px,1fr));
+  gap:10px;
+  max-width:100%;
+}
+.learning-room .letters.big{
+  grid-template-columns:repeat(auto-fit,minmax(94px,1fr));
+  gap:12px;
+}
+.learning-room .lt{
+  min-width:0;
+  height:66px;
+  border-radius:19px;
+  font-size:30px;
+  box-shadow:0 3px 9px #0b3a7a16;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.learning-room .letters.big .lt{
+  height:100px;
+  border-radius:22px;
+  font-size:43px;
+}
+.learning-room .lt.pl{
+  border:1px solid var(--line);
+  background:var(--card);
+}
+.learning-room .lt:focus-visible,.learning-room .tab:focus-visible{
+  outline:3px solid var(--yel);
+  outline-offset:3px;
+}
+@media(hover:hover){
+  .learning-room .lt:hover{transform:translateY(-3px);box-shadow:0 7px 15px #0b3a7a20}
+  .learning-room .tab:hover{transform:translateY(-2px)}
+}
+@media(max-width:480px){
+  .learning-room{width:calc(100% - 24px);padding:18px 13px;border-radius:24px}
+  .learning-room .letters{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .learning-room .letters.big{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .learning-room .lt{height:62px;border-radius:16px}
+  .learning-room .letters.big .lt{height:88px;border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .learning-room .tab,.learning-room .lt{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -441,7 +542,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 </div>
 </section>
 
-<section aria-labelledby="abcs">
+<section class="learning-room" aria-labelledby="abcs">
 <h2 id="abcs">Learning room</h2>
 <div id="tabs" class="tabs" role="tablist" aria-label="Pick something to learn"></div>
 <div id="say" class="say" aria-live="polite">Tap something!</div>
