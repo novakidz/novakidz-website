@@ -781,7 +781,7 @@ if(k=="col")t.C.forEach(function(n,i){r.push({h:"",c:n,s:n,b:CO[i][1],x:1})});
 if(k=="ani")t.A.forEach(function(s){var p=s.split(" ");r.push({h:p[0],c:s,s:p.slice(1).join(" "),k:"pl"})});
 if(k=="shp")t.S.forEach(function(n,j){r.push({h:'<svg viewBox="0 0 100 100" width="56" height="56" fill="currentColor">'+SH[j][1]+"</svg>",c:n,s:n,b:cols[j%8]})});
 return r}
-function tr(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest("script,style,#say,#letters,#gq,#opts,.lang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,l=[];
+function tr(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest("script,style,#say,#letters,#gq,#opts,.lang,.language-dropdown")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,l=[];
 while(n=w.nextNode())l.push(n);
 l.forEach(function(n){if(n._o===undefined)n._o=n.nodeValue;var k=n._o.trim().replace(/^[^A-Za-z0-9]+/,""),m=M[k];n.nodeValue=EXPLAIN&&m?n._o.replace(k,m[EXPLAIN-1]):n._o})}
 var LANGUAGE_NAMES=[["English","Arabic","Indonesian"],["الإنجليزية","العربية","الإندونيسية"],["Inggris","Arab","Indonesia"]];
