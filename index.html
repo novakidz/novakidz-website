@@ -298,9 +298,16 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 /* Tap-to-play YouTube Shorts player */
 .vt{border:0;cursor:pointer;font-family:inherit}
 .latest-preview{width:min(100%,430px);font:inherit;cursor:pointer}
-.player-modal{z-index:20;flex-direction:column;gap:12px}
-.player-shell{position:relative;width:min(90vw,405px);max-height:82vh;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 16px 48px #0008}
+.player-modal{z-index:20;flex-direction:column;gap:10px}
+.player-feed{width:min(90vw,405px);height:min(78vh,720px);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:22px;background:#000}
+.player-feed::-webkit-scrollbar{display:none}
+.feed-slide{height:100%;min-height:100%;width:100%;display:grid;place-items:center;position:relative;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
+.player-shell{position:relative;width:100%;height:100%;max-height:100%;aspect-ratio:9/16;overflow:hidden;background:#000}
 .player-shell iframe{display:block;width:100%;height:100%;border:0}
+.feed-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#101b35;cursor:pointer}
+.feed-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.feed-poster:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:66px;height:66px;padding-left:5px;border-radius:50%;background:#ffffffdf;color:#24365d;font-size:30px;box-shadow:0 4px 18px #0006}
+.feed-label{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 16px;color:#fff;text-align:left;font:700 15px Nunito,sans-serif;background:linear-gradient(transparent,#07152de8);pointer-events:none}
 .player-close{align-self:center;border:1px solid #ffffff55;border-radius:99px;padding:10px 20px;background:#fff;color:#17274f;font:600 16px Nunito,sans-serif;cursor:pointer}
 
 </style>
@@ -394,8 +401,8 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <div id="news" class="news" role="status" hidden><p>Coming soon! Grown-ups, get news when it’s ready.</p><a class="btn g" data-gate href="https://whatsapp.com/channel/0029Vb967WS1t90jUahJsg35" target="_blank" rel="noopener">WhatsApp</a><button class="x" id="nx" aria-label="Close">×</button></div>
 
 <div id="video-player" class="modal player-modal" role="dialog" aria-modal="true" aria-label="Nova Kidz video player" hidden>
-  <div class="player-shell"><iframe id="video-frame" title="Nova Kidz YouTube video" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-  <button id="video-close" class="player-close" type="button">Close video ✕</button>
+  <div id="player-feed" class="player-feed" aria-label="Scroll vertically to browse videos"></div>
+  <button id="video-close" class="player-close" type="button">Close videos ✕</button>
 </div>
 
 <footer>© 2026 Nova Kidz. Learn. Play. Grow.</footer>
@@ -488,16 +495,68 @@ document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function
 setLang(LANG);
 
 
-/* User-initiated embedded playback: one YouTube player at a time. */
+/* Vertical, scroll-snap video feed. Only the selected slide loads a YouTube player. */
 (function videoPlayback(){
-  var modal=document.getElementById("video-player"),frame=document.getElementById("video-frame"),close=document.getElementById("video-close"),latest=document.getElementById("latest-preview");
-  if(!modal||!frame||!close)return;
+  var modal=document.getElementById("video-player"),feed=document.getElementById("player-feed"),close=document.getElementById("video-close"),latest=document.getElementById("latest-preview");
+  if(!modal||!feed||!close)return;
+  var items=[],slides=[],active=-1,scrollTimer=null;
+  function collect(){
+    items=[];
+    document.querySelectorAll(".vt[data-video-id]").forEach(function(button){
+      var id=button.dataset.videoId;
+      if(id&&!items.some(function(item){return item.id===id}))items.push({id:id,title:"Nova Kidz video"});
+    });
+    if(latest&&latest.dataset.videoId&&!items.some(function(item){return item.id===latest.dataset.videoId}))items.push({id:latest.dataset.videoId,title:document.getElementById("latest-title").textContent||"Latest Nova Kidz video"});
+  }
+  function unload(index){
+    var frame=slides[index]&&slides[index].querySelector("iframe");
+    if(frame)frame.remove();
+    var poster=slides[index]&&slides[index].querySelector(".feed-poster");
+    if(poster)poster.hidden=false;
+  }
+  function load(index){
+    if(index<0||index>=slides.length)return;
+    slides.forEach(function(slide,i){if(i!==index)unload(i)});
+    active=index;
+    var slide=slides[index],poster=slide.querySelector(".feed-poster");
+    if(slide.querySelector("iframe"))return;
+    var frame=document.createElement("iframe");
+    frame.title=items[index].title;
+    frame.src="https://www.youtube-nocookie.com/embed/"+items[index].id+"?autoplay=1&playsinline=1&rel=0";
+    frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.allowFullscreen=true;
+    slide.querySelector(".player-shell").appendChild(frame);
+    poster.hidden=true;
+  }
+  function build(){
+    collect();feed.innerHTML="";slides=[];
+    items.forEach(function(item,index){
+      var slide=document.createElement("section");slide.className="feed-slide";
+      var shell=document.createElement("div");shell.className="player-shell";
+      var poster=document.createElement("button");poster.type="button";poster.className="feed-poster";poster.setAttribute("aria-label","Play "+item.title);
+      var img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+item.id+"/hqdefault.jpg";img.alt="";
+      var label=document.createElement("span");label.className="feed-label";label.textContent=item.title+" · "+(index+1)+" of "+items.length;
+      poster.appendChild(img);poster.appendChild(label);poster.addEventListener("click",function(){load(index)});
+      shell.appendChild(poster);slide.appendChild(shell);feed.appendChild(slide);slides.push(slide);
+    });
+  }
   function play(id){
     if(!/^[A-Za-z0-9_-]{11}$/.test(id||""))return;
-    frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
-    modal.hidden=false;document.body.style.overflow="hidden";close.focus();
+    build();
+    var index=items.findIndex(function(item){return item.id===id});
+    if(index<0)return;
+    modal.hidden=false;document.body.style.overflow="hidden";
+    feed.scrollTop=index*feed.clientHeight;load(index);close.focus();
   }
-  function stop(){modal.hidden=true;frame.src="about:blank";document.body.style.overflow="";}
+  function stop(){modal.hidden=true;slides.forEach(function(slide){var frame=slide.querySelector("iframe");if(frame)frame.remove()});feed.scrollTop=0;active=-1;document.body.style.overflow="";}
+  feed.addEventListener("scroll",function(){
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){
+      var index=Math.round(feed.scrollTop/Math.max(1,feed.clientHeight));
+      if(index!==active){slides.forEach(function(slide,i){if(i!==index)unload(i)});active=index;}
+    },120);
+  },{passive:true});
   document.querySelectorAll(".vt[data-video-id]").forEach(function(button){button.addEventListener("click",function(){play(button.dataset.videoId)})});
   if(latest)latest.addEventListener("click",function(){play(latest.dataset.videoId)});
   close.addEventListener("click",stop);
