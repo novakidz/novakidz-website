@@ -716,7 +716,7 @@ function room(k){var g=$("#letters");g.innerHTML="";g.className="letters"+(k=="a
 document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.k==k)});
 var learningItems=listForLanguage(LANG,k),explanationItems=listForLanguage(EXPLAIN,k);
 learningItems.forEach(function(o,i){var b=document.createElement("button");b.className="lt"+(o.k?" "+o.k:"");b.innerHTML=o.h;if(o.b)b.style.background=o.b;if(o.b&&!o.x&&i%8===2)b.style.color="#4a3500";b.setAttribute("aria-label",cap(o.c));
-b.onclick=function(){var explanation=explanationItems[i];note(262*Math.pow(2,(sc[i%7]+12*Math.floor(i/14))/12));say(o.s);$("#say").textContent=cap(o.c)+(EXPLAIN===LANG?"":"\\n"+cap(explanation?explanation.c:""));b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop")};g.appendChild(b)})}
+b.onclick=function(){var explanation=explanationItems[i];note(262*Math.pow(2,(sc[i%7]+12*Math.floor(i/14))/12));say(o.s);$("#say").textContent=cap(o.c)+(EXPLAIN===LANG?"":"\n"+cap(explanation?explanation.c:""));b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop")};g.appendChild(b)})}
 var LANG=0,EXPLAIN=2;try{var sl=localStorage.getItem("nk-learn"),se=localStorage.getItem("nk-explain"),old=localStorage.getItem("nk");if(sl!==null&&[0,1,2].indexOf(+sl)>-1)LANG=+sl;if(se!==null&&[0,1,2].indexOf(+se)>-1)EXPLAIN=+se;else if(old!==null&&[0,1,2].indexOf(+old)>-1)EXPLAIN=+old}catch(e){}
 var GQ=["Ask a grown-up: what is #?","اسأل شخصاً بالغاً: كم يساوي #؟","Tanya orang dewasa: berapa #?"];
 var D=[["Hi, friends!","أهلاً يا أصدقاء!","Halo, teman-teman!"],
