@@ -459,6 +459,23 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
   border:1px solid var(--line);
   background:var(--card);
 }
+.learning-room .lt{
+  border:1px solid #ffffff80;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.learning-room .letters.big .lt svg{
+  display:block;
+  width:clamp(38px,8vw,56px);
+  height:clamp(38px,8vw,56px);
+  margin:auto;
+}
+.learning-room .lt:active{
+  transform:scale(.94);
+  filter:brightness(.96);
+  box-shadow:0 1px 4px #0b3a7a20;
+}
+.learning-room .tab:active{transform:scale(.97)}
 .learning-room .lt:focus-visible,.learning-room .tab:focus-visible{
   outline:3px solid var(--yel);
   outline-offset:3px;
