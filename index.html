@@ -107,11 +107,16 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:4px solid var(-
 .lang{display:flex;justify-content:center;gap:6px}
 .lang button{border:2px solid var(--line);border-radius:99px;padding:8px 14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--pur);border-color:var(--pur);color:#fff}
-.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:600px;margin:0 auto}
-@media(min-width:620px){.vids{grid-template-columns:repeat(4,1fr)}}
-.vt{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:24px;color:#fff;text-decoration:none;font-size:18px;font-weight:700;box-shadow:0 6px 0 #0003;-webkit-tap-highlight-color:transparent}
-.vt i{width:64px;height:64px;border-radius:50%;background:#ffffff40;display:grid;place-items:center}
-.vt i::before{content:"";margin-left:6px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin:0 auto}
+@media(min-width:620px){.vids{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.vt{position:relative;isolation:isolate;aspect-ratio:9/14;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:22px;color:#fff;text-decoration:none;font-size:16px;font-weight:800;box-shadow:0 6px 0 #0003;-webkit-tap-highlight-color:transparent;background:#17274f}
+.vt img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.vt::after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,#07152de8)}
+.vt span{display:flex;align-items:center;gap:8px;padding:14px 10px;text-shadow:0 1px 5px #0008}
+.vt i{width:46px;height:46px;border-radius:50%;background:#ffffffdf;display:grid;place-items:center;box-shadow:0 3px 12px #0003}
+.vt i::before{content:"";margin-left:4px;border-left:16px solid #24365d;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vt:hover img,.vt:focus-visible img{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.vt img{transition:none}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes hop{30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
 @keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
@@ -325,10 +330,22 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <section aria-labelledby="ov">
 <h2 id="ov">Our videos</h2>
 <div class="vids">
-<a class="vt" style="background:#e5273a" href="https://youtube.com/shorts/HaY1uXuNO5U" target="_blank" rel="noopener" aria-label="Watch video 1"><i></i>Watch</a>
-<a class="vt" style="background:#0a8fd6" href="https://youtube.com/shorts/PgXBaqkRZ9g" target="_blank" rel="noopener" aria-label="Watch video 2"><i></i>Watch</a>
-<a class="vt" style="background:#4f9d0a" href="https://youtube.com/shorts/iJjdtPcCEAU" target="_blank" rel="noopener" aria-label="Watch video 3"><i></i>Watch</a>
-<a class="vt" style="background:#7a4fd0" href="https://youtube.com/shorts/nTKZnHfiEN8" target="_blank" rel="noopener" aria-label="Watch video 4"><i></i>Watch</a>
+<a class="vt" href="https://youtube.com/shorts/HaY1uXuNO5U" target="_blank" rel="noopener" aria-label="Watch video 1">
+<img src="https://i.ytimg.com/vi/HaY1uXuNO5U/hqdefault.jpg" alt="" loading="lazy">
+<span><i aria-hidden="true"></i>Watch</span>
+</a>
+<a class="vt" href="https://youtube.com/shorts/PgXBaqkRZ9g" target="_blank" rel="noopener" aria-label="Watch video 2">
+<img src="https://i.ytimg.com/vi/PgXBaqkRZ9g/hqdefault.jpg" alt="" loading="lazy">
+<span><i aria-hidden="true"></i>Watch</span>
+</a>
+<a class="vt" href="https://youtube.com/shorts/iJjdtPcCEAU" target="_blank" rel="noopener" aria-label="Watch video 3">
+<img src="https://i.ytimg.com/vi/iJjdtPcCEAU/hqdefault.jpg" alt="" loading="lazy">
+<span><i aria-hidden="true"></i>Watch</span>
+</a>
+<a class="vt" href="https://youtube.com/shorts/nTKZnHfiEN8" target="_blank" rel="noopener" aria-label="Watch video 4">
+<img src="https://i.ytimg.com/vi/nTKZnHfiEN8/hqdefault.jpg" alt="" loading="lazy">
+<span><i aria-hidden="true"></i>Watch</span>
+</a>
 </div>
 </section>
 
