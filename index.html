@@ -495,6 +495,56 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
   .learning-room .tab,.learning-room .lt{transition:none!important}
 }
 
+
+/* Step 7: refine the hero and give Nova a clearer spotlight */
+.hero{gap:12px}
+.hero h1{
+  margin:2px 0 0;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.hero .row{
+  width:100%;
+  max-width:760px;
+  gap:8px 22px;
+}
+.hero .stage{
+  width:clamp(150px,25vw,210px);
+  flex:0 0 auto;
+  overflow:visible;
+}
+.hero .star{
+  filter:drop-shadow(0 9px 10px #0b3a7a20);
+  transform-origin:50% 65%;
+  transition:filter .2s ease,transform .2s ease;
+}
+.hero .txt{
+  flex:1 1 280px;
+  min-width:0;
+  text-align:center;
+}
+.hero .txt p{
+  max-width:360px;
+  margin:0 auto 12px;
+  text-wrap:balance;
+}
+@media(hover:hover){
+  .hero .star:hover{
+    transform:translateY(-4px) rotate(-3deg);
+    filter:drop-shadow(0 13px 12px #0b3a7a2b);
+  }
+}
+@media(max-width:620px){
+  .hero{gap:8px}
+  .hero .row{gap:2px 12px}
+  .hero .stage{width:min(44vw,190px)}
+  .hero .txt{flex-basis:100%;max-width:460px}
+  .hero .txt p{max-width:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .star{transition:none!important}
+}
+
 </style>
 </head>
 <body>
