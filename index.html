@@ -719,13 +719,24 @@ var LESSON_WORDS={
 "circle":["circle","دائرة","lingkaran"],"square":["square","مربع","persegi"],"triangle":["triangle","مثلث","segitiga"],"rectangle":["rectangle","مستطيل","persegi panjang"],"heart":["heart","قلب","hati"],"diamond":["diamond","مُعين","belah ketupat"],"oval":["oval","شكل بيضاوي","oval"],
 "cow":["cow","بقرة","sapi"],"pig":["pig","خنزير","babi"],"monkey":["monkey","قرد","monyet"],"sheep":["sheep","خروف","domba"],"cat":["cat","قطة","kucing"],"dog":["dog","كلب","anjing"],"duck":["duck","بطة","bebek"],"elephant":["elephant","فيل","gajah"],"fish":["fish","سمكة","ikan"],"frog":["frog","ضفدع","katak"],"horse":["horse","حصان","kuda"]
 };
+var LESSON_ALIASES={
+"واحد":"one","اثنان":"two","ثلاثة":"three","أربعة":"four","خمسة":"five","ستة":"six","سبعة":"seven","ثمانية":"eight","تسعة":"nine","عشرة":"ten",
+"satu":"one","dua":"two","tiga":"three","empat":"four","lima":"five","enam":"six","tujuh":"seven","delapan":"eight","sembilan":"nine","sepuluh":"ten",
+"أحمر":"red","برتقالي":"orange","أصفر":"yellow","أخضر":"green","أزرق":"blue","بنفسجي":"purple","وردي":"pink","بني":"brown",
+"merah":"red","oranye":"orange","kuning":"yellow","hijau":"green","biru":"blue","ungu":"purple","merah muda":"pink","cokelat":"brown",
+"دائرة":"circle","مربع":"square","مثلث":"triangle","مستطيل":"rectangle","نجمة":"star","قلب":"heart","معيّن":"diamond","شكل بيضاوي":"oval",
+"lingkaran":"circle","persegi":"square","segitiga":"triangle","persegi panjang":"rectangle","bintang":"star","hati":"heart","belah ketupat":"diamond","oval":"oval",
+"كلب":"dog","قطة":"cat","بقرة":"cow","خنزير":"pig","بطة":"duck","أسد":"lion","فيل":"elephant","قرد":"monkey","سمكة":"fish","ضفدع":"frog","حصان":"horse","خروف":"sheep",
+"anjing":"dog","kucing":"cat","sapi":"cow","babi":"pig","bebek":"duck","singa":"lion","gajah":"elephant","monyet":"monkey","ikan":"fish","katak":"frog","kuda":"horse","domba":"sheep"
+};
+function lessonKey(word){return LESSON_ALIASES[word]||word;}
 function translatedLesson(k,o,i,language){var word="";
 if(k==="abc")word=LANG===0?W[i]:T[LANG].W[i];
 else if(k==="num")word=LANG===0?NU[i]:T[LANG].N[i];
 else if(k==="col")word=LANG===0?CO[i][0]:T[LANG].C[i];
 else if(k==="shp")word=LANG===0?SH[i][0]:T[LANG].S[i];
 else if(k==="ani"){var animal=LANG===0?AN[i].split(" ")[1]:T[LANG].A[i].split(" ").slice(1).join(" ");word=animal;}
-var entry=ABC_WORDS[(word||"").toLowerCase()]||LESSON_WORDS[(word||"").toLowerCase()];
+var key=lessonKey((word||"").toLowerCase()),entry=ABC_WORDS[key]||LESSON_WORDS[key];
 return entry?entry[language]:"";
 }
 function translatedAbcWord(word,language){var entry=ABC_WORDS[(word||"").toLowerCase()];return entry?entry[language]:"";}
