@@ -561,21 +561,27 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 }
 
 
-/* Side-by-side language selectors */
-.tools{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;width:min(calc(100% - 88px),560px);max-width:560px;margin:8px auto 4px;padding:12px!important}
-.language-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}
-.language-label{display:block;text-align:center;font-size:14px;font-weight:800;color:var(--mut);white-space:nowrap}
-.language-row .lang{display:flex;flex-direction:column;min-width:0;gap:6px}
-.language-row .lang button{width:100%;min-width:0;flex:none;padding:9px 5px;font-size:14px;border-radius:13px;white-space:nowrap}
-.language-row .lang button[aria-pressed="true"]{background:var(--pur);border-color:var(--pur);color:#fff;box-shadow:0 3px 10px #00000018}
+/* Compact language buttons with independent, tap-to-open option lists */
+.tools{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:10px;width:min(calc(100% - 88px),560px);max-width:560px;margin:8px auto 4px;padding:10px!important}
+.language-dropdown{position:relative;min-width:0}
+.language-trigger{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0b3a7a0d}
+.language-trigger .language-label{font-size:11px;font-weight:700;color:var(--mut)}
+.language-current{font-weight:800;white-space:nowrap}
+.language-chevron{font-size:18px;line-height:1;color:var(--mut);transition:transform .15s ease}
+.language-dropdown.open .language-chevron{transform:rotate(180deg)}
+.language-options{position:absolute;z-index:30;top:calc(100% + 7px);left:0;right:0;display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 10px 26px #07152d30;text-align:start}
+.language-options[hidden]{display:none}
+.language-options button{width:100%;padding:10px 9px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;text-align:start;cursor:pointer}
+.language-options button[aria-pressed="true"]{background:var(--pur);color:#fff}
 .tools #mute{position:absolute;right:-52px;top:50%;transform:translateY(-50%);width:42px;height:42px}
 #say{white-space:pre-line;line-height:1.35}
-@media(max-width:420px){.tools{width:calc(100% - 76px);gap:8px;padding:9px!important}.language-row{gap:7px}.language-label{font-size:12px}.language-row .lang{gap:5px}.language-row .lang button{padding:8px 3px;font-size:12px}.tools #mute{right:-48px;width:40px;height:40px}}
+@media(max-width:420px){.tools{width:calc(100% - 76px);gap:7px;padding:8px!important}.language-trigger{min-height:44px;flex-wrap:wrap;gap:3px 5px;padding:7px 5px;font-size:12px}.language-trigger .language-label{font-size:10px}.language-options{top:calc(100% + 6px);padding:5px}.language-options button{padding:9px 7px;font-size:12px}.tools #mute{right:-48px;width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.language-chevron{transition:none}}
 
 </style>
 </head>
 <body>
-<div class="tools" aria-label="Learning language settings"><div class="language-row"><span class="language-label">Learn in</span><div class="lang" role="group" aria-label="Learn in"><button data-learn="0" aria-label="Learn in English">🇬🇧 EN</button><button data-learn="1" aria-label="Learn in Arabic">🇸🇦 العربية</button><button data-learn="2" aria-label="Learn in Indonesian">🇮🇩 Bahasa</button></div></div><div class="language-row"><span class="language-label">Explain in</span><div class="lang" role="group" aria-label="Explain in"><button data-explain="0" aria-label="Explain in English">🇬🇧 EN</button><button data-explain="1" aria-label="Explain in Arabic">🇸🇦 العربية</button><button data-explain="2" aria-label="Explain in Indonesian">🇮🇩 Bahasa</button></div></div><button id="mute" aria-label="Sound on" title="Sound on or off">🔊</button></div>
+<div class="tools" aria-label="Learning language settings"><div class="language-dropdown" data-language-menu="learn"><button class="language-trigger" id="learn-language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="learn-language-options"><span class="language-label">Learn in</span><span class="language-current" id="learn-language-current">English</span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-options" id="learn-language-options" role="group" aria-label="Learn in" hidden><button type="button" data-learn="0">English</button><button type="button" data-learn="1">العربية</button><button type="button" data-learn="2">Bahasa Indonesia</button></div></div><div class="language-dropdown" data-language-menu="explain"><button class="language-trigger" id="explain-language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="explain-language-options"><span class="language-label">Explain in</span><span class="language-current" id="explain-language-current">Indonesian</span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-options" id="explain-language-options" role="group" aria-label="Explain in" hidden><button type="button" data-explain="0">Inggris</button><button type="button" data-explain="1">Arab</button><button type="button" data-explain="2">Indonesia</button></div></div><button id="mute" aria-label="Sound on" title="Sound on or off">🔊</button></div>
 
 <header class="bar">
 <nav class="socials" aria-label="Nova Kidz on social media">
@@ -778,9 +784,16 @@ return r}
 function tr(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest("script,style,#say,#letters,#gq,#opts,.lang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,l=[];
 while(n=w.nextNode())l.push(n);
 l.forEach(function(n){if(n._o===undefined)n._o=n.nodeValue;var k=n._o.trim().replace(/^[^A-Za-z0-9]+/,""),m=M[k];n.nodeValue=EXPLAIN&&m?n._o.replace(k,m[EXPLAIN-1]):n._o})}
-function updateLanguageControls(){document.querySelectorAll("[data-learn]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.learn===LANG)});document.querySelectorAll("[data-explain]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.explain===EXPLAIN)});var h=document.documentElement;h.lang=["en","ar","id"][EXPLAIN];h.dir=EXPLAIN===1?"rtl":"ltr";tr();var active=document.querySelector('.tab[aria-selected="true"]');room(active?active.dataset.k:"abc");$("#say").textContent=["Tap something!","اضغط على شيء!","Ketuk sesuatu!"][EXPLAIN];try{localStorage.setItem("nk-learn",LANG);localStorage.setItem("nk-explain",EXPLAIN)}catch(e){}}
-document.querySelectorAll("[data-learn]").forEach(function(b){b.onclick=function(){LANG=+b.dataset.learn;updateLanguageControls()}});
-document.querySelectorAll("[data-explain]").forEach(function(b){b.onclick=function(){EXPLAIN=+b.dataset.explain;updateLanguageControls()}});
+var LANGUAGE_NAMES=[["English","Arabic","Indonesian"],["الإنجليزية","العربية","الإندونيسية"],["Inggris","Arab","Indonesia"]];
+var LANGUAGE_LABELS=[["Learn in","Explain in"],["التعلّم باللغة","الشرح باللغة"],["Belajar dalam","Penjelasan dalam"]];
+function renderLanguageMenus(){var names=LANGUAGE_NAMES[EXPLAIN],labels=LANGUAGE_LABELS[EXPLAIN];document.querySelector("#learn-language-trigger .language-label").textContent=labels[0];document.querySelector("#explain-language-trigger .language-label").textContent=labels[1];$("#learn-language-current").textContent=names[LANG];$("#explain-language-current").textContent=names[EXPLAIN];document.querySelectorAll("[data-learn]").forEach(function(b){var n=names[+b.dataset.learn];b.textContent=n;b.setAttribute("aria-label",labels[0]+": "+n);b.setAttribute("aria-pressed",+b.dataset.learn===LANG)});document.querySelectorAll("[data-explain]").forEach(function(b){var n=names[+b.dataset.explain];b.textContent=n;b.setAttribute("aria-label",labels[1]+": "+n);b.setAttribute("aria-pressed",+b.dataset.explain===EXPLAIN)});document.querySelector("#learn-language-options").setAttribute("aria-label",labels[0]);document.querySelector("#explain-language-options").setAttribute("aria-label",labels[1]);}
+function closeLanguageMenus(){document.querySelectorAll(".language-dropdown").forEach(function(w){w.classList.remove("open");w.querySelector(".language-trigger").setAttribute("aria-expanded","false");w.querySelector(".language-options").hidden=true})}
+function updateLanguageControls(){var h=document.documentElement;h.lang=["en","ar","id"][EXPLAIN];h.dir=EXPLAIN===1?"rtl":"ltr";renderLanguageMenus();tr();var active=document.querySelector('.tab[aria-selected="true"]');room(active?active.dataset.k:"abc");$("#say").textContent=["Tap something!","اضغط على شيء!","Ketuk sesuatu!"][EXPLAIN];try{localStorage.setItem("nk-learn",LANG);localStorage.setItem("nk-explain",EXPLAIN)}catch(e){}}
+document.querySelectorAll(".language-dropdown").forEach(function(w){var trigger=w.querySelector(".language-trigger"),options=w.querySelector(".language-options");trigger.addEventListener("click",function(){var opening=options.hidden;closeLanguageMenus();if(opening){options.hidden=false;w.classList.add("open");trigger.setAttribute("aria-expanded","true")}})});
+document.querySelectorAll("[data-learn]").forEach(function(b){b.addEventListener("click",function(){LANG=+b.dataset.learn;closeLanguageMenus();updateLanguageControls()})});
+document.querySelectorAll("[data-explain]").forEach(function(b){b.addEventListener("click",function(){EXPLAIN=+b.dataset.explain;closeLanguageMenus();updateLanguageControls()})});
+document.addEventListener("click",function(e){if(!e.target.closest(".language-dropdown"))closeLanguageMenus()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLanguageMenus()});
 updateLanguageControls();
 
 /* Vertical, scroll-snap video feed. Only the selected slide loads a YouTube player. */
