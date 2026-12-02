@@ -310,6 +310,70 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 .feed-label{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 16px;color:#fff;text-align:left;font:700 15px Nunito,sans-serif;background:linear-gradient(transparent,#07152de8);pointer-events:none}
 .player-close{align-self:center;border:1px solid #ffffff55;border-radius:99px;padding:10px 20px;background:#fff;color:#17274f;font:600 16px Nunito,sans-serif;cursor:pointer}
 
+
+/* Activity chooser refinement — clearer cards, consistent grid and touch feedback */
+#pick{margin-top:34px}
+#pick .tiles{
+  width:min(100%,760px);
+  max-width:760px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+#pick .tile{
+  min-width:0;
+  min-height:158px;
+  gap:12px;
+  padding:20px 12px;
+  border:1px solid #ffffff70;
+  border-radius:24px;
+  font-size:clamp(16px,3.5vw,20px);
+  line-height:1.15;
+  box-shadow:0 8px 20px #0b3a7a18;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+#pick .tile .em{
+  display:grid;
+  place-items:center;
+  width:66px;
+  height:66px;
+  border-radius:21px;
+  background:#ffffff28;
+  font-size:38px;
+  line-height:1;
+}
+#pick .tile.vid{background:linear-gradient(145deg,#ff7b83,#ed354d)}
+#pick .tile.abc{background:linear-gradient(145deg,#a58af0,#6845c5)}
+#pick .tile.soon{
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 5px 16px #0b3a7a0d;
+}
+#pick .tile.soon .em{background:var(--bg);filter:none;opacity:1}
+#pick .tile.soon i{
+  margin-top:1px;
+  background:#fff3c4;
+  color:#795600;
+  font-size:12px;
+  letter-spacing:.02em;
+  padding:5px 11px;
+}
+@media(hover:hover){
+  #pick .tile:not(.soon):hover,#pick .tile.soon:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px #0b3a7a20;
+  }
+}
+#pick .tile:active{transform:scale(.98)}
+@media(max-width:360px){
+  #pick .tiles{gap:10px}
+  #pick .tile{min-height:142px;padding:16px 8px;border-radius:20px}
+  #pick .tile .em{width:56px;height:56px;font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  #pick .tile{transition:none!important}
+}
+
 </style>
 </head>
 <body>
