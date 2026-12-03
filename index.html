@@ -774,11 +774,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <div class="stage"><img id="star" class="star" src="/assets/nova-mascot.png" alt="Smiling yellow star mascot. Tap me!"></div>
 <div class="txt">
 <p>Let’s learn the ABCs together. Tap the star!</p>
-<button type="button" class="latest-preview" id="latest-preview" aria-label="Play the latest NovaKidz video" hidden>
-<img id="latest-thumb" src="" alt="" loading="lazy">
-<span class="latest-play" aria-hidden="true"></span>
-<span class="latest-copy"><strong>Newest video</strong><span id="latest-title">Loading latest video…</span></span>
-</button>
+
 <a class="btn" data-gate href="https://youtube.com/@novakidz55?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe</a>
 </div>
 </div>
@@ -786,6 +782,11 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 
 <section aria-labelledby="ov" id="videos">
 <h2 id="ov">Our videos</h2>
+<button type="button" class="latest-preview" id="latest-preview" aria-label="Play the latest NovaKidz video" hidden>
+<img id="latest-thumb" src="" alt="" loading="lazy">
+<span class="latest-play" aria-hidden="true"></span>
+<span class="latest-copy"><strong>Newest video</strong><span id="latest-title">Loading latest video…</span></span>
+</button>
 
 <div class="vids">
 <button class="vt" type="button" data-video-id="HaY1uXuNO5U" aria-label="Play video 1">
@@ -970,7 +971,7 @@ var LANGUAGE_NAMES=["English","العربية","Bahasa Indonesia"];
 var LANGUAGE_LABELS=["Your Language","لغتك","Bahasa Anda"];
 function renderLanguageMenus(){var labels=LANGUAGE_LABELS[EXPLAIN],flags=["🇬🇧","🇸🇦","🇮🇩"];document.querySelector("#explain-language-trigger .language-label").textContent=labels;document.querySelector("#learn-language-trigger .language-label").textContent=["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN];[["#explain-language-current",EXPLAIN],["#learn-language-current",LANG]].forEach(function(x){var el=$(x[0]);el.querySelector(".language-flag").textContent=flags[x[1]];el.querySelector(".language-name").textContent=LANGUAGE_NAMES[x[1]]});document.querySelectorAll("[data-explain]").forEach(function(b){var i=+b.dataset.explain,n=LANGUAGE_NAMES[i];b.querySelector(".language-flag").textContent=flags[i];b.querySelector(".language-name").textContent=n;b.setAttribute("aria-label",labels+": "+n);b.setAttribute("aria-pressed",i===EXPLAIN)});document.querySelectorAll("[data-learn]").forEach(function(b){var i=+b.dataset.learn,n=LANGUAGE_NAMES[i];b.querySelector(".language-flag").textContent=flags[i];b.querySelector(".language-name").textContent=n;b.setAttribute("aria-label",["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN]+": "+n);b.setAttribute("aria-pressed",i===LANG)});document.querySelector("#explain-language-options").setAttribute("aria-label",labels);document.querySelector("#learn-language-options").setAttribute("aria-label",["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN]);}
 function closeLanguageMenus(){document.querySelectorAll(".language-dropdown").forEach(function(w){w.classList.remove("open");w.querySelector(".language-trigger").setAttribute("aria-expanded","false");w.querySelector(".language-options").hidden=true})}
-function updateEntryPoints(){var copy=[
+function updateEntryPoints(){var languageTitle=["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN],title=document.getElementById("learning-language-title");if(title)title.textContent=languageTitle;var copy=[
 ["Watch & Enjoy","Videos, songs, stories and fun discoveries.","Explore videos →","Learn & Explore","ABC, numbers, colours, animals and shapes.","Start learning →"],
 ["شاهد واستمتع","فيديوهات وأغانٍ وقصص واكتشافات ممتعة.","استكشف الفيديوهات ←","تعلّم واستكشف","الحروف والأرقام والألوان والحيوانات والأشكال.","ابدأ التعلّم ←"],
 ["Tonton & Nikmati","Video, lagu, cerita, dan penemuan seru.","Jelajahi video →","Belajar & Jelajahi","Abjad, angka, warna, hewan, dan bentuk.","Mulai belajar →"]
