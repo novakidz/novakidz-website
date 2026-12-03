@@ -562,7 +562,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 
 
 /* Compact language buttons with independent, tap-to-open option lists */
-.tools{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:10px;width:min(calc(100% - 88px),560px);max-width:560px;margin:8px auto 4px;padding:10px!important}
+.tools{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:10px;width:min(calc(100% - 88px),560px);max-width:560px;margin:8px auto 4px;padding:10px!important}
 .language-dropdown{position:relative;min-width:0}
 .language-trigger{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0b3a7a0d}
 .language-trigger .language-label{font-size:11px;font-weight:700;color:var(--mut)}
@@ -602,7 +602,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 @media(max-width:620px){
   .tools{
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px;
+    grid-template-columns:minmax(0,1fr) 42px;
     align-items:stretch;
     gap:8px;
     width:100%;
@@ -625,7 +625,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
     box-sizing:border-box;
     text-align:center;
   }
-  .tools .language-trigger .language-label{font-size:10px;line-height:1.1}
+  .tools .language-trigger{flex-direction:row;min-height:48px;gap:5px;padding:7px 9px}\n  .tools .language-trigger .language-label{font-size:10px;line-height:1.1}
   .tools .language-trigger .language-current{
     display:flex;
     justify-content:center;
@@ -661,15 +661,100 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
   .hero .row{gap:4px 12px}
 }
 @media(max-width:350px){
-  .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;gap:5px}
+  .tools{grid-template-columns:minmax(0,1fr) 38px;gap:5px}
   .tools #mute{width:38px;height:38px;min-width:38px;font-size:18px}
-  .tools .language-trigger{padding-inline:3px}
+  .tools .language-trigger{padding-inline:5px}
 }
+
+
+/* Equal first-choice destinations: video discovery and the Learning Room */
+.entry-points{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  width:min(100%,900px);
+  margin:22px auto 30px;
+}
+.entry-card{
+  display:flex;
+  min-width:0;
+  min-height:190px;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:9px;
+  padding:clamp(18px,3vw,26px);
+  border:1px solid var(--line);
+  border-radius:26px;
+  color:var(--ink);
+  text-decoration:none;
+  box-shadow:0 8px 22px #0b3a7a12;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.entry-watch{background:linear-gradient(145deg,#fff0f4,#ffe0eb)}
+.entry-learn{background:linear-gradient(145deg,#edf6ff,#dcecff)}
+.entry-icon{
+  display:grid;
+  width:48px;height:48px;
+  place-items:center;
+  border-radius:16px;
+  background:#ffffffb8;
+  color:#cf356f;
+  font-size:27px;
+  font-weight:900;
+}
+.entry-learn .entry-icon{color:#2464b4}
+.entry-title{font-size:clamp(20px,3vw,27px);font-weight:900;line-height:1.1}
+.entry-copy{font-size:clamp(13px,1.8vw,16px);line-height:1.4;color:#405775}
+.entry-cta{
+  display:inline-flex;
+  align-items:center;
+  margin-top:3px;
+  padding:9px 15px;
+  border-radius:99px;
+  background:#d92d72;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+}
+.entry-learn .entry-cta{background:#2464b4}
+@media(hover:hover){.entry-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px #0b3a7a1d}}
+.entry-card:active{transform:scale(.99)}
+.learning-language{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 16px;
+  margin:0 0 18px;
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--bg);
+}
+.learning-language-title{font-size:14px;font-weight:800;color:var(--mut)}
+.learning-language .language-dropdown{width:min(100%,310px)}
+.learning-language .language-trigger{min-height:48px}
+.learning-language .language-options{min-width:100%}
+.tools{grid-template-columns:minmax(0,1fr) 42px!important;width:min(calc(100% - 32px),520px)!important;max-width:520px!important;gap:10px!important;padding:8px!important}
+.tools .language-trigger{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;min-height:48px!important;gap:8px!important}
+.tools .language-current{min-width:0;white-space:normal}
+.tools .language-name{overflow-wrap:anywhere}
+.tools #mute{position:static!important;inset:auto!important;transform:none!important;justify-self:center;align-self:center}
+@media(max-width:620px){
+ .entry-points{grid-template-columns:1fr;gap:12px;margin:16px auto 24px}
+ .entry-card{min-height:145px;padding:18px 20px;border-radius:22px;gap:7px}
+ .entry-icon{width:42px;height:42px;font-size:24px}
+ .learning-language{align-items:stretch;flex-direction:column}
+ .learning-language .language-dropdown{width:100%}
+ .learning-language .language-trigger{justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.entry-card{transition:none!important}}
 
 </style>
 </head>
 <body>
-<div class="tools" aria-label="Language settings"><div class="language-dropdown" data-language-menu="explain"><button class="language-trigger" id="explain-language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="explain-language-options"><span class="language-label">Your Language</span><span class="language-current" id="explain-language-current"><span class="language-flag" aria-hidden="true">🇮🇩</span><span class="language-name">Bahasa Indonesia</span></span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-options" id="explain-language-options" role="group" aria-label="Your Language" hidden><button type="button" data-explain="0"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></button><button type="button" data-explain="1"><span class="language-flag" aria-hidden="true">🇸🇦</span><span class="language-name">العربية</span></button><button type="button" data-explain="2"><span class="language-flag" aria-hidden="true">🇮🇩</span><span class="language-name">Bahasa Indonesia</span></button></div></div><div class="language-dropdown" data-language-menu="learn"><button class="language-trigger" id="learn-language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="learn-language-options"><span class="language-label">Learn</span><span class="language-current" id="learn-language-current"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-options" id="learn-language-options" role="group" aria-label="Learn" hidden><button type="button" data-learn="0"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></button><button type="button" data-learn="1"><span class="language-flag" aria-hidden="true">🇸🇦</span><span class="language-name">العربية</span></button><button type="button" data-learn="2"><span class="language-flag" aria-hidden="true">🇮🇩</span><span class="language-name">Bahasa Indonesia</span></button></div></div><button id="mute" aria-label="Sound on" title="Sound on or off">🔊</button></div>
+<div class="tools" aria-label="Language settings"><div class="language-dropdown" data-language-menu="explain"><button class="language-trigger" id="explain-language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="explain-language-options"><span class="language-label">Your Language</span><span class="language-current" id="explain-language-current"><span class="language-flag" aria-hidden="true">🇮🇩</span><span class="language-name">Bahasa Indonesia</span></span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-options" id="explain-language-options" role="group" aria-label="Your Language" hidden><button type="button" data-explain="0"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></button><button type="button" data-explain="1"><span class="language-flag" aria-hidden="true">🇸🇦</span><span class="language-name">العربية</span></button><button type="button" data-explain="2"><span class="language-flag" aria-hidden="true">🇮🇩</span><span class="language-name">Bahasa Indonesia</span></button></div></div><button id="mute" aria-label="Sound on" title="Sound on or off">🔊</button></div>
 
 <header class="bar">
 <nav class="socials" aria-label="Nova Kidz on social media">
@@ -699,8 +784,9 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 </div>
 </section>
 
-<section aria-labelledby="ov">
+<section aria-labelledby="ov" id="videos">
 <h2 id="ov">Our videos</h2>
+
 <div class="vids">
 <button class="vt" type="button" data-video-id="HaY1uXuNO5U" aria-label="Play video 1">
 <img src="https://i.ytimg.com/vi/HaY1uXuNO5U/hqdefault.jpg" alt="" loading="lazy">
@@ -721,20 +807,26 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 </div>
 </section>
 
-<section aria-labelledby="pick">
-<h2 id="pick">What shall we do?</h2>
-<div class="tiles">
-<a class="tile vid" href="https://youtube.com/@novakidz55" target="_blank" rel="noopener" data-f="620"><span class="em">▶️</span>Videos</a>
-<a class="tile abc" href="https://youtube.com/@novakidz55" target="_blank" rel="noopener" data-f="700"><span class="em">ABC</span>Alphabet</a>
-<div class="tile soon" tabindex="0" role="button" aria-disabled="true" data-f="330"><span class="em">🎮</span>Games<i>Coming soon</i></div>
-<div class="tile soon" tabindex="0" role="button" aria-disabled="true" data-f="330"><span class="em">🎨</span>Downloads<i>Coming soon</i></div>
-<div class="tile soon" tabindex="0" role="button" aria-disabled="true" data-f="330"><span class="em">🎵</span>Songs<i>Coming soon</i></div>
-<div class="tile soon" tabindex="0" role="button" aria-disabled="true" data-f="330"><span class="em">📚</span>Stories<i>Coming soon</i></div>
-</div>
+<section class="entry-points" aria-label="Explore NovaKidz">
+<a class="entry-card entry-watch" href="#videos" id="entry-watch">
+<span class="entry-icon" aria-hidden="true">▶</span>
+<span class="entry-title" id="entry-watch-title">Watch &amp; Enjoy</span>
+<span class="entry-copy" id="entry-watch-copy">Videos, songs, stories and fun discoveries.</span>
+<span class="entry-cta" id="entry-watch-cta">Explore videos →</span>
+</a>
+<a class="entry-card entry-learn" href="#learning-room" id="entry-learn">
+<span class="entry-icon" aria-hidden="true">✦</span>
+<span class="entry-title" id="entry-learn-title">Learn &amp; Explore</span>
+<span class="entry-copy" id="entry-learn-copy">ABC, numbers, colours, animals and shapes.</span>
+<span class="entry-cta" id="entry-learn-cta">Start learning →</span>
+</a>
 </section>
 
-<section class="learning-room" aria-labelledby="abcs">
+<section class="learning-room" id="learning-room" aria-labelledby="abcs">
 <h2 id="abcs">Learning room</h2>
+<div class="learning-language"><span class="learning-language-title" id="learning-language-title">Learning language</span>
+<div class="language-dropdown" data-language-menu="learn"><button class="language-trigger" id="learn-language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="learn-language-options"><span class="language-label">Learn</span><span class="language-current" id="learn-language-current"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></span><span class="language-chevron" aria-hidden="true">⌄</span></button><div class="language-options" id="learn-language-options" role="group" aria-label="Learn" hidden><button type="button" data-learn="0"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name">English</span></button><button type="button" data-learn="1"><span class="language-flag" aria-hidden="true">🇸🇦</span><span class="language-name">العربية</span></button><button type="button" data-learn="2"><span class="language-flag" aria-hidden="true">🇮🇩</span><span class="language-name">Bahasa Indonesia</span></button></div></div>
+</div>
 <div id="tabs" class="tabs" role="tablist" aria-label="Pick something to learn"></div>
 <div id="say" class="say" aria-live="polite">Tap something!</div>
 <div id="letters" class="letters"></div>
@@ -876,9 +968,14 @@ while(n=w.nextNode())l.push(n);
 l.forEach(function(n){if(n._o===undefined)n._o=n.nodeValue;var k=n._o.trim().replace(/^[^A-Za-z0-9]+/,""),m=M[k];n.nodeValue=EXPLAIN&&m?n._o.replace(k,m[EXPLAIN-1]):n._o})}
 var LANGUAGE_NAMES=["English","العربية","Bahasa Indonesia"];
 var LANGUAGE_LABELS=["Your Language","لغتك","Bahasa Anda"];
-function renderLanguageMenus(){var labels=LANGUAGE_LABELS[EXPLAIN],flags=["🇬🇧","🇸🇦","🇮🇩"];document.querySelector("#explain-language-trigger .language-label").textContent=labels;document.querySelector("#learn-language-trigger .language-label").textContent=["Learn","تعلّم","Belajar"][EXPLAIN];[["#explain-language-current",EXPLAIN],["#learn-language-current",LANG]].forEach(function(x){var el=$(x[0]);el.querySelector(".language-flag").textContent=flags[x[1]];el.querySelector(".language-name").textContent=LANGUAGE_NAMES[x[1]]});document.querySelectorAll("[data-explain]").forEach(function(b){var i=+b.dataset.explain,n=LANGUAGE_NAMES[i];b.querySelector(".language-flag").textContent=flags[i];b.querySelector(".language-name").textContent=n;b.setAttribute("aria-label",labels+": "+n);b.setAttribute("aria-pressed",i===EXPLAIN)});document.querySelectorAll("[data-learn]").forEach(function(b){var i=+b.dataset.learn,n=LANGUAGE_NAMES[i];b.querySelector(".language-flag").textContent=flags[i];b.querySelector(".language-name").textContent=n;b.setAttribute("aria-label",["Learn","تعلّم","Belajar"][EXPLAIN]+": "+n);b.setAttribute("aria-pressed",i===LANG)});document.querySelector("#explain-language-options").setAttribute("aria-label",labels);document.querySelector("#learn-language-options").setAttribute("aria-label",["Learn","تعلّم","Belajar"][EXPLAIN]);}
+function renderLanguageMenus(){var labels=LANGUAGE_LABELS[EXPLAIN],flags=["🇬🇧","🇸🇦","🇮🇩"];document.querySelector("#explain-language-trigger .language-label").textContent=labels;document.querySelector("#learn-language-trigger .language-label").textContent=["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN];[["#explain-language-current",EXPLAIN],["#learn-language-current",LANG]].forEach(function(x){var el=$(x[0]);el.querySelector(".language-flag").textContent=flags[x[1]];el.querySelector(".language-name").textContent=LANGUAGE_NAMES[x[1]]});document.querySelectorAll("[data-explain]").forEach(function(b){var i=+b.dataset.explain,n=LANGUAGE_NAMES[i];b.querySelector(".language-flag").textContent=flags[i];b.querySelector(".language-name").textContent=n;b.setAttribute("aria-label",labels+": "+n);b.setAttribute("aria-pressed",i===EXPLAIN)});document.querySelectorAll("[data-learn]").forEach(function(b){var i=+b.dataset.learn,n=LANGUAGE_NAMES[i];b.querySelector(".language-flag").textContent=flags[i];b.querySelector(".language-name").textContent=n;b.setAttribute("aria-label",["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN]+": "+n);b.setAttribute("aria-pressed",i===LANG)});document.querySelector("#explain-language-options").setAttribute("aria-label",labels);document.querySelector("#learn-language-options").setAttribute("aria-label",["Learning language","لغة التعلّم","Bahasa pembelajaran"][EXPLAIN]);}
 function closeLanguageMenus(){document.querySelectorAll(".language-dropdown").forEach(function(w){w.classList.remove("open");w.querySelector(".language-trigger").setAttribute("aria-expanded","false");w.querySelector(".language-options").hidden=true})}
-function updateLanguageControls(){var h=document.documentElement;h.lang=["en","ar","id"][EXPLAIN];h.dir=EXPLAIN===1?"rtl":"ltr";renderLanguageMenus();tr();buildLearningTabs();document.title=["Nova Kidz | Fun Learning Videos, ABCs & Early Learning","نوفا كيدز | فيديوهات تعليمية وحروف وألعاب للأطفال","Nova Kidz | Video Belajar, Abjad & Pembelajaran Anak"][EXPLAIN];var description=["Learn, play and grow with Nova Kidz. Explore fun alphabet videos, early-learning activities, songs and playful lessons for little learners.","تعلّم والعب وانمُ مع نوفا كيدز. اكتشف فيديوهات الحروف والأنشطة التعليمية والأغاني والدروس الممتعة للصغار.","Belajar, bermain, dan tumbuh bersama Nova Kidz. Temukan video abjad, aktivitas belajar, lagu, dan pelajaran menyenangkan untuk anak."][EXPLAIN];var meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;var shareTitle=["Nova Kidz | Learn, Play, Grow","نوفا كيدز | تعلّم والعب وانمُ","Nova Kidz | Belajar, Bermain, Tumbuh"][EXPLAIN];["meta[property=\"og:title\"]","meta[name=\"twitter:title\"]"].forEach(function(q){var el=document.querySelector(q);if(el)el.content=shareTitle});["meta[property=\"og:description\"]","meta[name=\"twitter:description\"]"].forEach(function(q){var el=document.querySelector(q);if(el)el.content=description});var imageAlt=["Nova Kidz learning banner","لافتة نوفا كيدز التعليمية","Banner pembelajaran Nova Kidz"][EXPLAIN],banner=document.querySelector(".banner");if(banner){if(!banner.dataset.englishSrc)banner.dataset.englishSrc=banner.getAttribute("src");banner.src=EXPLAIN===1?"/assets/banner-ar.jpg":EXPLAIN===2?"/assets/banner-id.png":banner.dataset.englishSrc;banner.alt=imageAlt}var mascot=document.getElementById("star");if(mascot)mascot.alt=["Smiling yellow star mascot. Tap me!","نجمة صفراء مبتسمة. اضغط عليها!","Maskot bintang kuning tersenyum. Ketuk saya!"][EXPLAIN];var ogImageAlt=document.querySelector('meta[property="og:image:alt"]');if(ogImageAlt)ogImageAlt.content=imageAlt;document.querySelectorAll(".vt[data-video-id]").forEach(function(b,i){b.setAttribute("aria-label",["Play video ","تشغيل الفيديو ","Putar video "][EXPLAIN]+(i+1))});var latest=document.getElementById("latest-preview");if(latest)latest.setAttribute("aria-label",["Play the latest NovaKidz video","تشغيل أحدث فيديو من نوفا كيدز","Putar video terbaru NovaKidz"][EXPLAIN]);var tabs=document.getElementById("tabs");if(tabs)tabs.setAttribute("aria-label",["Pick something to learn","اختر شيئاً لتتعلمه","Pilih sesuatu untuk dipelajari"][EXPLAIN]);var modal=document.getElementById("video-player");if(modal)modal.setAttribute("aria-label",["Nova Kidz video player","مشغّل فيديوهات نوفا كيدز","Pemutar video Nova Kidz"][EXPLAIN]);var feed=document.getElementById("player-feed");if(feed)feed.setAttribute("aria-label",["Scroll vertically to browse videos","مرّر عمودياً لتصفّح الفيديوهات","Gulir untuk menjelajahi video"][EXPLAIN]);var languageSettings=document.querySelector(".tools");if(languageSettings)languageSettings.setAttribute("aria-label",["Language settings","إعدادات اللغة","Pengaturan bahasa"][EXPLAIN]);var socials=document.querySelector(".socials");if(socials)socials.setAttribute("aria-label",["Nova Kidz on social media","نوفا كيدز على وسائل التواصل الاجتماعي","Nova Kidz di media sosial"][EXPLAIN]);var newsClose=document.getElementById("nx");if(newsClose)newsClose.setAttribute("aria-label",["Close","إغلاق","Tutup"][EXPLAIN]);var whatsappLink=document.querySelector(".soc.wa");if(whatsappLink)whatsappLink.setAttribute("aria-label",["WhatsApp channel","قناة واتساب","Saluran WhatsApp"][EXPLAIN]);var close=document.getElementById("video-close");if(close)close.textContent=["Close videos ✕","إغلاق الفيديوهات ✕","Tutup video ✕"][EXPLAIN];$("#mute").setAttribute("aria-label",muted?["Sound off","الصوت مغلق","Suara mati"][EXPLAIN]:["Sound on","الصوت يعمل","Suara aktif"][EXPLAIN]);$("#mute").title=muted?["Sound off","الصوت مغلق","Suara mati"][EXPLAIN]:["Sound on","الصوت يعمل","Suara aktif"][EXPLAIN];var active=document.querySelector('.tab[aria-selected="true"]');room(active?active.dataset.k:"abc");$("#say").textContent=["Tap something!","اضغط على شيء!","Ketuk sesuatu!"][EXPLAIN];try{localStorage.setItem("nk-learn",LANG);localStorage.setItem("nk-explain",EXPLAIN)}catch(e){}}
+function updateEntryPoints(){var copy=[
+["Watch & Enjoy","Videos, songs, stories and fun discoveries.","Explore videos →","Learn & Explore","ABC, numbers, colours, animals and shapes.","Start learning →"],
+["شاهد واستمتع","فيديوهات وأغانٍ وقصص واكتشافات ممتعة.","استكشف الفيديوهات ←","تعلّم واستكشف","الحروف والأرقام والألوان والحيوانات والأشكال.","ابدأ التعلّم ←"],
+["Tonton & Nikmati","Video, lagu, cerita, dan penemuan seru.","Jelajahi video →","Belajar & Jelajahi","Abjad, angka, warna, hewan, dan bentuk.","Mulai belajar →"]
+][EXPLAIN];var ids=["entry-watch-title","entry-watch-copy","entry-watch-cta","entry-learn-title","entry-learn-copy","entry-learn-cta"];ids.forEach(function(id,i){var el=document.getElementById(id);if(el)el.textContent=copy[i]});}
+function updateLanguageControls(){var h=document.documentElement;h.lang=["en","ar","id"][EXPLAIN];h.dir=EXPLAIN===1?"rtl":"ltr";updateEntryPoints();renderLanguageMenus();tr();buildLearningTabs();document.title=["Nova Kidz | Fun Learning Videos, ABCs & Early Learning","نوفا كيدز | فيديوهات تعليمية وحروف وألعاب للأطفال","Nova Kidz | Video Belajar, Abjad & Pembelajaran Anak"][EXPLAIN];var description=["Learn, play and grow with Nova Kidz. Explore fun alphabet videos, early-learning activities, songs and playful lessons for little learners.","تعلّم والعب وانمُ مع نوفا كيدز. اكتشف فيديوهات الحروف والأنشطة التعليمية والأغاني والدروس الممتعة للصغار.","Belajar, bermain, dan tumbuh bersama Nova Kidz. Temukan video abjad, aktivitas belajar, lagu, dan pelajaran menyenangkan untuk anak."][EXPLAIN];var meta=document.querySelector('meta[name="description"]');if(meta)meta.content=description;var shareTitle=["Nova Kidz | Learn, Play, Grow","نوفا كيدز | تعلّم والعب وانمُ","Nova Kidz | Belajar, Bermain, Tumbuh"][EXPLAIN];["meta[property=\"og:title\"]","meta[name=\"twitter:title\"]"].forEach(function(q){var el=document.querySelector(q);if(el)el.content=shareTitle});["meta[property=\"og:description\"]","meta[name=\"twitter:description\"]"].forEach(function(q){var el=document.querySelector(q);if(el)el.content=description});var imageAlt=["Nova Kidz learning banner","لافتة نوفا كيدز التعليمية","Banner pembelajaran Nova Kidz"][EXPLAIN],banner=document.querySelector(".banner");if(banner){if(!banner.dataset.englishSrc)banner.dataset.englishSrc=banner.getAttribute("src");banner.src=EXPLAIN===1?"/assets/banner-ar.jpg":EXPLAIN===2?"/assets/banner-id.png":banner.dataset.englishSrc;banner.alt=imageAlt}var mascot=document.getElementById("star");if(mascot)mascot.alt=["Smiling yellow star mascot. Tap me!","نجمة صفراء مبتسمة. اضغط عليها!","Maskot bintang kuning tersenyum. Ketuk saya!"][EXPLAIN];var ogImageAlt=document.querySelector('meta[property="og:image:alt"]');if(ogImageAlt)ogImageAlt.content=imageAlt;document.querySelectorAll(".vt[data-video-id]").forEach(function(b,i){b.setAttribute("aria-label",["Play video ","تشغيل الفيديو ","Putar video "][EXPLAIN]+(i+1))});var latest=document.getElementById("latest-preview");if(latest)latest.setAttribute("aria-label",["Play the latest NovaKidz video","تشغيل أحدث فيديو من نوفا كيدز","Putar video terbaru NovaKidz"][EXPLAIN]);var tabs=document.getElementById("tabs");if(tabs)tabs.setAttribute("aria-label",["Pick something to learn","اختر شيئاً لتتعلمه","Pilih sesuatu untuk dipelajari"][EXPLAIN]);var modal=document.getElementById("video-player");if(modal)modal.setAttribute("aria-label",["Nova Kidz video player","مشغّل فيديوهات نوفا كيدز","Pemutar video Nova Kidz"][EXPLAIN]);var feed=document.getElementById("player-feed");if(feed)feed.setAttribute("aria-label",["Scroll vertically to browse videos","مرّر عمودياً لتصفّح الفيديوهات","Gulir untuk menjelajahi video"][EXPLAIN]);var languageSettings=document.querySelector(".tools");if(languageSettings)languageSettings.setAttribute("aria-label",["Language settings","إعدادات اللغة","Pengaturan bahasa"][EXPLAIN]);var socials=document.querySelector(".socials");if(socials)socials.setAttribute("aria-label",["Nova Kidz on social media","نوفا كيدز على وسائل التواصل الاجتماعي","Nova Kidz di media sosial"][EXPLAIN]);var newsClose=document.getElementById("nx");if(newsClose)newsClose.setAttribute("aria-label",["Close","إغلاق","Tutup"][EXPLAIN]);var whatsappLink=document.querySelector(".soc.wa");if(whatsappLink)whatsappLink.setAttribute("aria-label",["WhatsApp channel","قناة واتساب","Saluran WhatsApp"][EXPLAIN]);var close=document.getElementById("video-close");if(close)close.textContent=["Close videos ✕","إغلاق الفيديوهات ✕","Tutup video ✕"][EXPLAIN];$("#mute").setAttribute("aria-label",muted?["Sound off","الصوت مغلق","Suara mati"][EXPLAIN]:["Sound on","الصوت يعمل","Suara aktif"][EXPLAIN]);$("#mute").title=muted?["Sound off","الصوت مغلق","Suara mati"][EXPLAIN]:["Sound on","الصوت يعمل","Suara aktif"][EXPLAIN];var active=document.querySelector('.tab[aria-selected="true"]');room(active?active.dataset.k:"abc");$("#say").textContent=["Tap something!","اضغط على شيء!","Ketuk sesuatu!"][EXPLAIN];try{localStorage.setItem("nk-learn",LANG);localStorage.setItem("nk-explain",EXPLAIN)}catch(e){}}
 document.querySelectorAll(".language-dropdown").forEach(function(w){var trigger=w.querySelector(".language-trigger"),options=w.querySelector(".language-options");trigger.addEventListener("click",function(){var opening=options.hidden;closeLanguageMenus();if(opening){options.hidden=false;w.classList.add("open");trigger.setAttribute("aria-expanded","true")}})});
 document.querySelectorAll("[data-learn]").forEach(function(b){b.addEventListener("click",function(){LANG=+b.dataset.learn;closeLanguageMenus();updateLanguageControls()})});
 document.querySelectorAll("[data-explain]").forEach(function(b){b.addEventListener("click",function(){EXPLAIN=+b.dataset.explain;closeLanguageMenus();updateLanguageControls()})});
