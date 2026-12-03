@@ -597,6 +597,75 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 @media(max-width:420px){.tools{width:calc(100% - 78px);gap:8px;padding:7px!important}.language-trigger{min-height:58px;flex-wrap:nowrap;gap:4px;padding:8px 27px 8px 9px;border-radius:14px}.language-trigger .language-label{font-size:9px;letter-spacing:.035em}.language-current{gap:5px;font-size:12px}.language-flag{font-size:16px}.language-chevron{right:8px;font-size:15px}.language-options{top:calc(100% + 7px);padding:5px}.language-options button{min-height:40px;padding:8px 7px;font-size:12px}.tools #mute{right:-47px;width:39px;height:39px}}
 @media(prefers-reduced-motion:reduce){.language-trigger,.language-options button,.tools #mute{transition:none!important}.language-trigger:hover{transform:none}}
 
+
+/* Phase 1 mobile foundation: keep both language selectors and sound control inside the viewport */
+@media(max-width:620px){
+  .tools{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px;
+    align-items:stretch;
+    gap:8px;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    padding:0 2px;
+    margin:0 0 8px;
+  }
+  .tools .language-dropdown{min-width:0;width:100%}
+  .tools .language-trigger{
+    width:100%;
+    min-width:0;
+    min-height:58px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:4px;
+    padding:7px 5px;
+    box-sizing:border-box;
+    text-align:center;
+  }
+  .tools .language-trigger .language-label{font-size:10px;line-height:1.1}
+  .tools .language-trigger .language-current{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-width:0;
+    max-width:100%;
+    gap:4px;
+    white-space:normal;
+    line-height:1.15;
+    font-size:clamp(11px,3.1vw,13px);
+  }
+  .tools .language-trigger .language-name{
+    min-width:0;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+  }
+  .tools .language-trigger .language-chevron{font-size:15px;line-height:1}
+  .tools #mute{
+    position:static;
+    inset:auto;
+    transform:none;
+    align-self:center;
+    justify-self:stretch;
+    width:42px;
+    height:42px;
+    min-width:42px;
+    margin:0;
+    box-sizing:border-box;
+  }
+  .hero{gap:8px;padding:6px 0}
+  .hero .stage{width:clamp(140px,40vw,172px)}
+  .hero .row{gap:4px 12px}
+}
+@media(max-width:350px){
+  .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;gap:5px}
+  .tools #mute{width:38px;height:38px;min-width:38px;font-size:18px}
+  .tools .language-trigger{padding-inline:3px}
+}
+
 </style>
 </head>
 <body>
