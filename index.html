@@ -775,7 +775,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <div class="txt">
 <p>Let’s learn the ABCs together. Tap the star!</p>
 
-<a class="btn" data-gate href="https://youtube.com/@novakidz55?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe</a>
+
 </div>
 </div>
 </section>
@@ -940,7 +940,7 @@ b.onclick=function(){var explanationText="";if(EXPLAIN!==LANG){var translated=tr
 function detectPreferredLanguage(){var prefs=[];try{prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(function(x){return String(x).toLowerCase()})}catch(e){}for(var i=0;i<prefs.length;i++){if(prefs[i]==="ar"||prefs[i].indexOf("ar-")===0)return 1;if(prefs[i]==="id"||prefs[i].indexOf("id-")===0)return 2;if(prefs[i]==="en"||prefs[i].indexOf("en-")===0)return 0}return 0}var preferredLanguage=detectPreferredLanguage(),LANG=preferredLanguage,EXPLAIN=preferredLanguage;try{var sl=localStorage.getItem("nk-learn"),se=localStorage.getItem("nk-explain"),old=localStorage.getItem("nk");if(sl!==null&&[0,1,2].indexOf(+sl)>-1)LANG=+sl;if(se!==null&&[0,1,2].indexOf(+se)>-1)EXPLAIN=+se;else if(old!==null&&[0,1,2].indexOf(+old)>-1)EXPLAIN=+old}catch(e){}
 var GQ=["Ask a grown-up: what is #?","اسأل شخصاً بالغاً: كم يساوي #؟","Tanya orang dewasa: berapa #?"];
 var D=[["Hi, friends!","أهلاً يا أصدقاء!","Halo, teman-teman!"],
-["Let’s learn the ABCs together. Tap the star!","هيا نتعلم الحروف معاً. اضغط على النجمة!","Ayo belajar abjad bersama. Ketuk bintangnya!"],
+["Explore, play and learn something new. Tap the star!","اكتشف والعب وتعلّم شيئاً جديداً. اضغط على النجمة!","Jelajahi, bermain, dan pelajari hal baru. Ketuk bintangnya!"],
 ["Newest video","أحدث فيديو","Video terbaru"],["Subscribe","اشترك","Berlangganan"],
 ["What shall we do?","ماذا نفعل اليوم؟","Mau main apa?"],
 ["Our videos","فيديوهاتنا","Video kami"],["Watch","شاهد","Tonton"],["Videos","فيديوهات","Video"],["Alphabet","الحروف","Abjad"],["Games","ألعاب","Permainan"],["Downloads","تحميلات","Unduhan"],["Songs","أغاني","Lagu"],["Stories","قصص","Cerita"],
