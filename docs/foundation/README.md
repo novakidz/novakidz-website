@@ -1,0 +1,61 @@
+# NovaKidz Foundation Blueprint 1.0
+
+**Status:** Proposed architecture for review  
+**Scope:** Planning documentation only. No application code, database, secrets, infrastructure, DNS, or production settings are changed by this blueprint.
+
+## Purpose
+
+Define a safe, maintainable foundation for a global, family-centred early-learning platform. Initial product scope is ages 2–5, with an architecture that can later support ages 6–12 and institutional use without premature complexity.
+
+## Documents
+
+1. [Application architecture and deployment decision](01-application-architecture.md)
+2. [Database model and data dictionary](02-database-model.md)
+3. [Roles, permissions, privacy and security](03-security-and-permissions.md)
+4. [Learning content model and adaptive learning](04-learning-system.md)
+
+## Proposed product environments
+
+- **Public:** brand, discovery, information, public videos and marketing.
+- **Play:** child-facing learning experience.
+- **Parents:** family accounts, child profiles, progress and controls.
+- **Admin:** content creation, review, translation, publishing and platform operations.
+
+These are separate route groups and permission boundaries in one product, not four independently deployed applications.
+
+## Baseline decisions
+
+- Next.js App Router, TypeScript and Tailwind CSS.
+- Supabase PostgreSQL and Supabase Auth, subject to a proof-of-concept.
+- PostgreSQL Row Level Security (RLS) as a mandatory data boundary.
+- Parent-owned family accounts; children use a profile/session rather than independent email accounts.
+- Structured, versioned and localisable learning content.
+- Rule-based adaptive progression first; no black-box child profiling.
+- No advertising, open chat, public child profiles or child-directed purchase prompts.
+- Accessibility target: WCAG 2.2 AA.
+- Preserve the current static public website while the new app is developed separately.
+
+## Decisions still requiring validation
+
+1. Hosting adapter and runtime: validate Next.js feature compatibility, operational burden, regional latency, observability and cost. Cloudflare currently recommends vinext for new Next.js deployments on Workers; OpenNext is a maintenance/migration path. Do not assume the existing Pages deployment can host the full app unchanged.
+2. Supabase region and data-transfer implications: select after jurisdiction, latency, backup and contractual review.
+3. Legal compliance: obtain qualified review for Indonesia, the US, UK/EU and each intended launch market before collecting children's personal data.
+4. Consent and age-assurance flows: specify against applicable law and product risk assessment.
+5. Subscription/payment provider: choose after merchant-country support, child-safety requirements, refunds, taxes and recurring-payment review.
+
+## Scope boundaries
+
+This is an implementation blueprint, not a legal opinion, final migration, SQL migration, production configuration or security certification. No secrets or real child data belong in this repository's planning documents.
+
+## Source references
+
+- [Next.js App Router](https://nextjs.org/docs/app)
+- [Next.js authentication guidance](https://nextjs.org/docs/app/guides/authentication)
+- [Supabase SSR authentication](https://supabase.com/docs/guides/auth/server-side)
+- [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [Cloudflare Next.js on Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)
+- [Cloudflare OpenNext adapter](https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/)
+- [WCAG 2.2](https://www.w3.org/TR/wcag/)
+- [Indonesia PP 17/2025](https://peraturan.bpk.go.id/Details/316698/pp-no-17-tahun-2025)
+- [Indonesia Permenkomdigi 9/2026](https://peraturan.bpk.go.id/Details/346040/permenkomdigi-no-9-tahun-2026)
+- [FTC COPPA Rule amendments (2025)](https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm)
