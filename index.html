@@ -864,7 +864,7 @@ a:focus-visible,button:focus-visible,.tile:focus-visible{outline:2px solid var(-
 <div id="news" class="news" role="status" hidden><p>Coming soon! Grown-ups, get news when it’s ready.</p><a class="btn g" data-gate href="https://whatsapp.com/channel/0029Vb967WS1t90jUahJsg35" target="_blank" rel="noopener">WhatsApp</a><button class="x" id="nx" aria-label="Close">×</button></div>
 
 <div id="video-player" class="modal player-modal" role="dialog" aria-modal="true" aria-label="Nova Kidz video player" hidden>
-  <div id="player-feed" class="player-feed" aria-label="Scroll vertically to browse videos"></div>
+  <div id="player-feed" class="player-feed" role="region" tabindex="0" aria-label="Scroll vertically to browse videos"></div>
   <button id="video-close" class="player-close" type="button">Close videos ✕</button>
 </div>
 
@@ -1002,7 +1002,7 @@ updateLanguageControls();
 (function videoPlayback(){
   var modal=document.getElementById("video-player"),feed=document.getElementById("player-feed"),close=document.getElementById("video-close"),latest=document.getElementById("latest-preview");
   if(!modal||!feed||!close)return;
-  var items=[],slides=[],active=-1,scrollTimer=null;
+  var items=[],slides=[],active=-1,scrollTimer=null,returnFocus=null,previousBodyOverflow="";
   function collect(){
     items=[];
     document.querySelectorAll(".vt[data-video-id]").forEach(function(button){
@@ -1054,10 +1054,10 @@ updateLanguageControls();
     build();
     var index=items.findIndex(function(item){return item.id===id});
     if(index<0)return;
-    modal.hidden=false;document.body.style.overflow="hidden";
+    returnFocus=document.activeElement;previousBodyOverflow=document.body.style.overflow;modal.hidden=false;document.body.style.overflow="hidden";
     feed.scrollTop=index*feed.clientHeight;load(index);close.focus();
   }
-  function stop(){modal.hidden=true;slides.forEach(function(slide){var frame=slide.querySelector("iframe");if(frame)frame.remove()});feed.scrollTop=0;active=-1;document.body.style.overflow="";}
+  function stop(){modal.hidden=true;slides.forEach(function(slide){var frame=slide.querySelector("iframe");if(frame)frame.remove()});feed.scrollTop=0;active=-1;document.body.style.overflow=previousBodyOverflow;if(returnFocus&&returnFocus.isConnected)returnFocus.focus();returnFocus=null;}
   feed.addEventListener("scroll",function(){
     clearTimeout(scrollTimer);
     scrollTimer=setTimeout(function(){
@@ -1073,7 +1073,7 @@ updateLanguageControls();
   if(latest)latest.addEventListener("click",function(){play(latest.dataset.videoId)});
   close.addEventListener("click",stop);
   modal.addEventListener("click",function(event){if(event.target===modal)stop()});
-  document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!modal.hidden)stop()});
+  modal.addEventListener("keydown",function(event){if(modal.hidden)return;if(event.key==="Escape"){event.preventDefault();stop();return}if(event.key==="Tab"){var focusable=[feed,close].filter(function(el){return el&&!el.disabled&&el.getAttribute("aria-hidden")!=="true"}),first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
   window.novaKidzPlayVideo=play;
 })();
 
