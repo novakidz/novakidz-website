@@ -1,9 +1,9 @@
 backend:
   name: github
   repo: novakidz/novakidz-website
-  # Keep CMS writes on the Preview branch. Never point Preview CMS at main.
-  branch: ui-redesign
-  # Cloudflare OAuth Worker URL. Confirm the Worker and GitHub OAuth app are configured before using the CMS.
+  # The production CMS edits the content file on the production branch.
+  branch: main
+  # OAuth Worker and GitHub OAuth app must be configured before signing in.
   base_url: https://novakidz-cms-auth.novakidz55.workers.dev
   auth_endpoint: auth
 media_folder: "uploads"
@@ -17,15 +17,43 @@ collections:
         file: "content/home.json"
         format: "json"
         fields:
-          - { label: "Hero heading", name: "hero_title", widget: "string" }
-          - { label: "Hero introduction", name: "hero_intro", widget: "text" }
-          - { label: "Age note", name: "age_note", widget: "string" }
-          - label: "Learning topics"
-            name: "topics"
-            widget: "list"
+          - label: "Translations"
+            name: "translations"
+            widget: "object"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - { label: "Tag", name: "tag", widget: "string" }
-          - { label: "About heading", name: "about_title", widget: "string" }
-          - { label: "About text", name: "about_text", widget: "text" }
+              - label: "English"
+                name: "en"
+                widget: "object"
+                fields:
+                  - { label: "Hero heading", name: "hero_title", widget: "string" }
+                  - { label: "Hero introduction", name: "hero_intro", widget: "text" }
+                  - { label: "Watch card title", name: "watch_title", widget: "string" }
+                  - { label: "Watch card description", name: "watch_description", widget: "text" }
+                  - { label: "Watch card link text", name: "watch_cta", widget: "string" }
+                  - { label: "Learning card title", name: "learn_title", widget: "string" }
+                  - { label: "Learning card description", name: "learn_description", widget: "text" }
+                  - { label: "Learning card link text", name: "learn_cta", widget: "string" }
+              - label: "Arabic"
+                name: "ar"
+                widget: "object"
+                fields:
+                  - { label: "Hero heading", name: "hero_title", widget: "string" }
+                  - { label: "Hero introduction", name: "hero_intro", widget: "text" }
+                  - { label: "Watch card title", name: "watch_title", widget: "string" }
+                  - { label: "Watch card description", name: "watch_description", widget: "text" }
+                  - { label: "Watch card link text", name: "watch_cta", widget: "string" }
+                  - { label: "Learning card title", name: "learn_title", widget: "string" }
+                  - { label: "Learning card description", name: "learn_description", widget: "text" }
+                  - { label: "Learning card link text", name: "learn_cta", widget: "string" }
+              - label: "Indonesian"
+                name: "id"
+                widget: "object"
+                fields:
+                  - { label: "Hero heading", name: "hero_title", widget: "string" }
+                  - { label: "Hero introduction", name: "hero_intro", widget: "text" }
+                  - { label: "Watch card title", name: "watch_title", widget: "string" }
+                  - { label: "Watch card description", name: "watch_description", widget: "text" }
+                  - { label: "Watch card link text", name: "watch_cta", widget: "string" }
+                  - { label: "Learning card title", name: "learn_title", widget: "string" }
+                  - { label: "Learning card description", name: "learn_description", widget: "text" }
+                  - { label: "Learning card link text", name: "learn_cta", widget: "string" }
