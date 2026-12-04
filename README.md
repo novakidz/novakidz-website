@@ -1,26 +1,33 @@
 # NovaKidz website
 
-Responsive, static NovaKidz website. The active homepage is currently implemented in `index.html`; its interactive features and language content are embedded in that file.
+Responsive, static NovaKidz website. The active homepage is implemented in `index.html`; the editable homepage copy is loaded from `content/home.json`.
 
-## Cloudflare Pages environments
+## Cloudflare Pages
 
 - Production branch: `main` → https://novakidz.pages.dev/
-- Preview branch: `ui-redesign` → https://ui-redesign.novakidz.pages.dev/
+- Legacy Preview branch: `ui-redesign` → https://ui-redesign.novakidz.pages.dev/
 - Framework preset: **None**
 - Build command: leave blank
 - Build output directory: `/`
 
-Changes to `ui-redesign` should be reviewed on the Preview URL before anything is merged into `main`. Do not change the production branch setting.
+The production workflow now targets `main`. Changes to production content are made through the CMS after authentication has been verified.
 
-## CMS status
+## CMS
 
-The Decap CMS editor is located at `/admin/`. Its GitHub backend is configured to write to `ui-redesign`, not `main`, so Preview edits cannot directly change the production branch.
+The Decap CMS editor is located at `/admin/`. Its GitHub backend targets `main`, and the active homepage fetches `content/home.json` at runtime.
 
-**The current CMS content model is not yet connected to the active homepage.** The editor writes `content/home.json`, while the active page currently renders its content from `index.html`. Do not use the CMS to make live homepage copy changes until this integration is redesigned and tested.
+The CMS currently manages translated copy for:
+- Hero heading and introduction
+- Watch card title, description and link text
+- Learning card title, description and link text
 
-The OAuth Worker URL is configured in `admin/config.yml`. Keep GitHub OAuth secrets in Cloudflare Worker secrets only; never commit them to this repository.
+English, Arabic and Indonesian content are kept separate. The homepage retains built-in translations if the content file cannot be loaded.
 
-## Cleanup notes
+**Before using the CMS:** verify that the Cloudflare OAuth Worker and GitHub OAuth application are configured, and complete a test login and content save. OAuth secrets must remain in Cloudflare Worker secrets and must never be committed to this repository.
 
-The active homepage uses embedded styles and scripts. The old standalone `script.js` and `styles.css` files were removed because the active page does not load them. The latest-video API endpoint in `functions/api/latest-video.js` is active and must be preserved.
+The CMS does not manage learning activities, video IDs, video playback, visual assets or the latest-video API.
 
+## Maintenance
+
+- Preserve `functions/api/latest-video.js`; it powers the latest-video feature.
+- The active homepage embeds its styles and scripts. The obsolete standalone `script.js` and `styles.css` files were removed.
