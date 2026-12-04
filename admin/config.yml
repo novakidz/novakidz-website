@@ -3,7 +3,7 @@ backend:
   repo: novakidz/novakidz-website
   # Keep CMS writes on the Preview branch. Never point Preview CMS at main.
   branch: ui-redesign
-  # Set this to the deployed Cloudflare OAuth Worker URL after it is created.
+  # Cloudflare OAuth Worker URL. Confirm the Worker and GitHub OAuth app are configured before using the CMS.
   base_url: https://novakidz-cms-auth.novakidz55.workers.dev
   auth_endpoint: auth
 media_folder: "uploads"
