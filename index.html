@@ -904,13 +904,13 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 var LN="the letter A,bee,see,dee,ee,eff,jee,aitch,eye,jay,kay,el,em,en,oh,pee,cue,ar,ess,tee,you,vee,double you,ex,why,zee".split(","),W="apple,ball,cat,dog,elephant,fish,grapes,hat,ice cream,juice,key,lion,moon,nose,orange,pizza,queen,rainbow,sun,tree,umbrella,violin,whale,xylophone,yellow,zebra".split(","),
 WE="🍎,⚽,🐱,🐶,🐘,🐟,🍇,🎩,🍦,🧃,🔑,🦁,🌙,👃,🍊,🍕,👑,🌈,☀️,🌳,☂️,🎻,🐳,🎶,💛,🦓".split(","),
 NU="one,two,three,four,five,six,seven,eight,nine,ten".split(","),
-CO=[["red","#e5273a"],["orange","#ff7a00"],["yellow","#ffc400"],["green","#4fb80a"],["blue","#0a8fd6"],["purple","#7a4fd0"],["pink","#f0307f"],["brown","#8b5a2b"]],
+CO=[["red","#c51f32","#fff"],["orange","#ff7a00","#4a3500"],["yellow","#ffc400","#4a3500"],["green","#4fb80a","#4a3500"],["blue","#0a8fd6","#4a3500"],["purple","#7a4fd0","#fff"],["pink","#f0307f","#4a3500"],["brown","#8b5a2b","#fff"]],
 AN="🐶 dog woof,🐱 cat meow,🐮 cow moo,🐷 pig oink,🦆 duck quack,🦁 lion roar,🐘 elephant toot,🐵 monkey ooh ooh,🐟 fish blub,🐸 frog ribbit,🐴 horse neigh,🐑 sheep baa".split(","),
 SH=[["circle",'<circle cx="50" cy="50" r="42"/>'],["square",'<rect x="10" y="10" width="80" height="80" rx="6"/>'],["triangle",'<path d="M50 10L92 88H8z"/>'],["rectangle",'<rect x="5" y="25" width="90" height="50" rx="5"/>'],["star",'<path d="M50 8l12 27 29 3-22 20 7 29-26-15-26 15 7-29-22-20 29-3z"/>'],["heart",'<path d="M50 88C20 65 8 48 8 32a22 22 0 0 1 42-9 22 22 0 0 1 42 9c0 16-12 33-42 56z"/>'],["diamond",'<path d="M50 6L94 50 50 94 6 50z"/>'],["oval",'<ellipse cx="50" cy="50" rx="44" ry="30"/>']];
 function items(k){var r=[],i,c;
 if(k=="abc")for(i=0;i<26;i++){c=String.fromCharCode(65+i);r.push({h:c,c:c+" is for "+W[i]+" "+WE[i],s:LN[i]+" is for "+W[i],b:cols[i%8]})}
 if(k=="num")for(i=0;i<10;i++)r.push({h:i+1,c:(i+1)+" "+NU[i]+" "+"⭐".repeat(i+1),s:NU[i],b:cols[i%8]});
-if(k=="col")CO.forEach(function(o){r.push({h:"",c:o[0],s:o[0],b:o[1],x:1})});
+if(k=="col")CO.forEach(function(o){r.push({h:"",c:o[0],s:o[0],b:o[1],t:o[2],x:1})});
 if(k=="ani")AN.forEach(function(s){var p=s.split(" "),sn=p.slice(2).join(" ");r.push({h:p[0],c:p[0]+" "+p[1]+" says "+sn+"!",s:p[1]+" says "+sn,k:"pl"})});
 if(k=="shp")SH.forEach(function(o,j){r.push({h:'<svg viewBox="0 0 100 100" width="56" height="56" fill="currentColor">'+o[1]+"</svg>",c:o[0],s:o[0],b:cols[j%8]})});
 return r}
@@ -948,7 +948,7 @@ function listForLanguage(language,k){var previous=LANG;LANG=language;var result=
 function room(k){var g=$("#letters");g.innerHTML="";g.className="letters"+(k=="abc"?"":" big");g.dir=LANG===1?"rtl":"ltr";g.lang=["en","ar","id"][LANG];
 document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.k==k)});
 var learningItems=listForLanguage(LANG,k),explanationItems=listForLanguage(EXPLAIN,k);
-learningItems.forEach(function(o,i){var b=document.createElement("button");b.className="lt"+(o.k?" "+o.k:"");b.innerHTML=o.h;if(o.b)b.style.background=o.b;if(o.b&&!o.x&&i%8===2)b.style.color="#4a3500";b.setAttribute("aria-label",cap(o.c));
+learningItems.forEach(function(o,i){var b=document.createElement("button");b.className="lt"+(o.k?" "+o.k:"");b.innerHTML=o.h;if(o.b)b.style.background=o.b;if(o.t)b.style.color=o.t;else if(o.b&&!o.x&&i%8===2)b.style.color="#4a3500";b.setAttribute("aria-label",cap(o.c));
 b.onclick=function(){var explanationText="";if(EXPLAIN!==LANG){var translated=translatedLesson(k,o,i,EXPLAIN);explanationText=translated?explanationLabel(EXPLAIN)+translated:""}note(262*Math.pow(2,(sc[i%7]+12*Math.floor(i/14))/12));say(o.s);$("#say").textContent=cap(o.c)+(explanationText?"\n"+explanationText:"");b.classList.remove("hop");void b.offsetWidth;b.classList.add("hop")};g.appendChild(b)})}
 function detectPreferredLanguage(){var prefs=[];try{prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(function(x){return String(x).toLowerCase()})}catch(e){}for(var i=0;i<prefs.length;i++){if(prefs[i]==="ar"||prefs[i].indexOf("ar-")===0)return 1;if(prefs[i]==="id"||prefs[i].indexOf("id-")===0)return 2;if(prefs[i]==="en"||prefs[i].indexOf("en-")===0)return 0}return 0}var preferredLanguage=detectPreferredLanguage(),LANG=preferredLanguage,EXPLAIN=preferredLanguage;try{var sl=localStorage.getItem("nk-learn"),se=localStorage.getItem("nk-explain"),old=localStorage.getItem("nk");if(sl!==null&&[0,1,2].indexOf(+sl)>-1)LANG=+sl;if(se!==null&&[0,1,2].indexOf(+se)>-1)EXPLAIN=+se;else if(old!==null&&[0,1,2].indexOf(+old)>-1)EXPLAIN=+old}catch(e){}
 var GQ=["Ask a grown-up: what is #?","اسأل شخصاً بالغاً: كم يساوي #؟","Tanya orang dewasa: berapa #?"];
