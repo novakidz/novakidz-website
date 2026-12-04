@@ -31,7 +31,7 @@ async function validState(state: string, secret: string): Promise<boolean> {
   const parts = state.split(".");
   if (parts.length !== 3) return false;
   const [timestamp, nonce, signature] = parts;
-  if (!/^\d+$/.test(timestamp) || !/^[a-f0-9]{32}$/.test(nonce)) return false;
+  if (!/^\\d+$/.test(timestamp) || !/^[a-f0-9]{32}$/.test(nonce)) return false;
   const age = Date.now() - Number(timestamp);
   if (age < 0 || age > 10 * 60 * 1000) return false;
   const expected = await signState(timestamp + "." + nonce, secret);
@@ -43,8 +43,19 @@ async function validState(state: string, secret: string): Promise<boolean> {
 
 function popup(status: string, token = ""): Response {
   const message = "authorization:github:" + status + ":" + JSON.stringify({ token });
-  const html = '<!doctype html><html><body><p>Completing NovaKidz sign-in…</p><script>if (window.opener) { window.opener.postMessage(' + JSON.stringify(message) + ', "https://novakidz.pages.dev"); } window.close();<\\/script></body></html>';
-  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  const safeMessage = JSON.stringify(message).replace(/</g, "\\u003c");
+  // This is a Worker-generated HTML document, so the script tag must close normally.
+  const html = `<!doctype html><html><body><p>Completing NovaKidz sign-in…</p><script>
+    (function () {
+      if (window.opener) {
+        window.opener.postMessage(${safeMessage}, "https://novakidz.pages.dev");
+        window.close();
+      } else {
+        document.body.textContent = "Sign-in response received. Return to the NovaKidz tab; if it has not updated, close this tab and retry.";
+      }
+    })();
+  </script></body></html>`;
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 export default {
