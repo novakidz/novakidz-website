@@ -1033,6 +1033,9 @@ updateLanguageControls();
     poster.hidden=true;
   }
   function build(){
+    modal.setAttribute("aria-label",["Nova Kidz video player","مشغل فيديو نوفا كيدز","Pemutar video Nova Kidz"][EXPLAIN]);
+    feed.setAttribute("aria-label",["Scroll vertically to browse videos","مرر عموديًا لتصفح الفيديوهات","Gulir vertikal untuk menjelajahi video"][EXPLAIN]);
+    close.textContent=["Close videos ✕","إغلاق الفيديوهات ✕","Tutup video ✕"][EXPLAIN];
     collect();feed.innerHTML="";slides=[];
     items.forEach(function(item,index){
       var slide=document.createElement("section");slide.className="feed-slide";
