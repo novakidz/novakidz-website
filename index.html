@@ -910,7 +910,7 @@ SH=[["circle",'<circle cx="50" cy="50" r="42"/>'],["square",'<rect x="10" y="10"
 function items(k){var r=[],i,c;
 if(k=="abc")for(i=0;i<26;i++){c=String.fromCharCode(65+i);r.push({h:c,c:c+" is for "+W[i]+" "+WE[i],s:LN[i]+" is for "+W[i],b:cols[i%8]})}
 if(k=="num")for(i=0;i<10;i++)r.push({h:i+1,c:(i+1)+" "+NU[i]+" "+"⭐".repeat(i+1),s:NU[i],b:cols[i%8]});
-if(k=="col")CO.forEach(function(o,i){var label=T[LANG].C[i];r.push({h:label,c:label,s:label,b:o[1],t:o[2],x:1})});
+if(k=="col")CO.forEach(function(o){r.push({h:"",c:o[0],s:o[0],b:o[1],t:o[2],x:1})});
 if(k=="ani")AN.forEach(function(s){var p=s.split(" "),sn=p.slice(2).join(" ");r.push({h:p[0],c:p[0]+" "+p[1]+" says "+sn+"!",s:p[1]+" says "+sn,k:"pl"})});
 if(k=="shp")SH.forEach(function(o,j){r.push({h:'<svg viewBox="0 0 100 100" width="56" height="56" fill="currentColor">'+o[1]+"</svg>",c:o[0],s:o[0],b:cols[j%8]})});
 return r}
