@@ -5,8 +5,7 @@ interface Env {
 }
 
 const ALLOWED_ORIGINS = new Set([
-  "https://novakidz.pages.dev",
-  "https://ui-redesign.novakidz.pages.dev"
+  "https://novakidz.pages.dev"
 ]);
 
 function randomNonce(): string {
