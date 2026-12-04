@@ -1093,7 +1093,7 @@ updateLanguageControls();
       image.alt=v.title;
       title.textContent=v.title;
       card.dataset.videoId=v.videoId;
-      card.setAttribute("aria-label","Play latest video: "+v.title);
+      card.setAttribute("aria-label",["Play latest video: ","تشغيل أحدث فيديو: ","Putar video terbaru: "][EXPLAIN]+v.title);
       card.hidden=false;
     })
     .catch(function(){card.hidden=true});
