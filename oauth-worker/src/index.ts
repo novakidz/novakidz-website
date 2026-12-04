@@ -43,7 +43,8 @@ async function validState(state: string, secret: string): Promise<boolean> {
 
 function popup(status: string, token = ""): Response {
   const message = "authorization:github:" + status + ":" + JSON.stringify({ token });
-  const html = '<!doctype html><html><body><p>Completing NovaKidz sign-in…</p><script>if (window.opener) { window.opener.postMessage(' + JSON.stringify(message) + ', "https://novakidz.pages.dev"); } window.close();<\\/script></body></html>';
+  // Split the closing tag so the generated HTML contains a real </script> tag.
+  const html = '<!doctype html><html><body><p>Completing NovaKidz sign-in…</p><script>if (window.opener) { window.opener.postMessage(' + JSON.stringify(message) + ', "https://novakidz.pages.dev"); } window.close();</scr' + 'ipt></body></html>';
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
