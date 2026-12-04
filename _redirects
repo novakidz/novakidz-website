@@ -1,0 +1,4 @@
+# Ensure the production CMS admin resolves to its actual static entry point.
+/admin /admin/index.html 200
+/admin/ /admin/index.html 200
+/admin/* /admin/index.html 200
