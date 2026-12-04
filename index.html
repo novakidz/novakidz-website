@@ -1076,7 +1076,7 @@ updateLanguageControls();
   if(latest)latest.addEventListener("click",function(){play(latest.dataset.videoId)});
   close.addEventListener("click",stop);
   modal.addEventListener("click",function(event){if(event.target===modal)stop()});
-  modal.addEventListener("keydown",function(event){if(modal.hidden)return;if(event.key==="Escape"){event.preventDefault();stop();return}if(event.key==="Tab"){var focusable=[feed,close].filter(function(el){return el&&!el.disabled&&el.getAttribute("aria-hidden")!=="true"}),first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
+  modal.addEventListener("keydown",function(event){if(modal.hidden)return;if(event.key==="Escape"){event.preventDefault();stop();return}if(event.key==="Tab"){var focusable=Array.prototype.slice.call(modal.querySelectorAll("button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])")).filter(function(el){return !el.hidden&&el.getAttribute("aria-hidden")!=="true"&&el.getClientRects().length});if(!focusable.length){event.preventDefault();close.focus();return}var first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){event.preventDefault();first.focus()}}});document.addEventListener("focusin",function(event){if(!modal.hidden&&!modal.contains(event.target))close.focus()});
   window.novaKidzPlayVideo=play;
 })();
 
