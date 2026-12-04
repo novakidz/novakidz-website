@@ -5,12 +5,11 @@ Responsive, static NovaKidz website. The active homepage is implemented in `inde
 ## Cloudflare Pages
 
 - Production branch: `main` → https://novakidz.pages.dev/
-- Legacy Preview branch: `ui-redesign` → https://ui-redesign.novakidz.pages.dev/
 - Framework preset: **None**
 - Build command: leave blank
 - Build output directory: `/`
 
-The production workflow now targets `main`. Changes to production content are made through the CMS after authentication has been verified.
+The production workflow targets `main`. Changes to production content are made through the CMS after authentication has been verified.
 
 ## CMS
 
