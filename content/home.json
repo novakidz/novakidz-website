@@ -1,27 +1,34 @@
 {
-  "hero_title": "Big ideas made fun for little minds!",
-  "hero_intro": "Learn, play and grow with joyful videos and playful discoveries. Every little adventure starts here.",
-  "age_note": "Playful learning for curious little minds",
-  "topics": [
-    {
-      "title": "ABC & Letters",
-      "description": "Letters, sounds and first words — let's learn our ABCs!",
-      "tag": "Letters & sounds"
+  "translations": {
+    "en": {
+      "hero_title": "Hi, friends!",
+      "hero_intro": "Explore, play and learn something new. Tap the star!",
+      "watch_title": "Watch & Enjoy",
+      "watch_description": "Videos, songs, stories and fun discoveries.",
+      "watch_cta": "Explore videos →",
+      "learn_title": "Learn & Explore",
+      "learn_description": "ABC, numbers, colours, animals and shapes.",
+      "learn_cta": "Start learning →"
     },
-    {
-      "title": "Animal Friends",
-      "description": "Meet lovely animals and discover the sounds they make.",
-      "tag": "Meet the animals"
+    "ar": {
+      "hero_title": "أهلاً يا أصدقاء!",
+      "hero_intro": "اكتشف والعب وتعلّم شيئاً جديداً. اضغط على النجمة!",
+      "watch_title": "شاهد واستمتع",
+      "watch_description": "فيديوهات وأغانٍ وقصص واكتشافات ممتعة.",
+      "watch_cta": "استكشف الفيديوهات ←",
+      "learn_title": "تعلّم واستكشف",
+      "learn_description": "الحروف والأرقام والألوان والحيوانات والأشكال.",
+      "learn_cta": "ابدأ التعلّم ←"
     },
-    {
-      "title": "Fruits & Veggies",
-      "description": "Explore colourful foods, new names and healthy bites.",
-      "tag": "Yummy discoveries"
-    },
-    {
-      "title": "Colours & Shapes",
-      "description": "Spot bright colours and playful shapes all around us.",
-      "tag": "Colours & shapes"
+    "id": {
+      "hero_title": "Halo, teman-teman!",
+      "hero_intro": "Jelajahi, bermain, dan pelajari hal baru. Ketuk bintangnya!",
+      "watch_title": "Tonton & Nikmati",
+      "watch_description": "Video, lagu, cerita, dan penemuan seru.",
+      "watch_cta": "Jelajahi video →",
+      "learn_title": "Belajar & Jelajahi",
+      "learn_description": "Abjad, angka, warna, hewan, dan bentuk.",
+      "learn_cta": "Mulai belajar →"
     }
-  ]
+  }
 }
