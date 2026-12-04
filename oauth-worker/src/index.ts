@@ -4,47 +4,35 @@ interface Env {
   GITHUB_REPO_PRIVATE?: string;
 }
 
-function randomNonce(): string {
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+function toBase64Url(bytes: Uint8Array): string {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
 }
 
-async function signState(message: string, secret: string): Promise<string> {
+async function signState(nonce: string, secret: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign", "verify"]
+    ["sign"]
   );
-  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, "0")).join("");
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(nonce));
+  return toBase64Url(new Uint8Array(signature));
 }
 
-async function createState(secret: string): Promise<string> {
-  const message = Date.now().toString() + "." + randomNonce();
-  return message + "." + await signState(message, secret);
-}
-
-async function validState(state: string, secret: string): Promise<boolean> {
+async function verifyState(state: string | null, secret: string): Promise<boolean> {
+  if (!state || !secret) return false;
   const parts = state.split(".");
-  if (parts.length !== 3) return false;
-  const [timestamp, nonce, signature] = parts;
-  if (!/^\\d+$/.test(timestamp) || !/^[a-f0-9]{32}$/.test(nonce)) return false;
-  const age = Date.now() - Number(timestamp);
-  if (age < 0 || age > 10 * 60 * 1000) return false;
-  const expected = await signState(timestamp + "." + nonce, secret);
-  if (signature.length !== expected.length) return false;
-  let mismatch = 0;
-  for (let i = 0; i < signature.length; i++) mismatch |= signature.charCodeAt(i) ^ expected.charCodeAt(i);
-  return mismatch === 0;
+  if (parts.length !== 2) return false;
+  const expected = await signState(parts[0], secret);
+  return expected === parts[1];
 }
 
 function popup(status: string, token = ""): Response {
   const message = "authorization:github:" + status + ":" + JSON.stringify({ token });
   const safeMessage = JSON.stringify(message).replace(/</g, "\\u003c");
-  // This is a Worker-generated HTML document, so the script tag must close normally.
   const html = `<!doctype html><html><body><p>Completing NovaKidz sign-in…</p><script>
     (function () {
       if (window.opener) {
@@ -55,7 +43,9 @@ function popup(status: string, token = ""): Response {
       }
     })();
   </script></body></html>`;
-  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  return new Response(html, {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+  });
 }
 
 export default {
@@ -66,23 +56,30 @@ export default {
     if (url.pathname === "/auth") {
       if (url.searchParams.get("provider") !== "github") return new Response("Invalid provider", { status: 400 });
       if (!env.GITHUB_OAUTH_ID || !env.GITHUB_OAUTH_SECRET) return new Response("GitHub OAuth credentials are not configured.", { status: 500 });
-      const state = await createState(env.GITHUB_OAUTH_SECRET);
-      const scope = env.GITHUB_REPO_PRIVATE === "1" ? "repo,user" : "public_repo,user";
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      const nonce = toBase64Url(bytes);
+      const state = nonce + "." + await signState(nonce, env.GITHUB_OAUTH_SECRET);
       const callback = url.origin + "/callback?provider=github";
       const target = new URL("https://github.com/login/oauth/authorize");
       target.searchParams.set("client_id", env.GITHUB_OAUTH_ID);
       target.searchParams.set("redirect_uri", callback);
-      target.searchParams.set("scope", scope);
+      target.searchParams.set("scope", env.GITHUB_REPO_PRIVATE === "1" ? "repo,user" : "public_repo,user");
       target.searchParams.set("state", state);
-      return Response.redirect(target.toString(), 302);
+      return new Response(null, {
+        status: 302,
+        headers: { Location: target.toString(), "Cache-Control": "no-store" }
+      });
     }
 
     if (url.pathname === "/callback") {
       if (url.searchParams.get("provider") !== "github") return new Response("Invalid provider", { status: 400 });
       const code = url.searchParams.get("code");
       const state = url.searchParams.get("state");
-      if (!code || !state || !(await validState(state, env.GITHUB_OAUTH_SECRET || ""))) {
-        return new Response("OAuth state check failed. Close this window and retry.", { status: 400 });
+      if (!code || !(await verifyState(state, env.GITHUB_OAUTH_SECRET))) {
+        return new Response("OAuth state check failed. Close this window and retry.", {
+          status: 400, headers: { "Cache-Control": "no-store" }
+        });
       }
       const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
         method: "POST",
@@ -95,7 +92,11 @@ export default {
         })
       });
       const data = await tokenResponse.json() as { access_token?: string };
-      if (!tokenResponse.ok || !data.access_token) return new Response("GitHub authorization failed. Check OAuth app settings and Worker secrets.", { status: 502 });
+      if (!tokenResponse.ok || !data.access_token) {
+        return new Response("GitHub authorization failed. Check OAuth app settings and Worker secrets.", {
+          status: 502, headers: { "Cache-Control": "no-store" }
+        });
+      }
       return popup("success", data.access_token);
     }
 
