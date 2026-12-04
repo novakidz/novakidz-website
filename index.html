@@ -944,7 +944,7 @@ return entry?entry[language]:"";
 function translatedAbcWord(word,language){var entry=ABC_WORDS[(word||"").toLowerCase()];return entry?entry[language]:"";}
 function explanationLabel(language){return ["Translation: ","الترجمة: ","Terjemahan: "][language]}
 function listForLanguage(language,k){var previous=LANG;LANG=language;var result=language?items2(k):items(k);LANG=previous;return result}
-function room(k){var g=$("#letters");g.innerHTML="";g.className="letters"+(k=="abc"?"":" big");
+function room(k){var g=$("#letters");g.innerHTML="";g.className="letters"+(k=="abc"?"":" big");g.dir=LANG===1?"rtl":"ltr";
 document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.k==k)});
 var learningItems=listForLanguage(LANG,k),explanationItems=listForLanguage(EXPLAIN,k);
 learningItems.forEach(function(o,i){var b=document.createElement("button");b.className="lt"+(o.k?" "+o.k:"");b.innerHTML=o.h;if(o.b)b.style.background=o.b;if(o.b&&!o.x&&i%8===2)b.style.color="#4a3500";b.setAttribute("aria-label",cap(o.c));
