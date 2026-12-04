@@ -975,7 +975,7 @@ function nd(n){return LANG==1?String(n).replace(/\d/g,function(d){return"٠١٢�
 function items2(k){var t=T[LANG],r=[];
 if(k=="abc")t.L.forEach(function(l,i){r.push({h:l,c:l+t.j+t.W[i]+" "+t.E[i],s:t.LN[i]+t.j+t.W[i],b:cols[i%8]})});
 if(k=="num")t.N.forEach(function(n,i){r.push({h:nd(i+1),c:nd(i+1)+" "+n+" "+"⭐".repeat(i+1),s:n,b:cols[i%8]})});
-if(k=="col")t.C.forEach(function(n,i){r.push({h:"",c:n,s:n,b:CO[i][1],x:1})});
+if(k=="col")t.C.forEach(function(n,i){r.push({h:"",c:n,s:n,b:CO[i][1],t:CO[i][2],x:1})});
 if(k=="ani")t.A.forEach(function(s){var p=s.split(" ");r.push({h:p[0],c:s,s:p.slice(1).join(" "),k:"pl"})});
 if(k=="shp")t.S.forEach(function(n,j){r.push({h:'<svg viewBox="0 0 100 100" width="56" height="56" fill="currentColor">'+SH[j][1]+"</svg>",c:n,s:n,b:cols[j%8]})});
 return r}
