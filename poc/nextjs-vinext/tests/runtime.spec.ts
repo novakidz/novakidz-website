@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 test("App Router server-rendered page and client hydration",async({page})=>{await page.goto("/runtime-check");await expect(page.getByRole("heading",{name:"Platform foundation test"})).toBeVisible();await expect(page.getByText("This timestamp was rendered by the server component:")).toBeVisible();const button=page.getByRole("button",{name:"Test client interaction"});await expect(page.getByText("Button interaction count: 0")).toBeVisible();await button.click();await expect(page.getByText("Button interaction count: 1")).toBeVisible();});
 test("product homepage opens the NovaKidz platform instead of the engineering test screen",async({page})=>{
   await page.goto("/");
-  await expect(page).toHaveURL(/\\/en\\/platform$/);
+  await expect(page).toHaveURL(/\/en\/platform$/);
   await expect(page.getByRole("heading",{name:"A little world of big discoveries."})).toBeVisible();
 });
 test("API health route returns the synthetic health payload",async({request})=>{const response=await request.get("/api/health");expect(response.ok()).toBeTruthy();expect(await response.json()).toMatchObject({ok:true,app:"novakidz-platform-poc",purpose:"runtime-validation",data:"synthetic-only"});});
