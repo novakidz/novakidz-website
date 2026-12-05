@@ -60,31 +60,21 @@ test("Arabic interface is RTL and links remain localised",async({page})=>{await 
 test("language switch preserves the current environment",async({page})=>{await page.goto("/id/parents");await page.getByRole("navigation",{name:"Bahasa"}).getByRole("link",{name:"AR"}).click();await expect(page).toHaveURL(/\/ar\/parents$/);await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");});
 test("unknown locale and environment return not found",async({request})=>{expect((await request.get("/fr/platform")).status()).toBe(404);expect((await request.get("/en/unknown")).status()).toBe(404);});
 
-test("first playable shape activity appears within Shapes and supports correct, retry, next and restart",async({page})=>{
+test("Shapes topic shows one set of eight learning cards without a duplicate activity",async({page})=>{
   await page.goto("/en/play");
   await page.getByRole("tab",{name:"Shapes"}).click();
-  await expect(page.getByRole("heading",{name:"Shape explorer"})).toBeVisible();
-  await expect(page.getByText("Find this shape")).toBeVisible();
-  await page.locator(".shape-options").getByRole("button",{name:"Square"}).click();
-  await expect(page.getByText("Not quite. Have another look.")).toBeVisible();
-  await page.locator(".shape-options").getByRole("button",{name:"Circle"}).click();
-  await expect(page.getByText("Well done! You found it.")).toBeVisible();
-  await page.getByRole("button",{name:"Next shape"}).click();
-  await page.locator(".shape-options").getByRole("button",{name:"Square"}).click();
-  await page.getByRole("button",{name:"Next shape"}).click();
-  await page.locator(".shape-options").getByRole("button",{name:"Triangle"}).click();
-  await page.getByRole("button",{name:"You explored all three shapes. Lovely work!"}).click();
-  await expect(page.getByText("You explored all three shapes. Lovely work!")).toBeVisible();
-  await page.getByRole("button",{name:"Play again"}).click();
-  await expect(page.getByText("Shape 1 of 3")).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Shape explorer"})).toHaveCount(0);
+  await expect(page.locator("#learning-tiles button")).toHaveCount(8);
+  await expect(page.locator("#learning-tiles")).toContainText("Circle");
+  await expect(page.locator("#learning-tiles")).toContainText("Oval");
 });
-test("shape activity is localised in Arabic and Indonesian",async({page})=>{
+test("shape learning cards are localised in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
   await page.getByRole("tab",{name:"الأشكال"}).click();
-  await expect(page.getByRole("heading",{name:"مستكشف الأشكال"})).toBeVisible();
-  await expect(page.locator(".shape-options").getByRole("button",{name:"دائرة"})).toBeVisible();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(8);
+  await expect(page.locator("#learning-tiles")).toContainText("دائرة");
   await page.goto("/id/play");
   await page.getByRole("tab",{name:"Bentuk"}).click();
-  await expect(page.getByRole("heading",{name:"Penjelajah Bentuk"})).toBeVisible();
-  await expect(page.locator(".shape-options").getByRole("button",{name:"Lingkaran"})).toBeVisible();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(8);
+  await expect(page.locator("#learning-tiles")).toContainText("Lingkaran");
 });
