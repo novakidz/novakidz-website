@@ -46,26 +46,7 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 @media (prefers-reduced-motion:no-preference) { a { transition:color 140ms ease,background-color 140ms ease; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; } }
 @media (max-width:760px) { .platform-header { align-items:flex-start; flex-direction:column; } .header-tools { width:100%; justify-content:flex-start; } .platform-nav,.language-nav { width:100%; } .platform-hero { padding-top:38px; } .environment-grid,.learning-grid,.workflow-grid { grid-template-columns:1fr; } .environment-card,.learning-card,.workflow-card { min-height:auto; } .learning-number,.workflow-step { margin-bottom:14px; } }
-
-.shape-activity { margin-top:28px; padding:clamp(22px,4vw,34px); border:1px solid var(--line); border-radius:24px; background:var(--surface); }
-.shape-activity h2 { margin:0 0 8px; font-size:clamp(22px,4vw,30px); }
-.shape-instruction,.shape-progress { color:var(--muted); line-height:1.6; }
-.shape-target { display:grid; place-items:center; gap:12px; margin:22px auto; padding:18px; width:min(100%,260px); min-height:170px; border-radius:20px; background:var(--canvas); text-align:center; }
-.shape-target-label { font-weight:700; }
-.shape-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-.shape-option { display:grid; place-items:center; gap:12px; min-height:130px; border:2px solid var(--line); border-radius:18px; background:white; color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
-.shape-option:hover { border-color:var(--accent); background:#eaf4ef; }
-.shape-option:disabled { cursor:default; opacity:.7; }
-.shape-symbol { display:block; width:54px; height:54px; background:#4f8f8a; }
-.shape-symbol.circle { border-radius:50%; }
-.shape-symbol.square { border-radius:8px; background:#e7a84b; }
-.shape-symbol.triangle { width:0; height:0; background:transparent; border-left:30px solid transparent; border-right:30px solid transparent; border-bottom:54px solid #8b78b7; }
-.shape-feedback { min-height:32px; margin:18px 0 8px; font-weight:700; }
-.shape-feedback[aria-live] { color:var(--accent); }
-.shape-actions { display:flex; justify-content:center; margin-top:10px; }
-.shape-actions button { min-width:150px; min-height:48px; }
-@media (max-width:520px) { .shape-options { gap:8px; } .shape-option { min-height:112px; padding:10px 4px; font-size:14px; } .shape-symbol { width:44px; height:44px; } .shape-symbol.triangle { width:0; height:0; border-left-width:25px; border-right-width:25px; border-bottom-width:44px; } }
-
+\n
 
 /* Stage 7 — migrated, touch-friendly Learning Room */
 .learning-room { margin-top:8px; padding:clamp(20px,4vw,34px); border:1px solid var(--line); border-radius:24px; background:var(--surface); }
