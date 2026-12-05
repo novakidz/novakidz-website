@@ -41,3 +41,25 @@ jobs:
         run: npm run test:e2e
         env:
           CI: true
+
+      - name: Set isolated preview Worker name
+        if: success()
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            node -e "const fs=require('node:fs'); const p='.cloudflare/output/v1/workers/default/worker.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.name='preview-7'; fs.writeFileSync(p, JSON.stringify(c));"
+          else
+            echo "CLOUDFLARE_API_TOKEN is not configured; deployment will be skipped."
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Deploy isolated Preview 7 Worker
+        if: success()
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            npx cf deploy --prebuilt --mode production
+          else
+            echo "Skipping deployment because CLOUDFLARE_API_TOKEN is missing."
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: de9ae5e9d173cd55f731cfecb3c27219
