@@ -136,3 +136,12 @@ The standalone Stage 6 shape-matching activity was removed from the Shapes topic
 The Stage 7 workflow runs dependency installation, a production Worker build, and Playwright tests against the local Worker runtime. Only after all checks pass does it deploy the isolated Preview 7 Worker. It does not deploy or replace the existing production site. The mobile topic bar uses a three-column grid so all five topics remain visible without horizontal scrolling on narrow screens.
 
 Educational review, native-language review, child usability testing with appropriate consent, and accessibility review remain outstanding before any public release.
+
+
+## Stage 8 — educational content foundation
+
+The first structured curriculum catalogue lives in `lib/learning-catalogue.ts`. It defines five learning pillars, flexible age-band guidance for ages 2–3, 3–4 and 4–5, fifteen draft objectives (three per pillar), observable evidence, translation readiness and seven reusable activity-template types.
+
+All initial objectives remain explicitly marked as draft. English wording, Arabic and Indonesian translations, age guidance and observable evidence require review by qualified early-years educators and local-language reviewers before publication. This catalogue is static synthetic content only: it does not connect to a database, child profiles, accounts, analytics or progress tracking.
+
+The Stage 8 catalogue integrity test checks pillar coverage, objective IDs, age bands, evidence fields, draft status and template coverage.
