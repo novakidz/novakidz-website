@@ -114,3 +114,10 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .letter-step-actions { display:flex; gap:8px; }
 .letter-step-button { min-height:40px; padding:8px 14px; border:1px solid var(--line); background:#fff; color:var(--ink); font-size:13px; font-weight:700; }
 .letter-step-button:disabled { opacity:.4; cursor:not-allowed; }
+
+.grown-up-gate { max-width: 720px; margin: 0 auto; padding: clamp(28px, 5vw, 52px); border: 1px solid var(--line); border-radius: 28px; background: #fff; }
+.grown-up-gate h2 { margin: 12px 0; color: var(--ink); font-size: clamp(26px, 4vw, 36px); }
+.grown-up-gate > p:not(.eyebrow) { color: var(--muted); line-height: 1.65; }
+.grown-up-confirm { min-height: 52px; margin-top: 18px; padding: 12px 20px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.grown-up-confirm:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.grown-up-gate .grown-up-note { margin-top: 18px; font-size: 13px; }
