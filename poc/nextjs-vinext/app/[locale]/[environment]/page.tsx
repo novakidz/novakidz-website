@@ -35,7 +35,7 @@ export default async function LocalisedEnvironmentPage({params}:{params:Promise<
       </details>
     ) : environment === "play" ? (
       <>
-        <LearningRoom locale={locale} activityCopy={copy.activity} />
+        <LearningRoom locale={locale} />
       </>
     ) : (
       <div className={gridClass}>{page.cards.map((card,index)=><article className={cardClass} key={card.title}>
