@@ -1,6 +1,6 @@
 # NovaKidz Next.js / vinext Hosting Proof of Concept
 
-Status: isolated technical POC. Not production-ready and not deployed.
+Status: isolated technical POC. Build and four local Worker-runtime browser tests passed on 5 December 2026. Not production-ready and not deployed.
 
 ## Purpose
 
@@ -64,6 +64,21 @@ It then:
 
 There is no push-triggered duplicate workflow, no CI branch-write permission, and no deploy step. The workflow must never call `wrangler deploy`, `cf deploy`, or modify Cloudflare account resources.
 
+## Verified results — 5 December 2026
+
+GitHub Actions run #10 completed successfully on commit `c6b329b6f9eb29b42cab4edb69d09b0a40e0db9c`.
+
+- Locked dependency installation: passed.
+- Production Worker bundle build: passed.
+- Chromium installation: passed.
+- Playwright against the local Cloudflare Vite/Workers preview runtime: 4 tests passed.
+- App Router page, server-rendered timestamp, client hydration and button interaction: passed.
+- Synthetic `/api/health` route: passed.
+- Suspense streaming route: passed.
+- HTTP response delivered multiple non-empty chunks containing the Suspense fallback and resolved content: passed.
+
+This validates the narrow routes and behaviors exercised by this POC. It is not a complete conformance test of every React Server Components protocol path, nor a deployed Cloudflare account/production test.
+
 ## Beta and compatibility limits
 
 vinext is beta software. A passing POC establishes only that the tested routes and runtime features work with the exact dependency versions recorded by this branch at the time of the run.
@@ -72,6 +87,6 @@ It does not establish production readiness for the full NovaKidz platform. A lat
 
 ## Decision gate
 
-Keep PR #10 open and in draft until the scaffold is committed, the production build succeeds, and the local Worker runtime/browser tests pass. Record actual CI results and limitations before requesting merge.
+The initial build and runtime validation gate has passed. PR #10 remains open and in draft for final review of the generated scaffold, dependency/security posture, and exact diff before merge. No production deployment is part of this POC.
 
 The existing static website remains the production website throughout this experiment.
