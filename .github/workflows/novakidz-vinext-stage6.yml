@@ -39,6 +39,7 @@ jobs:
           name: preview-6-build
           path: .cloudflare/output/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 2
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
