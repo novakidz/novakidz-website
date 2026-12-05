@@ -10,7 +10,7 @@ const workflow = [
 export default function AdminPage() {
   return (
     <EnvironmentShell
-      audience="AUTHORised STAFF"
+      audience="STAFF & CONTENT TEAM"
       title="Quality learning starts behind the scenes."
       description="A dedicated workspace for responsible content operations and platform stewardship."
     >
