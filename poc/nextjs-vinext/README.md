@@ -90,3 +90,16 @@ It does not establish production readiness for the full NovaKidz platform. A lat
 The final build and runtime validation gate has passed on the latest PR commit. The reviewed diff contains only the isolated POC directory and this dedicated CI workflow. No production deployment is part of this POC.
 
 The existing static website remains the production website throughout this experiment.
+
+## Stage 4 — platform skeleton
+
+The isolated POC now includes a first navigable application shell:
+
+- `/platform`: overview and navigation.
+- `/play`: child-facing concept for the five approved learning pillars.
+- `/parents`: parent and guardian feature concept.
+- `/admin`: content workflow concept for staff.
+
+These routes use shared presentation components and responsive styling. They contain illustrative copy only. They do not implement authentication, authorisation, family accounts, child profiles, content management, persistence, analytics or payments. The Admin route is intentionally unprotected in this non-deployed prototype and must not be exposed as a live service.
+
+Playwright adds browser checks for the four route surfaces. The original runtime, API and streaming tests remain in place.
