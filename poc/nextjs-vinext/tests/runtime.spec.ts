@@ -166,6 +166,8 @@ test("activity validator rejects duplicate IDs, missing objective links and unsa
 test("Stage 8B activity explorer offers interactive choices and an honest video placeholder",async({page})=>{
   await page.goto("/en/play");
   await expect(page.getByRole("heading",{name:"Try a little activity"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Picture match"})).toBeVisible();
+  await expect(page.getByText("Which picture shows a bird?")).toBeVisible();
   await page.getByRole("button",{name:"Bird",exact:false}).click();
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
   await page.getByRole("button",{name:"Count the fruit"}).click();
