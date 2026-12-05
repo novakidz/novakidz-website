@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { locales, messages, type Locale, type Environment } from "../lib/i18n";
+import { LocaleDocumentSync } from "./locale-document-sync";
 
 export function EnvironmentShell({ audience, title, description, children, locale = "en", environment = "platform" }: {
   audience: string; title: string; description: string; children: ReactNode; locale?: Locale; environment?: Environment;
 }) {
   const copy = messages[locale];
   return <div className="locale-frame" lang={locale} dir={copy.direction}>
+    <LocaleDocumentSync locale={locale} />
     <main className="platform-shell">
       <header className="platform-header">
         <Link className="brand" href={`/${locale}/platform`} aria-label={copy.brandLabel}><span className="brand-mark" aria-hidden="true">N</span><span>{copy.brandLabel}</span></Link>
