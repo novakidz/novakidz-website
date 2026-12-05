@@ -108,3 +108,9 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
   .learning-tile { min-height:120px; }
 }
 @media (max-width:380px) { .learning-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.letter-stepper { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 10px; }
+.letter-step-count { color:var(--muted); font-size:13px; font-weight:700; }
+.letter-step-actions { display:flex; gap:8px; }
+.letter-step-button { min-height:40px; padding:8px 14px; border:1px solid var(--line); background:#fff; color:var(--ink); font-size:13px; font-weight:700; }
+.letter-step-button:disabled { opacity:.4; cursor:not-allowed; }
