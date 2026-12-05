@@ -1,0 +1,32 @@
+name: NovaKidz Stage 6 activity checks
+on:
+  push:
+    branches: [stage6/first-playable-activity]
+    paths:
+      - "poc/nextjs-vinext/**"
+      - ".github/workflows/novakidz-vinext-stage6.yml"
+permissions:
+  contents: read
+concurrency:
+  group: novakidz-stage6-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-runtime-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:vinext
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: true
