@@ -287,3 +287,16 @@ for (const locale of ["en", "id", "ar"] as const) {
     await expect(page.locator(".activity-stage h3")).toBeVisible();
   });
 }
+
+
+for (const videoCase of [
+  { locale: "en", activity: "From seed to plant", description: "A seed, a sprout and a grown plant." },
+  { locale: "id", activity: "Dari biji menjadi tanaman", description: "Biji, tunas, dan tanaman dewasa." },
+  { locale: "ar", activity: "من بذرة إلى نبتة", description: "بذرة وبرعم ونبتة مكتملة النمو." },
+] as const) {
+  test(`seed-to-plant visual has an accessible description in ${videoCase.locale}`, async ({ page }) => {
+    await page.goto(`/${videoCase.locale}/play`);
+    await page.getByRole("button", { name: videoCase.activity }).click();
+    await expect(page.getByRole("img", { name: videoCase.description })).toBeVisible();
+  });
+}
