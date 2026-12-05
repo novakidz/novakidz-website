@@ -106,3 +106,20 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .grown-up-summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 .grown-up-note { margin-top: 18px; color: var(--muted); font-size: 13px; }
 .grown-up-content { margin-top: 24px; }
+
+/* Stage 8B — guided activity prototypes */
+.activity-explorer { margin-top:24px; padding:clamp(20px,4vw,30px); border:1px solid var(--line); border-radius:24px; background:var(--surface); }
+.activity-explorer h2 { margin:6px 0 8px; font-size:clamp(24px,3vw,32px); }
+.activity-heading p:not(.eyebrow) { color:var(--muted); line-height:1.6; }
+.activity-picker,.activity-choices { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+.activity-picker button,.activity-choices button,.activity-reset { min-height:46px; padding:10px 16px; border:1px solid var(--line); border-radius:12px; background:white; color:var(--ink); font:inherit; font-weight:700; }
+.activity-picker button[aria-pressed="true"],.activity-choices button[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:white; }
+.activity-stage { margin-top:18px; padding:clamp(18px,3vw,26px); border-radius:18px; background:#fffdf9; }
+.activity-stage h3 { margin-top:0; font-size:22px; }
+.activity-stage p { color:var(--muted); line-height:1.6; }
+.activity-choices button { display:flex; align-items:center; gap:8px; justify-content:center; }
+.activity-choices button span { font-size:25px; }
+.activity-reset { margin-top:12px; }
+.video-placeholder { display:flex; min-height:110px; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:16px; background:#f6eee3; font-size:32px; }
+.garden-result { min-height:40px; font-size:28px; }
+@media(max-width:760px) { .activity-picker { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .activity-picker button { width:100%; padding:10px 8px; } .activity-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .activity-choices button { min-width:0; flex-wrap:wrap; } }

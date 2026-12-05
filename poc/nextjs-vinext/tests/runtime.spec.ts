@@ -132,9 +132,27 @@ test("Stage 8B activity drafts cover all five pillars and validate the full cont
 
 test("activity validator rejects duplicate IDs, missing objective links and unsafe publication states", async () => {
   const duplicate = { ...DRAFT_ACTIVITIES[0], id: DRAFT_ACTIVITIES[1].id };
-  expect(validateActivityLibrary([DRAFT_ACTIVITIES[0], duplicate]).errors).toContain(`Duplicate activity ID: ${duplicate.id}`);
+  expect(validateActivityLibrary([DRAFT_ACTIVITIES[0], DRAFT_ACTIVITIES[1], duplicate]).errors).toContain(`Duplicate activity ID: ${duplicate.id}`);
   const missingObjective = { ...DRAFT_ACTIVITIES[0], objectiveIds: ["unknown-objective"] };
   expect(validateActivityLibrary([missingObjective]).errors).toContain(`Invalid objective links: ${missingObjective.id}`);
   const prematurelyPublished = { ...DRAFT_ACTIVITIES[0], review: { ...DRAFT_ACTIVITIES[0].review, educational: "published" as const } };
   expect(validateActivityLibrary([prematurelyPublished]).errors).toContain(`Published activity has uncleared media: ${prematurelyPublished.id}`);
+});
+
+test("Stage 8B activity explorer offers interactive choices and an honest video placeholder",async({page})=>{
+  await page.goto("/en/play");
+  await expect(page.getByRole("heading",{name:"Try a little activity"})).toBeVisible();
+  await page.getByRole("button",{name:"Bird",exact:false}).click();
+  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+  await page.getByRole("button",{name:"Count the fruit"}).click();
+  await page.getByRole("button",{name:/🍎🍎🍎/}).click();
+  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+  await page.getByRole("button",{name:"From seed to plant"}).click();
+  await expect(page.getByText(/Video preview is not available yet/)).toBeVisible();
+});
+test("Stage 8B activity explorer is localised in Arabic and Indonesian",async({page})=>{
+  await page.goto("/ar/play");
+  await expect(page.getByRole("heading",{name:"جرّب نشاطاً صغيراً"})).toBeVisible();
+  await page.goto("/id/play");
+  await expect(page.getByRole("heading",{name:"Coba aktivitas kecil"})).toBeVisible();
 });

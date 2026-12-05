@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Locale } from "../lib/i18n";
+import { ActivityExplorer } from "./activity-explorer";
 
 type Topic = "abc" | "numbers" | "colours" | "animals" | "shapes";
 type LearningLocale = "en" | "ar" | "id";
@@ -144,5 +145,6 @@ export function LearningRoom({ locale }: { locale: Locale }) {
         ))}
       </div>
     </section>
+    <ActivityExplorer locale={locale} />
   );
 }
