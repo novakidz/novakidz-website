@@ -107,3 +107,10 @@ This does not establish production readiness for the full NovaKidz platform. Lat
 The existing static website remains the production website throughout this experiment. Cloudflare Pages currently deploys the root static-site build from `main`; merging an app change into `main` could trigger that production deployment. The PR preview for this POC uses the existing static-site build and is not a live preview of this application.
 
 Do not merge or change Cloudflare configuration until a separate, safe app-preview and production deployment strategy is agreed and explicitly approved.
+
+
+## Stage 6 — first playable learning activity
+
+The localised Play environment now includes a first small interactive activity: match a target shape from three large, touch-friendly choices. It supports English, Arabic and Indonesian copy, keyboard-operable buttons, clear retry/continue feedback and a restart path. There is no timer, public score, streak, child account, progress persistence, tracking or external data request. Activity state exists only in the current browser session and resets when the page is reloaded.
+
+This is a narrow interaction proof-of-concept, not a validated curriculum or a claim of developmental suitability. Educational review, child usability testing with appropriate consent, accessibility review and native-language review remain required before release. The activity is synthetic and must not be treated as a production learning record.

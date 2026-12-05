@@ -10,3 +10,29 @@ for(const locale of ["en","ar","id"] as const){test(`locale ${locale} renders pl
 test("Arabic interface is RTL and links remain localised",async({page})=>{await page.goto("/ar/play");await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");await expect(page.getByRole("link",{name:"الأهل"})).toHaveAttribute("href","/ar/parents");await expect(page.getByRole("heading",{name:"ماذا نكتشف اليوم؟"})).toBeVisible();});
 test("language switch preserves the current environment",async({page})=>{await page.goto("/id/parents");await page.getByRole("navigation",{name:"Bahasa"}).getByRole("link",{name:"AR"}).click();await expect(page).toHaveURL(/\/ar\/parents$/);await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");});
 test("unknown locale and environment return not found",async({request})=>{expect((await request.get("/fr/platform")).status()).toBe(404);expect((await request.get("/en/unknown")).status()).toBe(404);});
+
+test("first playable shape activity supports correct, retry, next and restart",async({page})=>{
+  await page.goto("/en/play");
+  await expect(page.getByRole("heading",{name:"Shape explorer"})).toBeVisible();
+  await expect(page.getByText("Find this shape")).toBeVisible();
+  await page.getByRole("button",{name:"Square"}).click();
+  await expect(page.getByText("Not quite. Have another look.")).toBeVisible();
+  await page.getByRole("button",{name:"Circle"}).click();
+  await expect(page.getByText("Well done! You found it.")).toBeVisible();
+  await page.getByRole("button",{name:"Next shape"}).click();
+  await page.getByRole("button",{name:"Square"}).click();
+  await page.getByRole("button",{name:"Next shape"}).click();
+  await page.getByRole("button",{name:"Triangle"}).click();
+  await page.getByRole("button",{name:"You explored all three shapes. Lovely work!"}).click();
+  await expect(page.getByText("You explored all three shapes. Lovely work!")).toBeVisible();
+  await page.getByRole("button",{name:"Play again"}).click();
+  await expect(page.getByText("Shape 1 of 3")).toBeVisible();
+});
+test("shape activity is localised in Arabic and Indonesian",async({page})=>{
+  await page.goto("/ar/play");
+  await expect(page.getByRole("heading",{name:"مستكشف الأشكال"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"دائرة"})).toBeVisible();
+  await page.goto("/id/play");
+  await expect(page.getByRole("heading",{name:"Penjelajah Bentuk"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Lingkaran"})).toBeVisible();
+});

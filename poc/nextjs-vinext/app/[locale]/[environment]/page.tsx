@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { EnvironmentShell } from "../../../components/environment-shell";
+import { ShapeMatchActivity } from "../../../components/shape-match-activity";
 import { isEnvironment, isLocale, locales, messages, type Environment } from "../../../lib/i18n";
 
 export function generateStaticParams() {
@@ -15,6 +16,7 @@ export default async function LocalisedEnvironmentPage({params}:{params:Promise<
     <div className={gridClass}>{page.cards.map((card,index)=><article className={cardClass} key={card.title}>
       <span className={environment==="play"?"learning-number":"workflow-step"} aria-hidden="true">0{index+1}</span><div><h2>{card.title}</h2><p>{card.description}</p></div>
       {environment==="platform"&&<a className="text-link" href={`/${locale}/${(["play","parents","admin"] as const)[index]}`}>{card.title} <span aria-hidden="true">→</span></a>}
-    </article>)}</div><p className="prototype-notice">{page.notice}</p>
+    </article>)}</div>{environment === "play" && <ShapeMatchActivity copy={copy.activity} />}
+    <p className="prototype-notice">{page.notice}</p>
   </EnvironmentShell>;
 }
