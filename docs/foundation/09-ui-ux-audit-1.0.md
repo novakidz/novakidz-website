@@ -1,0 +1,59 @@
+# UI/UX Audit 1.0 — Preview Experience
+
+**Status:** Initial source-based audit  
+**Scope:** Isolated Next.js/vinext proof of concept on `stage8/educational-content-foundation`  
+**Evidence:** Review of the current route, shell, learning-room, activity-explorer and stylesheet source. This is not a live-device visual inspection; screenshots and hands-on browser testing remain part of the next validation pass.
+
+## Executive assessment
+
+**Overall: AMBER — sound foundations, but the preview still reads as a functional prototype rather than a finished learning product.**
+
+The current experience has a coherent warm palette, responsive grids, language switching, basic RTL handling, focus-visible states and reduced-motion support. The main weakness is not missing decoration alone: the four environments have limited visual hierarchy and little distinction, while Play has useful learning controls but sparse feedback and placeholder media.
+
+## Findings
+
+### P1 — Improve the first impression and visual hierarchy
+- The platform landing page uses three visually similar cards. The hierarchy is clear but generic; the page does not yet communicate a distinctive NovaKidz learning world.
+- The hero is mostly a heading and paragraph on the page canvas. It needs a stronger visual anchor, clearer product promise and more intentional separation from the content below.
+- Cards have consistent spacing and radius, but lack meaningful visual grouping, illustration or distinctive interaction feedback.
+
+### P1 — Make Play feel like an engaging learning space
+- Learning Room has five topic tabs, language selection, paged alphabet tiles and responsive tile grids. This is a solid interaction foundation.
+- The topic tiles are mostly uniform buttons with emoji/shape representations. Add clearer visual rhythm, larger touch targets where practical, and a more visible selected state.
+- The Activity Explorer is text-and-button driven. Its video item is explicitly a placeholder, not playable media. Do not present it as a finished video feature.
+- Keep the experience low-pressure: no scores, no forced completion, and no autoplay/chaining.
+
+### P1 — Clarify the boundaries of adult-facing areas
+- Parents uses a native `details` disclosure and explicitly states that the prompt is not identity verification. Preserve that honesty; it is not a security gate.
+- Admin currently renders informational workflow cards, not a working content-management interface. Avoid implying that publishing or permissions are implemented.
+- Parent and admin capabilities must remain distinct from child-facing Play.
+
+### P2 — Accessibility and responsive refinements
+- Positive foundations: visible keyboard focus, reduced-motion handling, semantic headings, selected-state attributes, live status text and mobile single-column card layouts.
+- Review tab keyboard behaviour, contrast for muted text and active states, Arabic typography/spacing, zoom/reflow and touch target sizes in real browsers.
+- Verify the grown-up disclosure and all activity controls with keyboard and screen reader testing.
+
+### P2 — Content and language quality
+- English, Arabic and Indonesian interface copy exists in the prototype, but this does not establish professional translation or educational review.
+- Confirm Arabic shaping/RTL and Indonesian terminology with reviewers before any family-facing release.
+- Retain a clear distinction between the existing public video library and the separate, still-developing learning-video concepts. This audit does not recommend removing public videos or social links.
+
+## Priority improvement backlog
+
+1. Give the platform hero and environment cards a stronger, recognizable visual hierarchy without changing the information architecture.
+2. Improve the Play surface: topic navigation, tile feedback, activity panel and small-screen spacing.
+3. Add purposeful visual identity to each environment while preserving shared navigation and accessibility.
+4. Conduct live preview checks at phone, tablet and desktop widths; capture screenshots for visual comparison.
+5. Complete keyboard, screen-reader, contrast, RTL and reduced-motion checks before calling the experience release-ready.
+
+## Guardrails
+
+- Preview branch only. No production site, DNS, database, accounts, secrets or live user data changed.
+- Preserve the current public website, including its public video and social features.
+- Kids Profile & Achievement Page and NovaKidz Mail remain R&D proposals only; this audit does not approve either.
+- Blueprint 1.0 remains **Proposed architecture for review**.
+- This source-based audit is not a formal accessibility audit, usability study, security assessment or release approval.
+
+## Audit decision
+
+Proceed with a restrained visual improvement pass on the isolated preview, then repeat the audit using actual browser/device evidence. Do not defer all UI/UX review until the end: this is the first checkpoint, with a final usability and accessibility pass still required before release.
