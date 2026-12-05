@@ -114,3 +114,25 @@ Do not merge or change Cloudflare configuration until a separate, safe app-previ
 The localised Play environment now includes a first small interactive activity: match a target shape from three large, touch-friendly choices. It supports English, Arabic and Indonesian copy, keyboard-operable buttons, clear retry/continue feedback and a restart path. There is no timer, public score, streak, child account, progress persistence, tracking or external data request. Activity state exists only in the current browser session and resets when the page is reloaded.
 
 This is a narrow interaction proof-of-concept, not a validated curriculum or a claim of developmental suitability. Educational review, child usability testing with appropriate consent, accessibility review and native-language review remain required before release. The activity is synthetic and must not be treated as a production learning record.
+
+
+## Stage 7 — Learning Room migration
+
+The first product-experience milestone migrates the existing static site's Learning Room into the isolated App Router application.
+
+The Play route now includes:
+- ABC exploration: 26 English letters, 28 Arabic letters, and 26 Indonesian Latin letters with familiar word and emoji associations.
+- Numbers 1–10.
+- Eight colour cards.
+- Twelve animal cards.
+- Eight shape cards.
+- A learning-language selector independent of the interface language, preserving the original site's separate language controls.
+- Touch-friendly topic tabs and selectable cards with visible and screen-reader selection feedback.
+- RTL for Arabic learning content without changing the surrounding interface language direction.
+- Responsive layouts for narrow mobile screens.
+
+The existing Stage 6 shape-matching activity remains below the migrated Learning Room. The Learning Room is intentionally session-only: no child identity, account, tracking, remote requests, or saved progress is introduced.
+
+The Stage 7 workflow is deliberately separate from the Stage 6 preview deployment workflow. It runs dependency installation, a production Worker build, and Playwright tests against the local Worker runtime. It contains no deployment step and cannot replace Preview 6 or the existing production site.
+
+Educational review, native-language review, child usability testing with appropriate consent, and accessibility review remain outstanding before any public release.
