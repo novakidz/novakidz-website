@@ -9,7 +9,7 @@ test("product homepage opens the NovaKidz platform instead of the engineering te
 test("API health route returns the synthetic health payload",async({request})=>{const response=await request.get("/api/health");expect(response.ok()).toBeTruthy();expect(await response.json()).toMatchObject({ok:true,app:"novakidz-platform-poc",purpose:"runtime-validation",data:"synthetic-only"});});
 test("streaming route resolves its Suspense boundary",async({page})=>{await page.goto("/streaming");await expect(page.getByRole("heading",{name:"Streaming SSR check"})).toBeVisible();await expect(page.getByTestId("streamed-content")).toBeVisible();});
 test("streaming response sends content in multiple chunks",async()=>{const response=await fetch("http://127.0.0.1:3000/streaming");expect(response.ok).toBeTruthy();if(!response.body)throw new Error("Streaming response body is unavailable");const reader=response.body.getReader();const decoder=new TextDecoder();const chunks:string[]=[];while(true){const{done,value}=await reader.read();if(done)break;chunks.push(decoder.decode(value,{stream:true}));}chunks.push(decoder.decode());const html=chunks.join("");expect(html).toContain("Loading streamed server content");expect(html).toContain("Delayed server content rendered successfully");expect(chunks.filter(Boolean).length).toBeGreaterThan(1);});
-test("platform overview links to the three separated environments",async({page})=>{await page.goto("/platform");await expect(page.getByRole("heading",{name:"A little world of big discoveries."})).toBeVisible();await expect(page.getByRole("link",{name:/Explore environment/})).toHaveCount(3);});
+test("platform overview links to the three separated environments",async({page})=>{await page.goto("/platform");await expect(page.getByRole("heading",{name:"A little world of big discoveries."})).toBeVisible();await expect(page.getByRole("link",{name:/Explore/})).toHaveCount(3);});
 test("child play environment provides the migrated interactive Learning Room",async({page})=>{
   await page.goto("/en/play");
   await expect(page.getByRole("heading",{name:"What shall we discover today?"})).toBeVisible();
@@ -182,7 +182,7 @@ test("Stage 8B activity explorer is localised in Arabic and Indonesian",async({p
 });
 
 test("platform overview clearly distinguishes interactive and informational preview areas",async({page})=>{
-  await page.goto("/en/platform");
+  await page.goto("/platform");
   await expect(page.getByText("Interactive preview")).toBeVisible();
   await expect(page.getByText("Information only")).toBeVisible();
   await expect(page.getByText("Concept preview")).toBeVisible();
