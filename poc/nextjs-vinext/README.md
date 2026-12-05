@@ -53,16 +53,16 @@ No deploy script is to be run.
 
 ## Automated validation
 
-The GitHub Actions workflow `.github/workflows/novakidz-vinext-poc.yml` is restricted to this POC branch/PR and:
+The GitHub Actions workflow `.github/workflows/novakidz-vinext-poc.yml` runs only for pull requests targeting `main` that change this POC or its workflow. The generated scaffold and lockfile are committed to this branch, so CI uses `npm ci` and does not mutate the branch.
 
-1. Installs dependencies using Node.js 22.
-2. Runs the official Cloudflare-documented vinext initializer if its generated config is not present.
-3. Commits generated scaffold/configuration files back to this PR branch (never `main`).
-4. Runs the vinext production build.
-5. Starts the built Worker locally through the generated start script.
-6. Runs Playwright checks against the local runtime.
+It then:
+1. Installs the exact locked dependencies using Node.js 22.
+2. Builds the Cloudflare Worker bundle.
+3. Installs Chromium.
+4. Starts the built app through the Cloudflare Vite plugin's local preview runtime.
+5. Runs Playwright checks against that local runtime.
 
-The workflow must never call `wrangler deploy`, `@vinext/cloudflare deploy`, or modify Cloudflare account resources.
+There is no push-triggered duplicate workflow, no CI branch-write permission, and no deploy step. The workflow must never call `wrangler deploy`, `cf deploy`, or modify Cloudflare account resources.
 
 ## Beta and compatibility limits
 
