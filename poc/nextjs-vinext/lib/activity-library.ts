@@ -1,3 +1,4 @@
+import { LEARNING_OBJECTIVES } from "./learning-catalogue";
 import type { AgeBand, LearningLocale, LearningPillarId } from "./learning-catalogue";
 
 export type ActivityKind =
@@ -44,6 +45,7 @@ export type LearningActivity = {
   retryPolicy: string;
   completionCriteria: string;
   accessibilityAlternatives: string[];
+  storyContent?: { pages: string[]; conversationPrompts: string[] };
   media: ActivityMedia[];
   translations: Record<LearningLocale, TranslationState>;
   review: { educational: ActivityReviewState; language: ActivityReviewState; safety: ActivityReviewState; accessibility: ActivityReviewState };
@@ -165,6 +167,10 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     materials: ["A short illustrated story with a small number of pages"],
     interaction: { mode: "read-along", description: "An adult or narrator reads a short page, pauses, and invites the child to notice a picture." },
     childInstructions: ["Let's look at the pictures.", "What do you notice?", "Can you find the character?"],
+    storyContent: {
+      pages: ["A little bird sits in a tree.", "It sees a puddle below and hops closer.", "The bird takes a drink, then flies back to its branch."],
+      conversationPrompts: ["What can you see in the picture?", "Where did the bird go?", "What happened next?"]
+    },
     audioGuidance: "Read slowly, describe illustrations when helpful and leave time for responses.",
     demo: { description: "Model noticing one visible detail.", example: "I can see a small red bird in the tree." },
     feedback: { correct: "You noticed something in the story!", incorrect: "Let's look at the picture together.", partial: "That's an interesting detail. What else can you see?" },
@@ -179,17 +185,17 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
   {
     id: "activity-pattern-parade-001", version: 1, kind: "interactive-game",
     title: "The Pattern Parade", summary: "Continue a short repeating pattern using familiar colours, shapes or sounds.",
-    ageBands: ["3-4", "4-5"], pillarId: "mathematics-logic", objectiveIds: ["math-pattern-01", "math-quantity-01"],
+    ageBands: ["3-4", "4-5"], pillarId: "mathematics-logic", objectiveIds: ["math-pattern-01"],
     prerequisiteSkills: ["Noticing two familiar objects or sounds"], difficulty: "developing", estimatedMinutes: 4,
     learningIntent: "Explore repetition and predict what may come next in a simple sequence.",
     successCriteria: ["The child chooses or creates a possible next item in a repeating sequence, with support if needed."],
     materials: ["Large picture tiles or safe everyday objects with an adult"],
     interaction: { mode: "tap-choice", description: "Look at a short AB pattern and choose or place an item that continues it." },
-    childInstructions: ["Look at the colours.", "What might come next?", "Let's make a pattern together."],
-    audioGuidance: "Name each item in order and pause before the next position.",
-    demo: { description: "Model a two-item repeating sequence.", example: "Red, blue, red... what could come next?" },
+    childInstructions: ["Look at the shapes or colours.", "What might come next?", "Let's make a pattern together."],
+    audioGuidance: "Name each item in order and pause before the next position; describe shape or position as well as colour.",
+    demo: { description: "Model a short AB sequence, then offer a longer repeating sequence only when the child is ready.", example: "Circle, square, circle... what could come next?" },
     feedback: { correct: "You spotted the repeating pattern!", incorrect: "Let's look at what repeats.", partial: "You found part of the pattern. Let's finish it together." },
-    hint: "Repeat the sequence aloud and point to the first and second items.",
+    hint: "Repeat the sequence aloud and point to the repeating shapes or positions; offer two choices without relying on colour alone.",
     retryPolicy: "Offer a shorter two-choice pattern or build it together without penalty.",
     completionCriteria: "Explore one sequence or create a short pattern; no timed completion.",
     accessibilityAlternatives: ["Use distinct shapes as well as colours.", "Allow pointing, spoken choices or physical object placement."],
@@ -225,10 +231,10 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     prerequisiteSkills: [], difficulty: "developing", estimatedMinutes: 5,
     learningIntent: "Encourage observation and simple descriptions of familiar material properties.",
     successCriteria: ["The child notices or communicates one property such as soft, hard, smooth or rough."],
-    materials: ["A few large, clean, non-breakable household objects selected by an adult"],
-    interaction: { mode: "offline-with-caregiver", description: "An adult selects safe objects and invites the child to compare one property." },
-    childInstructions: ["Let's look at these things.", "Which one feels soft?", "What is different?"],
-    audioGuidance: "Use simple descriptive words and accept the child's own comparisons.",
+    materials: ["A few large, clean, non-breakable objects checked and selected by an adult; no small detachable parts, sharp edges, choking hazards, glass, toxic substances or hot surfaces"],
+    interaction: { mode: "offline-with-caregiver", description: "A grown-up checks and selects safe objects, stays within reach and invites the child to compare one property." },
+    childInstructions: ["Let's look at these things.", "Which one looks or feels soft?", "What is different?"],
+    audioGuidance: "The grown-up checks every object and stays with the child. Never taste, smell objects closely or put them in the mouth; touching is optional and a visual-only comparison is always available.",
     demo: { description: "Model comparing two safe objects.", example: "This cloth feels soft. This wooden block feels hard." },
     feedback: { correct: "You noticed how they are different!", incorrect: "Let's explore them together.", partial: "You found one feature. What else do you notice?" },
     hint: "Compare only two objects and name one property at a time.",
@@ -246,12 +252,12 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     prerequisiteSkills: [], difficulty: "introductory", estimatedMinutes: 3,
     learningIntent: "Offer a gentle shared experience of turn-taking with adult support.",
     successCriteria: ["The child participates in a turn, watches a turn or communicates readiness in any way."],
-    materials: ["A soft ball, stacking blocks or another safe familiar play item"],
-    interaction: { mode: "offline-with-caregiver", description: "Take simple turns rolling, stacking or passing an item while an adult models the exchange." },
-    childInstructions: ["My turn.", "Your turn.", "Shall we play together?"],
-    audioGuidance: "Use a warm, predictable phrase for each turn and allow generous waiting time.",
+    materials: ["A soft ball, large blocks or another familiar item checked by a grown-up; avoid small detachable parts"],
+    interaction: { mode: "offline-with-caregiver", description: "A grown-up models a brief back-and-forth exchange and lets the child choose whether to join, watch or stop." },
+    childInstructions: ["My turn.", "Your turn.", "Would you like a turn or would you like to watch?"],
+    audioGuidance: "Use a warm, predictable phrase for each turn and allow generous waiting time; never insist on waiting or handing over a valued object.",
     demo: { description: "Model one short exchange.", example: "The adult rolls a soft ball, pauses, then invites the child to roll it back." },
-    feedback: { correct: "We played together!", incorrect: "That's okay. We can try together when you're ready.", partial: "You watched my turn. Would you like a turn too?" },
+    feedback: { correct: "We played together!", incorrect: "That's okay. We can pause or play another way.", partial: "You watched my turn. You can join, keep watching or stop." },
     hint: "Make the activity shorter and let the child choose whether to join.",
     retryPolicy: "Never force waiting or sharing; pause or stop if the child is uncomfortable.",
     completionCriteria: "End after a few exchanges or whenever either person is ready.",
@@ -268,13 +274,7 @@ export function validateActivityLibrary(activities: readonly LearningActivity[] 
   const validPillars: LearningPillarId[] = [
     "language-literacy", "mathematics-logic", "creativity-expression", "science-discovery", "social-emotional"
   ];
-  const validObjectives = new Set([
-    "lang-listen-01", "lang-vocab-01", "lang-story-01",
-    "math-quantity-01", "math-count-01", "math-pattern-01",
-    "creative-mark-01", "creative-imagine-01", "creative-express-01",
-    "science-observe-01", "science-material-01", "science-cause-01",
-    "social-emotion-01", "social-cooperate-01", "social-empathy-01"
-  ]);
+  const objectivesById = new Map(LEARNING_OBJECTIVES.map((objective) => [objective.id, objective]));
 
   for (const activity of activities) {
     if (ids.has(activity.id)) errors.push(`Duplicate activity ID: ${activity.id}`);
@@ -282,7 +282,16 @@ export function validateActivityLibrary(activities: readonly LearningActivity[] 
     if (!activity.id.trim()) errors.push("Activity ID is required");
     if (!Number.isInteger(activity.version) || activity.version < 1) errors.push(`Invalid version: ${activity.id}`);
     if (!validPillars.includes(activity.pillarId)) errors.push(`Unknown pillar: ${activity.id}`);
-    if (activity.objectiveIds.length === 0 || activity.objectiveIds.some((id) => !validObjectives.has(id))) errors.push(`Invalid objective links: ${activity.id}`);
+    if (activity.objectiveIds.length === 0 || activity.objectiveIds.some((id) => !objectivesById.has(id))) errors.push(`Invalid objective links: ${activity.id}`);
+    for (const objectiveId of activity.objectiveIds) {
+      const objective = objectivesById.get(objectiveId);
+      if (objective && activity.ageBands.some((ageBand) => !objective.ageBands.includes(ageBand))) {
+        errors.push(`Objective age-band mismatch: ${activity.id} -> ${objectiveId}`);
+      }
+    }
+    if (activity.storyContent && (activity.storyContent.pages.length === 0 || activity.storyContent.conversationPrompts.length === 0)) {
+      errors.push(`Incomplete story content: ${activity.id}`);
+    }
     if (activity.ageBands.length === 0) errors.push(`Missing age bands: ${activity.id}`);
     if (activity.estimatedMinutes < 1 || activity.estimatedMinutes > 20) errors.push(`Duration outside child-friendly bounds: ${activity.id}`);
     if (!activity.title.trim() || !activity.summary.trim() || !activity.learningIntent.trim()) errors.push(`Missing core description: ${activity.id}`);
