@@ -180,3 +180,11 @@ test("Stage 8B activity explorer is localised in Arabic and Indonesian",async({p
   await page.goto("/id/play");
   await expect(page.getByRole("heading",{name:"Coba aktivitas kecil"})).toBeVisible();
 });
+
+test("platform overview clearly distinguishes interactive and informational preview areas",async({page})=>{
+  await page.goto("/en/platform");
+  await expect(page.getByText("Interactive preview")).toBeVisible();
+  await expect(page.getByText("Information only")).toBeVisible();
+  await expect(page.getByText("Concept preview")).toBeVisible();
+  await expect(page.getByText(/Parent accounts, child profiles, staff access and publishing are not enabled/)).toBeVisible();
+});
