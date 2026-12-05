@@ -58,7 +58,12 @@ const numberWords: Record<LearningLocale, string[]> = {
   ar: ["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],
   id: ["Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh"],
 };
-const numberSymbols: Record<LearningLocale, string[]> = {\n  en: ["1","2","3","4","5","6","7","8","9","10"],\n  ar: ["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"],\n  id: ["1","2","3","4","5","6","7","8","9","10"],\n};\nconst colourNames: Record<LearningLocale, string[]> = {
+const numberSymbols: Record<LearningLocale, string[]> = {
+  en: ["1","2","3","4","5","6","7","8","9","10"],
+  ar: ["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"],
+  id: ["1","2","3","4","5","6","7","8","9","10"],
+};
+const colourNames: Record<LearningLocale, string[]> = {
   en: ["Red","Orange","Yellow","Green","Blue","Purple","Pink","Brown"],
   ar: ["أحمر","برتقالي","أصفر","أخضر","أزرق","بنفسجي","وردي","بني"],
   id: ["Merah","Oranye","Kuning","Hijau","Biru","Ungu","Merah muda","Cokelat"],
