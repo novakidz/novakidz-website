@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Locale } from "../lib/i18n";
+import { ShapeMatchActivity } from "./shape-match-activity";
 
 type Topic = "abc" | "numbers" | "colours" | "animals" | "shapes";
 type LearningLocale = "en" | "ar" | "id";
@@ -83,7 +84,7 @@ function getTiles(topic: Topic, locale: LearningLocale): Tile[] {
   return shapes[locale].map((label,i)=>({symbol:"",label,shape:shapeKinds[i]}));
 }
 
-export function LearningRoom({ locale }: { locale: Locale }) {
+export function LearningRoom({ locale, activityCopy }: { locale: Locale; activityCopy: { title: string; instruction: string; prompt: string; correct: string; tryAgain: string; next: string; restart: string; complete: string; round: string; shapes: { circle: string; square: string; triangle: string } } }) {
   const [topic, setTopic] = useState<Topic>("abc");
   const [learningLocale, setLearningLocale] = useState<LearningLocale>(locale);
   const [selected, setSelected] = useState<string | null>(null);
@@ -132,6 +133,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
       <div className="learning-selection" aria-live="polite" aria-atomic="true">
         {selected ? <>{copy.selected}: <strong>{selected}</strong> ✨</> : copy.choose}
       </div>
+      {topic === "shapes" && <ShapeMatchActivity copy={activityCopy} />}
       <div id="learning-tiles" className="learning-tiles" role="tabpanel" aria-labelledby={`learning-tab-${topic}`} lang={learningLocale} dir={learningLocale==="ar"?"rtl":"ltr"}>
         {tiles.map((tile,index)=>(
           <button className={`learning-tile${selected===tile.label?" is-selected":""}`} type="button" key={`${topic}-${index}`} aria-pressed={selected===tile.label} onClick={()=>setSelected(tile.label)}>
