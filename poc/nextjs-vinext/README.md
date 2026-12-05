@@ -62,7 +62,7 @@ The isolated application now includes locale-prefixed routes:
 
 The shared shell includes a language switcher, responsive navigation, design tokens, visible keyboard focus states, reduced-motion support and RTL-aware layout styling. Arabic direction and language metadata are applied to the application frame.
 
-The translations are illustrative prototype copy and require native-language review before release. Important remaining requirement: the root HTML document still uses English/LTR in this POC. Production integration must set the document-level `lang` and `dir` correctly for each locale and be covered by tests. Typography also requires a deliberate font selection and language-coverage/licensing review.
+The translations are illustrative prototype copy and require native-language review before release. Stage 7 synchronises the root HTML document's `lang` and `dir` from the locale route before first paint and again during client-side locale navigation; browser tests cover the document-level attributes. Typography still requires a deliberate font selection and language-coverage/licensing review.
 
 The Admin route remains publicly reachable and non-functional in this prototype. It must not be exposed as a live service.
 
