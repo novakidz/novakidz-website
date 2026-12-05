@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { EnvironmentShell } from "../../../components/environment-shell";
 import { LearningRoom } from "../../../components/learning-room";
-import { ShapeMatchActivity } from "../../../components/shape-match-activity";
 import { isEnvironment, isLocale, locales, messages, type Environment } from "../../../lib/i18n";
 
 export function generateStaticParams() {
@@ -36,8 +35,7 @@ export default async function LocalisedEnvironmentPage({params}:{params:Promise<
       </details>
     ) : environment === "play" ? (
       <>
-        <LearningRoom locale={locale} />
-        <ShapeMatchActivity copy={copy.activity} />
+        <LearningRoom locale={locale} activityCopy={copy.activity} />
       </>
     ) : (
       <div className={gridClass}>{page.cards.map((card,index)=><article className={cardClass} key={card.title}>
