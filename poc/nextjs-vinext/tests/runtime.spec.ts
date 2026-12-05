@@ -53,14 +53,16 @@ test("Learning Room tabs and content are localised in all three interface langua
   await expect(page.getByRole("tab",{name:"Warna"})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Ruang Belajar"})).toBeVisible();
 });
+test("Parents navigation opens the Parents page from the Play environment",async({page})=>{await page.goto("/en/play");await page.getByRole("navigation",{name:"Platform"}).getByRole("link",{name:"Parents"}).click();await expect(page).toHaveURL(/\\/en\\/parents$/);await expect(page.getByRole("heading",{name:"A clearer view of their learning journey."})).toBeVisible();});
 test("parent environment asks for grown-up confirmation before showing family sections",async({page})=>{await page.goto("/parents");await expect(page).toHaveURL(/\/en\/parents$/);await expect(page.getByRole("heading",{name:"A clearer view of their learning journey."})).toBeVisible();const gate=page.locator("details.grown-up-gate");await expect(gate.locator("summary")).toContainText("A grown-up space");await expect(page.getByRole("heading",{name:"Family profiles"})).toHaveCount(0);await gate.locator("summary").click();await expect(page.getByRole("heading",{name:"Family profiles"})).toBeVisible();await expect(page.getByText(/No sign-in, family records/)).toBeVisible();await page.goto("/admin");await expect(page.getByRole("heading",{name:"Quality learning starts behind the scenes."})).toBeVisible();await expect(page.getByText(/no staff authentication/)).toBeVisible();});
 for(const locale of ["en","ar","id"] as const){test(`locale ${locale} renders platform with correct language direction`,async({page})=>{await page.goto(`/${locale}/platform`);const frame=page.locator(".locale-frame");await expect(frame).toHaveAttribute("lang",locale);await expect(frame).toHaveAttribute("dir",locale==="ar"?"rtl":"ltr");await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator("html")).toHaveAttribute("dir",locale==="ar"?"rtl":"ltr");await expect(page.getByRole("navigation").last().getByRole("link")).toHaveCount(3);await expect(page.getByRole("heading",{level:1})).toBeVisible();});}
 test("Arabic interface is RTL and links remain localised",async({page})=>{await page.goto("/ar/play");await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");await expect(page.getByRole("link",{name:"الأهل"})).toHaveAttribute("href","/ar/parents");await expect(page.getByRole("heading",{name:"ماذا نكتشف اليوم؟"})).toBeVisible();});
 test("language switch preserves the current environment",async({page})=>{await page.goto("/id/parents");await page.getByRole("navigation",{name:"Bahasa"}).getByRole("link",{name:"AR"}).click();await expect(page).toHaveURL(/\/ar\/parents$/);await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");});
 test("unknown locale and environment return not found",async({request})=>{expect((await request.get("/fr/platform")).status()).toBe(404);expect((await request.get("/en/unknown")).status()).toBe(404);});
 
-test("first playable shape activity supports correct, retry, next and restart",async({page})=>{
+test("first playable shape activity appears within Shapes and supports correct, retry, next and restart",async({page})=>{
   await page.goto("/en/play");
+  await page.getByRole("tab",{name:"Shapes"}).click();
   await expect(page.getByRole("heading",{name:"Shape explorer"})).toBeVisible();
   await expect(page.getByText("Find this shape")).toBeVisible();
   await page.getByRole("button",{name:"Square"}).click();
