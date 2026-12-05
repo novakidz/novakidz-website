@@ -217,6 +217,6 @@ test("Arabic number cards use Arabic-Indic numerals and localised accessible lab
   await page.getByRole("tab",{name:"١٢٣"}).click();
   const first=page.locator("#learning-tiles button").first();
   await expect(first).toContainText("١");
-  await expect(first.locator(".learning-number-count")).toHaveAttribute("aria-label","١ أشياء");
+  await expect(first.locator(".learning-number-count")).toHaveAttribute("aria-label","العدد ١");
   await expect(page.locator("#learning-tiles button").nth(1)).toContainText("٢");
 });
