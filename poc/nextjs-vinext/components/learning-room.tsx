@@ -102,6 +102,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
   }
 
   return (
+    <>
     <section className="learning-room" aria-labelledby="learning-room-title">
       <div className="learning-room-heading">
         <div>
@@ -146,5 +147,6 @@ export function LearningRoom({ locale }: { locale: Locale }) {
       </div>
     </section>
     <ActivityExplorer locale={locale} />
+    </>
   );
 }
