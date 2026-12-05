@@ -154,8 +154,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     media: [{ assetId: "kindness-situation-card", mediaType: "image", purpose: "Optional scenario illustration", rightsState: "pending" }],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
-  }
-
+  },
   {
     id: "activity-story-picture-detective-001", version: 1, kind: "story-read-along",
     title: "The Picture Detective", summary: "Explore a short picture story and talk about a character, place or event.",
