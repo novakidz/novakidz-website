@@ -118,8 +118,15 @@ import { DRAFT_ACTIVITIES, validateActivityLibrary } from "../lib/activity-libra
 test("Stage 8B activity drafts cover all five pillars and validate the full content contract", async () => {
   const result = validateActivityLibrary();
   expect(result).toEqual({ valid: true, errors: [] });
-  expect(DRAFT_ACTIVITIES).toHaveLength(5);
+  expect(DRAFT_ACTIVITIES).toHaveLength(10);
   expect(new Set(DRAFT_ACTIVITIES.map((activity) => activity.pillarId)).size).toBe(5);
+  for (const pillar of ["language-literacy", "mathematics-logic", "creativity-expression", "science-discovery", "social-emotional"]) {
+    expect(DRAFT_ACTIVITIES.filter((activity) => activity.pillarId === pillar)).toHaveLength(2);
+  }
+  const linkedObjectives = new Set(DRAFT_ACTIVITIES.flatMap((activity) => activity.objectiveIds));
+  for (const objective of ["lang-story-01", "math-pattern-01", "creative-imagine-01", "science-material-01", "social-cooperate-01"]) {
+    expect(linkedObjectives.has(objective)).toBe(true);
+  }
   expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("purposeful-video");
   expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("parent-child-offline");
   for (const activity of DRAFT_ACTIVITIES) {

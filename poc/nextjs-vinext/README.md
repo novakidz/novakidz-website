@@ -157,3 +157,8 @@ Preserve the current public website's curated video gallery, in-page player, lat
 
 
 Stage 8B mobile review follow-up: the Play environment notice now describes the guided activities rather than the earlier shape-only prototype. Garden feedback is shown only after a selection, keeping the activity panel compact on mobile.
+
+
+## Stage 8C — broader activity draft set
+
+The draft library now contains ten activity concepts, with two examples for each of the five learning pillars. The second set adds shared picture-story exploration, repeating patterns, imaginative storytelling, safe adult-led material observation and supported turn-taking. Each remains a synthetic draft with review and translation states unchanged; these additions do not create child profiles, saved progress or media publication. The library integrity test checks two activities per pillar and verifies links to the newly represented objectives.
