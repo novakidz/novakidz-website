@@ -16,22 +16,22 @@ const topicLabels: Record<Locale, Record<Topic, string>> = {
 
 const interfaceCopy: Record<Locale, {
   title: string; intro: string; language: string; choose: string; selected: string; step: string; previous: string; next: string;
-  languages: Record<LearningLocale, string>; topicsLabel: string;
+  languages: Record<LearningLocale, string>; topicsLabel: string; objects: string;
 }> = {
   en: {
     title: "Learning room", intro: "Little steps, big discoveries. Choose something to explore.",
     language: "Learning language", choose: "Choose a learning topic", selected: "You explored", step: "Letter set", previous: "Previous", next: "Next",
-    languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Learning topics",
+    languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Learning topics", objects: "objects",
   },
   ar: {
     title: "غرفة التعلّم", intro: "خطوات صغيرة واكتشافات كبيرة. اختر موضوعاً لاستكشافه.",
     language: "لغة التعلّم", choose: "اختر موضوعاً للتعلّم", selected: "لقد استكشفت", step: "مجموعة الحروف", previous: "السابق", next: "التالي",
-    languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "موضوعات التعلّم",
+    languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "موضوعات التعلّم", objects: "أشياء",
   },
   id: {
     title: "Ruang Belajar", intro: "Langkah kecil, penemuan besar. Pilih sesuatu untuk dijelajahi.",
     language: "Bahasa pembelajaran", choose: "Pilih topik belajar", selected: "Kamu menjelajahi", step: "Kelompok huruf", previous: "Sebelumnya", next: "Berikutnya",
-    languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Topik belajar",
+    languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Topik belajar", objects: "benda",
   },
 };
 
@@ -58,7 +58,7 @@ const numberWords: Record<LearningLocale, string[]> = {
   ar: ["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],
   id: ["Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh"],
 };
-const colourNames: Record<LearningLocale, string[]> = {
+const numberSymbols: Record<LearningLocale, string[]> = {\n  en: ["1","2","3","4","5","6","7","8","9","10"],\n  ar: ["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"],\n  id: ["1","2","3","4","5","6","7","8","9","10"],\n};\nconst colourNames: Record<LearningLocale, string[]> = {
   en: ["Red","Orange","Yellow","Green","Blue","Purple","Pink","Brown"],
   ar: ["أحمر","برتقالي","أصفر","أخضر","أزرق","بنفسجي","وردي","بني"],
   id: ["Merah","Oranye","Kuning","Hijau","Biru","Ungu","Merah muda","Cokelat"],
@@ -78,7 +78,7 @@ const shapeKinds = ["circle","square","triangle","rectangle","star","heart","dia
 
 function getTiles(topic: Topic, locale: LearningLocale): Tile[] {
   if (topic === "abc") return letters[locale];
-  if (topic === "numbers") return numberWords[locale].map((label,i)=>({symbol:String(i+1),label,detail:"⭐".repeat(i+1)}));
+  if (topic === "numbers") return numberWords[locale].map((label,i)=>({symbol:numberSymbols[locale][i],label,detail:"⭐".repeat(i+1)}));
   if (topic === "colours") return colourNames[locale].map((label,i)=>({symbol:"",label,colour:colourValues[i]}));
   if (topic === "animals") return animals[locale];
   return shapes[locale].map((label,i)=>({symbol:"",label,shape:shapeKinds[i]}));
@@ -141,7 +141,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
              topic==="shapes" ? <span className={`learning-shape ${tile.shape}`} aria-hidden="true"/> :
              <span className={`learning-symbol${topic==="abc"?" is-letter":""}`} aria-hidden="true">{tile.symbol}</span>}
             <span className="learning-tile-label">{tile.label}</span>
-            {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${index + 1} objects`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
+            {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${numberSymbols[learningLocale][index]} ${copy.objects}`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
           </button>
         ))}
       </div>
