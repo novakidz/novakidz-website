@@ -154,3 +154,6 @@ The activity contract and five synthetic examples live in `lib/activity-library.
 All examples remain draft. Media entries are placeholders with rights pending; no video is embedded or published. This is a content-model milestone, not a complete activity UI or an educator-approved curriculum.
 
 Preserve the current public website's curated video gallery, in-page player, latest YouTube integration and grown-up-gated external social links. The isolated POC does not replace or migrate these features.
+
+
+Stage 8B mobile review follow-up: the Play environment notice now describes the guided activities rather than the earlier shape-only prototype. Garden feedback is shown only after a selection, keeping the activity panel compact on mobile.
