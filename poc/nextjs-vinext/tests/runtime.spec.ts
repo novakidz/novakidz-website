@@ -190,3 +190,24 @@ test("platform overview clearly distinguishes interactive and informational prev
   await expect(page.getByText("Concept preview")).toBeVisible();
   await expect(page.getByText(/Parent accounts, child profiles, staff access and publishing are not enabled/)).toBeVisible();
 });
+
+test("kindness activity gives supportive guidance without shaming and reset wording is accurate",async({page})=>{
+  await page.goto("/en/play");
+  await page.getByRole("button",{name:"A kindness moment"}).click();
+  await page.getByRole("button",{name:"Laugh at them"}).click();
+  await expect(page.getByRole("status")).toContainText("You could help pick them up");
+  await page.getByRole("button",{name:"Start this activity again"}).click();
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await page.getByRole("button",{name:"Help pick them up"}).click();
+  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+});
+test("kindness guidance is translated in Arabic and Indonesian",async({page})=>{
+  await page.goto("/ar/play");
+  await page.getByRole("button",{name:"لحظة لطف"}).click();
+  await page.getByRole("button",{name:"اضحك عليه"}).click();
+  await expect(page.getByRole("status")).toContainText("يمكنك مساعدته");
+  await page.goto("/id/play");
+  await page.getByRole("button",{name:"Saatnya berbuat baik"}).click();
+  await page.getByRole("button",{name:"Menertawakannya"}).click();
+  await expect(page.getByRole("status")).toContainText("Kamu bisa membantu");
+});
