@@ -19,7 +19,7 @@ test("child play environment provides the migrated interactive Learning Room",as
   await expect(page.getByText("You explored: Apple")).toBeVisible();
   await page.getByRole("tab",{name:"123"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(10);
-  await expect(page.locator(".learning-number-count").last().locator("span")).toHaveCount(10);
+  await expect(page.locator(".learning-number-count").last().locator("i")).toHaveCount(10);
   await expect(page.locator(".learning-number-count").last()).toBeVisible();
   await page.getByRole("tab",{name:"Colours"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(8);
