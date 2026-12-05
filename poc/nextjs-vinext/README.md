@@ -66,7 +66,7 @@ There is no push-triggered duplicate workflow, no CI branch-write permission, an
 
 ## Verified results — 5 December 2026
 
-GitHub Actions run #10 completed successfully on commit `c6b329b6f9eb29b42cab4edb69d09b0a40e0db9c`.
+GitHub Actions run #11 completed successfully on the final validation commit `730ac5f655f16342573d37a89c9d00485e4819d7`.
 
 - Locked dependency installation: passed.
 - Production Worker bundle build: passed.
@@ -87,6 +87,6 @@ It does not establish production readiness for the full NovaKidz platform. A lat
 
 ## Decision gate
 
-The initial build and runtime validation gate has passed. PR #10 remains open and in draft for final review of the generated scaffold, dependency/security posture, and exact diff before merge. No production deployment is part of this POC.
+The final build and runtime validation gate has passed on the latest PR commit. The reviewed diff contains only the isolated POC directory and this dedicated CI workflow. No production deployment is part of this POC.
 
 The existing static website remains the production website throughout this experiment.
