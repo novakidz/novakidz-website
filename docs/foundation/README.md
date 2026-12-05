@@ -17,6 +17,7 @@ Define a safe, maintainable foundation for a global, family-centred early-learni
 6. [Stage 8 educational content foundation](06-stage8-educational-content-foundation.md)
 7. [Stage 8D content review package](07-stage8d-content-review-package.md)
 8. [Blueprint alignment audit 1.0](08-blueprint-alignment-audit-1.0.md)
+9. [UI/UX audit 1.0](09-ui-ux-audit-1.0.md)
 
 ## Proposed product environments
 
