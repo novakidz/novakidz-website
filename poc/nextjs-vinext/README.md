@@ -131,8 +131,8 @@ The Play route now includes:
 - RTL for Arabic learning content without changing the surrounding interface language direction.
 - Responsive layouts for narrow mobile screens.
 
-The Stage 6 shape-matching activity is rendered within the Shapes topic, so it appears when a learner selects Shapes rather than after the full Learning Room. The Learning Room is intentionally session-only: no child identity, account, tracking, remote requests, or saved progress is introduced.
+The standalone Stage 6 shape-matching activity was removed from the Shapes topic to avoid repeating the same shapes. Shapes now presents one set of eight selectable shape cards. The Learning Room is intentionally session-only: no child identity, account, tracking, remote requests, or saved progress is introduced.
 
-The Stage 7 workflow runs dependency installation, a production Worker build, and Playwright tests against the local Worker runtime. Only after all checks pass does it deploy the isolated Preview 7 Worker. It does not deploy or replace the existing production site.
+The Stage 7 workflow runs dependency installation, a production Worker build, and Playwright tests against the local Worker runtime. Only after all checks pass does it deploy the isolated Preview 7 Worker. It does not deploy or replace the existing production site. The mobile topic bar uses a three-column grid so all five topics remain visible without horizontal scrolling on narrow screens.
 
 Educational review, native-language review, child usability testing with appropriate consent, and accessibility review remain outstanding before any public release.
