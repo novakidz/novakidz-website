@@ -70,7 +70,7 @@ test("first playable shape activity appears within Shapes and supports correct, 
   await page.locator(".shape-options").getByRole("button",{name:"Circle"}).click();
   await expect(page.getByText("Well done! You found it.")).toBeVisible();
   await page.getByRole("button",{name:"Next shape"}).click();
-  await page.getByRole("button",{name:"Square"}).click();
+  await page.locator(".shape-options").getByRole("button",{name:"Square"}).click();
   await page.getByRole("button",{name:"Next shape"}).click();
   await page.locator(".shape-options").getByRole("button",{name:"Triangle"}).click();
   await page.getByRole("button",{name:"You explored all three shapes. Lovely work!"}).click();
@@ -82,9 +82,9 @@ test("shape activity is localised in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
   await page.getByRole("tab",{name:"الأشكال"}).click();
   await expect(page.getByRole("heading",{name:"مستكشف الأشكال"})).toBeVisible();
-  await expect(page.getByRole("button",{name:"دائرة"})).toBeVisible();
+  await expect(page.locator(".shape-options").getByRole("button",{name:"دائرة"})).toBeVisible();
   await page.goto("/id/play");
   await page.getByRole("tab",{name:"Bentuk"}).click();
   await expect(page.getByRole("heading",{name:"Penjelajah Bentuk"})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Lingkaran"})).toBeVisible();
+  await expect(page.locator(".shape-options").getByRole("button",{name:"Lingkaran"})).toBeVisible();
 });
