@@ -77,17 +77,20 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .learning-tabs { display:flex; gap:9px; margin:26px 0 14px; padding-bottom:4px; overflow-x:auto; scrollbar-width:thin; }
 .learning-tabs button { flex:0 0 auto; min-height:46px; padding:10px 18px; border:1px solid var(--line); background:#fff; color:var(--muted); font-weight:700; }
 .learning-tabs button[aria-selected="true"] { border-color:var(--ink); background:var(--ink); color:#fff; }
+@media (hover:hover) and (pointer:fine) { .learning-tabs button:hover:not([aria-selected="true"]) { border-color:var(--accent); color:var(--ink); } }
 .learning-selection { min-height:28px; margin:8px 0 14px; color:var(--muted); font-size:14px; }
 .learning-selection strong { color:var(--ink); }
 .learning-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
 .learning-tile { display:flex; min-width:0; min-height:132px; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 8px; border:2px solid var(--line); border-radius:18px; background:#fff; color:var(--ink); text-align:center; font:inherit; }
-.learning-tile:hover,.learning-tile.is-selected { border-color:var(--accent); background:#f1f7f6; }
+.learning-tile.is-selected { border-color:var(--accent); background:#f1f7f6; }
+@media (hover:hover) and (pointer:fine) { .learning-tile:hover { border-color:var(--accent); background:#f1f7f6; } }
 .learning-tile.is-selected { box-shadow:0 0 0 2px #d7e9e6 inset; }
 .learning-symbol { display:grid; min-height:52px; place-items:center; font-size:38px; line-height:1; }
 .learning-symbol.is-letter { font-size:42px; font-weight:800; }
 .learning-tile-label { font-size:14px; font-weight:750; overflow-wrap:anywhere; }
 .learning-tile-detail { color:var(--muted); font-size:12px; }
-.learning-number-count { display:grid; width:min(100%,76px); grid-template-columns:repeat(5,minmax(0,1fr)); justify-items:center; gap:1px; font-size:12px; line-height:1.15; }
+.learning-number-count { display:grid; width:64px; grid-template-columns:repeat(5,8px); justify-content:center; justify-items:center; gap:4px; padding:2px 0; }
+.learning-number-count i { display:block; width:7px; height:7px; border-radius:50%; background:var(--accent); }
 .learning-colour { display:block; width:52px; height:52px; border:1px solid #00000012; border-radius:50%; }
 .learning-shape { display:block; width:48px; height:48px; background:#4f8f8a; }
 .learning-shape.circle,.learning-shape.oval { border-radius:50%; }
