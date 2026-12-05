@@ -14,22 +14,22 @@ const topicLabels: Record<Locale, Record<Topic, string>> = {
 };
 
 const interfaceCopy: Record<Locale, {
-  title: string; intro: string; language: string; choose: string; selected: string;
+  title: string; intro: string; language: string; choose: string; selected: string; step: string; previous: string; next: string;
   languages: Record<LearningLocale, string>; topicsLabel: string;
 }> = {
   en: {
     title: "Learning room", intro: "Little steps, big discoveries. Choose something to explore.",
-    language: "Learning language", choose: "Choose a learning topic", selected: "You explored",
+    language: "Learning language", choose: "Choose a learning topic", selected: "You explored", step: "Letter set", previous: "Previous", next: "Next",
     languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Learning topics",
   },
   ar: {
     title: "غرفة التعلّم", intro: "خطوات صغيرة واكتشافات كبيرة. اختر موضوعاً لاستكشافه.",
-    language: "لغة التعلّم", choose: "اختر موضوعاً للتعلّم", selected: "لقد استكشفت",
+    language: "لغة التعلّم", choose: "اختر موضوعاً للتعلّم", selected: "لقد استكشفت", step: "مجموعة الحروف", previous: "السابق", next: "التالي",
     languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "موضوعات التعلّم",
   },
   id: {
     title: "Ruang Belajar", intro: "Langkah kecil, penemuan besar. Pilih sesuatu untuk dijelajahi.",
-    language: "Bahasa pembelajaran", choose: "Pilih topik belajar", selected: "Kamu menjelajahi",
+    language: "Bahasa pembelajaran", choose: "Pilih topik belajar", selected: "Kamu menjelajahi", step: "Kelompok huruf", previous: "Sebelumnya", next: "Berikutnya",
     languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Topik belajar",
   },
 };
@@ -87,12 +87,17 @@ export function LearningRoom({ locale }: { locale: Locale }) {
   const [topic, setTopic] = useState<Topic>("abc");
   const [learningLocale, setLearningLocale] = useState<LearningLocale>(locale);
   const [selected, setSelected] = useState<string | null>(null);
+  const [letterStep, setLetterStep] = useState(0);
   const copy = interfaceCopy[locale];
-  const tiles = useMemo(() => getTiles(topic, learningLocale), [topic, learningLocale]);
+  const allTiles = useMemo(() => getTiles(topic, learningLocale), [topic, learningLocale]);
+  const lettersPerStep = 6;
+  const totalLetterSteps = Math.ceil(allTiles.length / lettersPerStep);
+  const tiles = topic === "abc" ? allTiles.slice(letterStep * lettersPerStep, (letterStep + 1) * lettersPerStep) : allTiles;
 
   function changeTopic(next: Topic) {
     setTopic(next);
     setSelected(null);
+    setLetterStep(0);
   }
 
   return (
@@ -105,7 +110,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
         </div>
         <label className="learning-language-control">
           <span>{copy.language}</span>
-          <select value={learningLocale} onChange={(event) => { setLearningLocale(event.target.value as LearningLocale); setSelected(null); }}>
+          <select value={learningLocale} onChange={(event) => { setLearningLocale(event.target.value as LearningLocale); setSelected(null); setLetterStep(0); }}>
             {(["en","ar","id"] as const).map((item)=><option key={item} value={item}>{copy.languages[item]}</option>)}
           </select>
         </label>
@@ -117,6 +122,13 @@ export function LearningRoom({ locale }: { locale: Locale }) {
           </button>
         ))}
       </div>
+      {topic === "abc" && <div className="letter-stepper" aria-label={copy.step}>
+        <span className="letter-step-count">{copy.step} {letterStep + 1} / {totalLetterSteps}</span>
+        <div className="letter-step-actions">
+          <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.max(0, step - 1)); setSelected(null); }} disabled={letterStep === 0}>{copy.previous}</button>
+          <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.min(totalLetterSteps - 1, step + 1)); setSelected(null); }} disabled={letterStep === totalLetterSteps - 1}>{copy.next}</button>
+        </div>
+      </div>}
       <div className="learning-selection" aria-live="polite" aria-atomic="true">
         {selected ? <>{copy.selected}: <strong>{selected}</strong> ✨</> : copy.choose}
       </div>
