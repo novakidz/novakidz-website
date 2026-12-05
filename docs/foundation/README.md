@@ -13,6 +13,12 @@ Define a safe, maintainable foundation for a global, family-centred early-learni
 2. [Database model and data dictionary](02-database-model.md)
 3. [Roles, permissions, privacy and security](03-security-and-permissions.md)
 4. [Learning content model and adaptive learning](04-learning-system.md)
+5. [Hosting compatibility proof of concept](05-hosting-compatibility-proof-of-concept.md)
+6. [Stage 8 educational content foundation](06-stage8-educational-content-foundation.md)
+7. [Stage 8D content review package](07-stage8d-content-review-package.md)
+8. [Blueprint alignment audit 1.0](08-blueprint-alignment-audit-1.0.md)
+9. [UI/UX audit 1.0](09-ui-ux-audit-1.0.md)
+10. [First merge readiness](10-first-merge-readiness.md)
 
 ## Proposed product environments
 
