@@ -23,6 +23,7 @@ test("first playable shape activity supports correct, retry, next and restart",a
   await page.getByRole("button",{name:"Square"}).click();
   await page.getByRole("button",{name:"Next shape"}).click();
   await page.getByRole("button",{name:"Triangle"}).click();
+  await page.getByRole("button",{name:"You explored all three shapes. Lovely work!"}).click();
   await expect(page.getByText("You explored all three shapes. Lovely work!")).toBeVisible();
   await page.getByRole("button",{name:"Play again"}).click();
   await expect(page.getByText("Shape 1 of 3")).toBeVisible();
