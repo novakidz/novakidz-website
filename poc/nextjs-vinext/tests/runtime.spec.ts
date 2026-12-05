@@ -254,9 +254,9 @@ for (const localeCase of [
   test(`counting activity gives supportive feedback in ${localeCase.locale}`, async ({ page }) => {
     await page.goto(`/${localeCase.locale}/play`);
     await page.getByRole("button", { name: localeCase.count }).click();
-    await page.getByRole("button", { name: /🍎🍎🍎/ }).click();
+    await page.locator(".activity-choices button").nth(1).click();
     await expect(page.getByRole("status")).toHaveText(localeCase.correct);
-    await page.getByRole("button", { name: /🍎🍎$/ }).click();
+    await page.locator(".activity-choices button").nth(0).click();
     await expect(page.getByRole("status")).toHaveText(localeCase.hint);
   });
 }
