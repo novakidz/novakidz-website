@@ -274,7 +274,7 @@ export function validateActivityLibrary(activities: readonly LearningActivity[] 
   const validPillars: LearningPillarId[] = [
     "language-literacy", "mathematics-logic", "creativity-expression", "science-discovery", "social-emotional"
   ];
-  const objectivesById = new Map(LEARNING_OBJECTIVES.map((objective) => [objective.id, objective]));
+  const objectivesById = new Map(LEARNING_OBJECTIVES.map((objective) => [objective.id, objective] as const));
 
   for (const activity of activities) {
     if (ids.has(activity.id)) errors.push(`Duplicate activity ID: ${activity.id}`);
