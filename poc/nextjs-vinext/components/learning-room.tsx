@@ -127,7 +127,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
              topic==="shapes" ? <span className={`learning-shape ${tile.shape}`} aria-hidden="true"/> :
              <span className={`learning-symbol${topic==="abc"?" is-letter":""}`} aria-hidden="true">{tile.symbol}</span>}
             <span className="learning-tile-label">{tile.label}</span>
-            {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${index + 1} stars`}>{Array.from({length:index + 1},(_,star)=><span key={star}>⭐</span>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
+            {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${index + 1} objects`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
           </button>
         ))}
       </div>
