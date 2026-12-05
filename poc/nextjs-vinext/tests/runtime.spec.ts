@@ -244,3 +244,19 @@ test("Arabic learning topic tabs follow RTL arrow direction",async({page})=>{
   await expect(tabs.getByRole("tab",{name:"١٢٣"})).toBeFocused();
   await expect(tabs.getByRole("tab",{name:"١٢٣"})).toHaveAttribute("aria-selected","true");
 });
+
+
+for (const localeCase of [
+  { locale: "en", count: "Count the fruit", correct: "That’s right!", hint: "Let’s count the apples together, one by one." },
+  { locale: "id", count: "Hitung buah", correct: "Benar sekali!", hint: "Ayo hitung apel bersama, satu per satu." },
+  { locale: "ar", count: "عدّ الفاكهة", correct: "إجابة صحيحة!", hint: "لنعدّ التفاحات معاً، واحدة تلو الأخرى." },
+] as const) {
+  test(`counting activity gives supportive feedback in ${localeCase.locale}`, async ({ page }) => {
+    await page.goto(`/${localeCase.locale}/play`);
+    await page.getByRole("button", { name: localeCase.count }).click();
+    await page.getByRole("button", { name: /🍎🍎🍎/ }).click();
+    await expect(page.getByRole("status")).toHaveText(localeCase.correct);
+    await page.getByRole("button", { name: /🍎🍎$/ }).click();
+    await expect(page.getByRole("status")).toHaveText(localeCase.hint);
+  });
+}
