@@ -1,6 +1,6 @@
 # NovaKidz Next.js / vinext Hosting Proof of Concept
 
-Status: isolated technical POC. Build and four local Worker-runtime browser tests passed on 5 December 2026. Not production-ready and not deployed.
+Status: isolated technical POC. Build and local Worker-runtime browser tests passed on 5 December 2026. Not production-ready and not deployed.
 
 ## Purpose
 
@@ -10,12 +10,12 @@ The application lives entirely in this directory. The repository root and curren
 
 ## Isolation and safety
 
-- Work only on branch `poc/nextjs-vinext` through PR #10.
+- Work only on the isolated POC branch through pull requests.
 - Do not change the root static website, its Pages project, production branch, DNS, domains, or Cloudflare infrastructure.
 - No Worker deployment or production deployment is part of this POC.
 - No secrets, live database, authentication, analytics, uploads, or real child/family data.
 - All test data is synthetic.
-- Do not merge until the scaffold, production build, and runtime tests have passed.
+- Do not merge until the scaffold, production build, and runtime tests have passed and the production deployment implications have been explicitly reviewed.
 
 ## Official setup
 
@@ -43,63 +43,67 @@ No deploy script is to be run.
 
 ## What this POC tests
 
-1. Next.js App Router page and shared layout.
+1. Next.js App Router pages and shared layouts.
 2. React Server Component output (server-rendered timestamp).
 3. Client component hydration and stateful button interaction.
 4. API route handler at `/api/health`.
 5. Suspense-based streamed server content at `/streaming`.
-6. A production build and local Cloudflare Workers-compatible runtime.
+6. Production build and local Cloudflare Workers-compatible runtime.
 7. Browser-level runtime checks using Playwright.
+8. Stage 4 platform surfaces: Platform, Play, Parents and Admin.
+9. Stage 5 locale routing for English, Arabic and Indonesian, Arabic application-frame RTL direction, language switching that preserves the current environment, and invalid-route handling.
+
+## Stage 5 — design and multilingual foundation
+
+The isolated application now includes locale-prefixed routes:
+
+- `/en/platform`, `/ar/platform`, `/id/platform`
+- Each locale also supports `/play`, `/parents` and `/admin`.
+
+The shared shell includes a language switcher, responsive navigation, design tokens, visible keyboard focus states, reduced-motion support and RTL-aware layout styling. Arabic direction and language metadata are applied to the application frame.
+
+The translations are illustrative prototype copy and require native-language review before release. Important remaining requirement: the root HTML document still uses English/LTR in this POC. Production integration must set the document-level `lang` and `dir` correctly for each locale and be covered by tests. Typography also requires a deliberate font selection and language-coverage/licensing review.
+
+The Admin route remains publicly reachable and non-functional in this prototype. It must not be exposed as a live service.
 
 ## Automated validation
 
-The GitHub Actions workflow `.github/workflows/novakidz-vinext-poc.yml` runs only for pull requests targeting `main` that change this POC or its workflow. The generated scaffold and lockfile are committed to this branch, so CI uses `npm ci` and does not mutate the branch.
+The dedicated GitHub Actions workflow runs on pull requests targeting `main` that change this POC or its workflow. CI uses the committed lockfile and Node.js 22.
 
 It then:
-1. Installs the exact locked dependencies using Node.js 22.
+1. Installs the exact locked dependencies using `npm ci`.
 2. Builds the Cloudflare Worker bundle.
 3. Installs Chromium.
 4. Starts the built app through the Cloudflare Vite plugin's local preview runtime.
 5. Runs Playwright checks against that local runtime.
 
-There is no push-triggered duplicate workflow, no CI branch-write permission, and no deploy step. The workflow must never call `wrangler deploy`, `cf deploy`, or modify Cloudflare account resources.
+There is no deploy step. The workflow must never call `wrangler deploy`, `cf deploy`, or modify Cloudflare account resources.
 
-## Verified results — 5 December 2026
+## Verified results
 
-GitHub Actions run #11 completed successfully on the final validation commit `730ac5f655f16342573d37a89c9d00485e4819d7`.
+Stage 4 runtime validation passed on 5 December 2026:
+- Locked dependency installation, production Worker bundle build and Chromium installation.
+- Four Playwright tests against the local Worker runtime.
+- App Router page, server-rendered timestamp, client hydration and button interaction.
+- Synthetic `/api/health` route.
+- Suspense streaming route and multiple non-empty response chunks.
 
-- Locked dependency installation: passed.
-- Production Worker bundle build: passed.
-- Chromium installation: passed.
-- Playwright against the local Cloudflare Vite/Workers preview runtime: 4 tests passed.
-- App Router page, server-rendered timestamp, client hydration and button interaction: passed.
-- Synthetic `/api/health` route: passed.
-- Suspense streaming route: passed.
-- HTTP response delivered multiple non-empty chunks containing the Suspense fallback and resolved content: passed.
+Stage 5 locale/design validation passed on 5 December 2026:
+- Locked dependency installation and production Worker bundle build.
+- Chromium installation and all browser tests.
+- Locale route coverage, Arabic RTL frame, language switching that preserves the selected environment, and invalid-route handling.
+- Existing Stage 4 runtime tests retained.
 
-This validates the narrow routes and behaviors exercised by this POC. It is not a complete conformance test of every React Server Components protocol path, nor a deployed Cloudflare account/production test.
+These results apply only to the routes and behaviors exercised by the tests. They are not a complete conformance test of every React Server Components protocol path, nor a deployed Cloudflare account/production test.
 
 ## Beta and compatibility limits
 
-vinext is beta software. A passing POC establishes only that the tested routes and runtime features work with the exact dependency versions recorded by this branch at the time of the run.
+vinext is beta software. Passing POC tests establish only that the tested routes and runtime features work with the exact dependency versions recorded by the relevant branch at the time of the run.
 
-It does not establish production readiness for the full NovaKidz platform. A later evaluation must separately test authentication/session handling, server-side authorization, family isolation and database row-level security, storage permissions, caching semantics, background jobs, observability, operational cost, and rollback.
+This does not establish production readiness for the full NovaKidz platform. Later evaluation must separately test authentication/session handling, server-side authorization, family isolation and database row-level security, storage permissions, caching semantics, background jobs, observability, operational cost, and rollback.
 
-## Decision gate
+## Deployment boundary
 
-The final build and runtime validation gate has passed on the latest PR commit. The reviewed diff contains only the isolated POC directory and this dedicated CI workflow. No production deployment is part of this POC.
+The existing static website remains the production website throughout this experiment. Cloudflare Pages currently deploys the root static-site build from `main`; merging an app change into `main` could trigger that production deployment. The PR preview for this POC uses the existing static-site build and is not a live preview of this application.
 
-The existing static website remains the production website throughout this experiment.
-
-## Stage 4 — platform skeleton
-
-The isolated POC now includes a first navigable application shell:
-
-- `/platform`: overview and navigation.
-- `/play`: child-facing concept for the five approved learning pillars.
-- `/parents`: parent and guardian feature concept.
-- `/admin`: content workflow concept for staff.
-
-These routes use shared presentation components and responsive styling. They contain illustrative copy only. They do not implement authentication, authorisation, family accounts, child profiles, content management, persistence, analytics or payments. The Admin route is intentionally unprotected in this non-deployed prototype and must not be exposed as a live service.
-
-Playwright adds browser checks for the four route surfaces. The original runtime, API and streaming tests remain in place.
+Do not merge or change Cloudflare configuration until a separate, safe app-preview and production deployment strategy is agreed and explicitly approved.
