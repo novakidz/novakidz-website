@@ -145,7 +145,7 @@ test("Stage 8B activity explorer offers interactive choices and an honest video 
   await page.getByRole("button",{name:"Bird",exact:false}).click();
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
   await page.getByRole("button",{name:"Count the fruit"}).click();
-  await page.getByRole("button",{name:/🍎🍎🍎/}).click();
+  await page.locator(".activity-stage .activity-choices button").nth(1).click();
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
   await page.getByRole("button",{name:"From seed to plant"}).click();
   await expect(page.getByText(/Video preview is not available yet/)).toBeVisible();
