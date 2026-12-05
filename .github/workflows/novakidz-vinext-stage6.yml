@@ -5,6 +5,7 @@ on:
     paths:
       - "poc/nextjs-vinext/**"
       - ".github/workflows/novakidz-vinext-stage6.yml"
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
