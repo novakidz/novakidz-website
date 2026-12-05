@@ -260,7 +260,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     feedback: { correct: "We played together!", incorrect: "That's okay. We can pause or play another way.", partial: "You watched my turn. You can join, keep watching or stop." },
     hint: "Make the activity shorter and let the child choose whether to join.",
     retryPolicy: "Never force waiting or sharing; pause or stop if the child is uncomfortable.",
-    completionCriteria: "End after a few exchanges or whenever either person is ready.",
+    completionCriteria: "End after a few exchanges, while watching together, or whenever the child or grown-up is ready; joining is always optional and there is no scored result.",
     accessibilityAlternatives: ["Use eye gaze, gesture or assisted movement as participation.", "Choose an accessible object and adapt the pace to the child."],
     media: [],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
