@@ -78,3 +78,16 @@ test("shape learning cards are localised in Arabic and Indonesian",async({page})
   await expect(page.locator("#learning-tiles button")).toHaveCount(8);
   await expect(page.locator("#learning-tiles")).toContainText("Lingkaran");
 });
+
+test("mobile Learning Room keeps all five topic tabs visible without horizontal scrolling",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/en/play");
+  const tabs=page.locator(".learning-tabs");
+  await expect(tabs.getByRole("tab")).toHaveCount(5);
+  await expect(tabs.getByRole("tab",{name:"Shapes"})).toBeVisible();
+  const dimensions=await tabs.evaluate(el=>({scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  await tabs.getByRole("tab",{name:"Shapes"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(8);
+  await expect(page.getByRole("heading",{name:"Shape explorer"})).toHaveCount(0);
+});
