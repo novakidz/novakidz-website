@@ -65,3 +65,42 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .shape-actions { display:flex; justify-content:center; margin-top:10px; }
 .shape-actions button { min-width:150px; min-height:48px; }
 @media (max-width:520px) { .shape-options { gap:8px; } .shape-option { min-height:112px; padding:10px 4px; font-size:14px; } .shape-symbol { width:44px; height:44px; } .shape-symbol.triangle { width:0; height:0; border-left-width:25px; border-right-width:25px; border-bottom-width:44px; } }
+
+
+/* Stage 7 — migrated, touch-friendly Learning Room */
+.learning-room { margin-top:8px; padding:clamp(20px,4vw,34px); border:1px solid var(--line); border-radius:24px; background:var(--surface); }
+.learning-room-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
+.learning-room-heading h2 { margin:8px 0; font-size:clamp(26px,4vw,36px); letter-spacing:-.04em; }
+.learning-room-intro { margin:0; color:var(--muted); line-height:1.6; }
+.learning-language-control { display:grid; gap:7px; min-width:190px; color:var(--muted); font-size:13px; font-weight:700; }
+.learning-language-control select { width:100%; min-height:46px; padding:10px 36px 10px 13px; border:1px solid var(--line); border-radius:12px; background:white; color:var(--ink); font:inherit; }
+.learning-tabs { display:flex; gap:9px; margin:26px 0 14px; padding-bottom:4px; overflow-x:auto; scrollbar-width:thin; }
+.learning-tabs button { flex:0 0 auto; min-height:46px; padding:10px 18px; border:1px solid var(--line); background:#fff; color:var(--muted); font-weight:700; }
+.learning-tabs button[aria-selected="true"] { border-color:var(--ink); background:var(--ink); color:#fff; }
+.learning-selection { min-height:28px; margin:8px 0 14px; color:var(--muted); font-size:14px; }
+.learning-selection strong { color:var(--ink); }
+.learning-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+.learning-tile { display:flex; min-width:0; min-height:132px; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 8px; border:2px solid var(--line); border-radius:18px; background:#fff; color:var(--ink); text-align:center; font:inherit; }
+.learning-tile:hover,.learning-tile.is-selected { border-color:var(--accent); background:#f1f7f6; }
+.learning-tile.is-selected { box-shadow:0 0 0 2px #d7e9e6 inset; }
+.learning-symbol { display:grid; min-height:52px; place-items:center; font-size:38px; line-height:1; }
+.learning-symbol.is-letter { font-size:42px; font-weight:800; }
+.learning-tile-label { font-size:14px; font-weight:750; overflow-wrap:anywhere; }
+.learning-tile-detail { color:var(--muted); font-size:12px; }
+.learning-colour { display:block; width:52px; height:52px; border:1px solid #00000012; border-radius:50%; }
+.learning-shape { display:block; width:48px; height:48px; background:#4f8f8a; }
+.learning-shape.circle,.learning-shape.oval { border-radius:50%; }
+.learning-shape.square { border-radius:7px; background:#e7a84b; }
+.learning-shape.triangle { width:0; height:0; background:transparent; border-right:27px solid transparent; border-bottom:48px solid #8b78b7; border-left:27px solid transparent; }
+.learning-shape.rectangle { width:58px; height:36px; border-radius:5px; background:#e58c65; }
+.learning-shape.star { clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 95%,50% 72%,21% 95%,32% 57%,2% 35%,39% 35%); background:#e7a84b; }
+.learning-shape.heart { clip-path:polygon(50% 92%,8% 48%,8% 25%,24% 8%,42% 8%,50% 22%,58% 8%,76% 8%,92% 25%,92% 48%); background:#df7391; }
+.learning-shape.diamond { width:40px; height:40px; transform:rotate(45deg); background:#8b78b7; }
+.learning-shape.oval { width:58px; height:38px; background:#e58c65; }
+@media (max-width:760px) {
+  .learning-room-heading { align-items:stretch; flex-direction:column; }
+  .learning-language-control { min-width:0; width:100%; }
+  .learning-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .learning-tile { min-height:120px; }
+}
+@media (max-width:380px) { .learning-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
