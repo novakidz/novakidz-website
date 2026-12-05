@@ -37,7 +37,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: preview-6-build
-          path: .cloudflare/output/
+          path: poc/nextjs-vinext/.cloudflare/output/
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 2
