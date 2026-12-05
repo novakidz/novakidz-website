@@ -220,3 +220,27 @@ test("Arabic number cards use Arabic-Indic numerals and localised accessible lab
   await expect(first.locator(".learning-number-count")).toHaveAttribute("aria-label","العدد ١");
   await expect(page.locator("#learning-tiles button").nth(1)).toContainText("٢");
 });
+
+test("learning topic tabs support arrow, Home and End keyboard navigation",async({page})=>{
+  await page.goto("/en/play");
+  const tabs=page.getByRole("tablist",{name:"Learning topics"});
+  const abc=tabs.getByRole("tab",{name:"ABC"});
+  await abc.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.getByRole("tab",{name:"123"})).toBeFocused();
+  await expect(tabs.getByRole("tab",{name:"123"})).toHaveAttribute("aria-selected","true");
+  await page.keyboard.press("End");
+  await expect(tabs.getByRole("tab",{name:"Shapes"})).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(abc).toBeFocused();
+  await expect(abc).toHaveAttribute("aria-selected","true");
+});
+test("Arabic learning topic tabs follow RTL arrow direction",async({page})=>{
+  await page.goto("/ar/play");
+  const tabs=page.getByRole("tablist",{name:"موضوعات التعلّم"});
+  const abc=tabs.getByRole("tab",{name:"أ ب ت"});
+  await abc.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tabs.getByRole("tab",{name:"١٢٣"})).toBeFocused();
+  await expect(tabs.getByRole("tab",{name:"١٢٣"})).toHaveAttribute("aria-selected","true");
+});
