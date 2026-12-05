@@ -124,7 +124,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
       </div>
       <div className="learning-tabs" role="tablist" aria-label={copy.topicsLabel}>
         {(["abc","numbers","colours","animals","shapes"] as const).map((item)=>(
-          <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)}>
+          <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)} onKeyDown={(event)=>{ if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return; event.preventDefault(); const tabs=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []); const current=tabs.indexOf(event.currentTarget); const rtl=locale==="ar"; const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key===(rtl?"ArrowLeft":"ArrowRight")?1:-1)+tabs.length)%tabs.length; tabs[next]?.focus(); tabs[next]?.click(); }}>
             {topicLabels[locale][item]}
           </button>
         ))}
