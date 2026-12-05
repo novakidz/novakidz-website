@@ -123,3 +123,88 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .video-placeholder { display:flex; min-height:110px; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:16px; background:#f6eee3; font-size:32px; }
 .garden-result { margin:8px 0 0; font-size:22px; }
 @media(max-width:760px) { .activity-picker { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .activity-picker button { width:100%; padding:10px 8px; } .activity-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .activity-choices button { min-width:0; flex-wrap:wrap; } }
+
+/* Stage 9 — first visual refinement pass (preview only) */
+.platform-hero {
+  position:relative;
+  isolation:isolate;
+  max-width:none;
+  margin:34px 0 22px;
+  padding:clamp(30px,5vw,54px);
+  overflow:hidden;
+  border:1px solid #e5e7dc;
+  border-radius:32px;
+  background:linear-gradient(118deg,#e8f2ec 0%,#f7eee0 58%,#f8e8e1 100%);
+}
+.platform-hero::after {
+  position:absolute;
+  z-index:-1;
+  top:-105px;
+  right:-52px;
+  width:310px;
+  height:310px;
+  border:1px solid #ffffffb8;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 40%,#ffffffa6 0 5%,#ffffff00 67%);
+  content:"";
+}
+.platform-hero > * { position:relative; }
+.platform-hero h1 { max-width:760px; }
+.platform-hero .intro { max-width:680px; }
+.environment-card {
+  position:relative;
+  overflow:hidden;
+  min-height:218px;
+  padding:28px;
+  transition:transform 160ms ease,box-shadow 160ms ease,border-color 160ms ease;
+}
+.environment-card::before {
+  position:absolute;
+  inset:0 0 auto;
+  height:6px;
+  background:var(--accent);
+  content:"";
+}
+.environment-card:nth-child(2)::before { background:var(--coral); }
+.environment-card:nth-child(3)::before { background:var(--lavender); }
+.environment-card h2 { margin-top:4px; font-size:22px; letter-spacing:-.025em; }
+.environment-card p { max-width:34ch; }
+.environment-card .text-link { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background:#e7f1ec; }
+@media (hover:hover) and (pointer:fine) {
+  .environment-card:hover { transform:translateY(-4px); border-color:#cbdcd3; box-shadow:0 16px 34px #3b594016; }
+}
+.learning-room {
+  border-color:#e2e9df;
+  background:linear-gradient(145deg,#fffefa 0%,#f8fbf6 100%);
+  box-shadow:0 14px 36px #445b3d0a;
+}
+.learning-room-heading h2 { letter-spacing:-.045em; }
+.learning-tabs { gap:10px; }
+.learning-tabs button { min-height:48px; border-radius:14px; }
+.learning-tabs button[aria-selected="true"] { box-shadow:0 5px 14px #26364a22; }
+.learning-tile {
+  min-height:144px;
+  border-width:1px;
+  box-shadow:0 4px 14px #344d3d08;
+  transition:transform 140ms ease,border-color 140ms ease,box-shadow 140ms ease;
+}
+.learning-tile.is-selected {
+  border-width:2px;
+  background:linear-gradient(145deg,#eaf4ef,#f5f8e9);
+  box-shadow:0 0 0 3px #d7e9e6,0 8px 20px #344d3d12;
+}
+.activity-explorer {
+  border-color:#eadfd2;
+  background:linear-gradient(145deg,#fffdf9 0%,#fbf5ed 100%);
+}
+.activity-stage { border:1px solid #eee5d9; }
+.activity-picker button[aria-pressed="true"] { box-shadow:0 4px 12px #26364a20; }
+@media (prefers-reduced-motion:reduce) {
+  .environment-card,.learning-tile { transition:none; }
+}
+@media (max-width:760px) {
+  .platform-hero { margin:24px 0 16px; padding:28px 22px; border-radius:24px; }
+  .environment-card { padding:24px; }
+  .learning-tile { min-height:128px; }
+}
+
