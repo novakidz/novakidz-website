@@ -4,7 +4,42 @@ test("API health route returns the synthetic health payload",async({request})=>{
 test("streaming route resolves its Suspense boundary",async({page})=>{await page.goto("/streaming");await expect(page.getByRole("heading",{name:"Streaming SSR check"})).toBeVisible();await expect(page.getByTestId("streamed-content")).toBeVisible();});
 test("streaming response sends content in multiple chunks",async()=>{const response=await fetch("http://127.0.0.1:3000/streaming");expect(response.ok).toBeTruthy();if(!response.body)throw new Error("Streaming response body is unavailable");const reader=response.body.getReader();const decoder=new TextDecoder();const chunks:string[]=[];while(true){const{done,value}=await reader.read();if(done)break;chunks.push(decoder.decode(value,{stream:true}));}chunks.push(decoder.decode());const html=chunks.join("");expect(html).toContain("Loading streamed server content");expect(html).toContain("Delayed server content rendered successfully");expect(chunks.filter(Boolean).length).toBeGreaterThan(1);});
 test("platform overview links to the three separated environments",async({page})=>{await page.goto("/platform");await expect(page.getByRole("heading",{name:"A little world of big discoveries."})).toBeVisible();await expect(page.getByRole("link",{name:/Explore environment/})).toHaveCount(3);});
-test("child play environment renders the five learning pillars",async({page})=>{await page.goto("/play");await expect(page.getByRole("heading",{name:"What shall we discover today?"})).toBeVisible();await expect(page.getByRole("heading",{name:"Language & stories"})).toBeVisible();await expect(page.getByRole("heading",{name:"Growing together"})).toBeVisible();});
+test("child play environment provides the migrated interactive Learning Room",async({page})=>{
+  await page.goto("/en/play");
+  await expect(page.getByRole("heading",{name:"What shall we discover today?"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Learning room"})).toBeVisible();
+  await expect(page.getByRole("tab",{name:"ABC"})).toHaveAttribute("aria-selected","true");
+  await expect(page.locator("#learning-tiles button")).toHaveCount(26);
+  await page.locator("#learning-tiles button").first().click();
+  await expect(page.getByText("You explored: Apple")).toBeVisible();
+  await page.getByRole("tab",{name:"123"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(10);
+  await page.getByRole("tab",{name:"Colours"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(8);
+  await page.getByRole("tab",{name:"Animals"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(12);
+  await page.getByRole("tab",{name:"Shapes"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(8);
+});
+test("learning language can change independently of the interface language",async({page})=>{
+  await page.goto("/ar/play");
+  await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");
+  const learningTiles=page.locator("#learning-tiles");
+  await expect(learningTiles).toHaveAttribute("lang","ar");
+  await page.getByLabel("لغة التعلّم").selectOption("en");
+  await expect(learningTiles).toHaveAttribute("lang","en");
+  await expect(learningTiles).toHaveAttribute("dir","ltr");
+  await expect(page.locator("#learning-tiles button").first()).toContainText("A");
+  await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");
+});
+test("Learning Room tabs and content are localised in all three interface languages",async({page})=>{
+  await page.goto("/ar/play");
+  await expect(page.getByRole("tab",{name:"أ ب ت"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"غرفة التعلّم"})).toBeVisible();
+  await page.goto("/id/play");
+  await expect(page.getByRole("tab",{name:"Warna"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Ruang Belajar"})).toBeVisible();
+});
 test("parent and admin environments are separate and explicitly prototype-only",async({page})=>{await page.goto("/parents");await expect(page.getByRole("heading",{name:"A clearer view of their learning journey."})).toBeVisible();await expect(page.getByText(/No sign-in, family records/)).toBeVisible();await page.goto("/admin");await expect(page.getByRole("heading",{name:"Quality learning starts behind the scenes."})).toBeVisible();await expect(page.getByText(/no staff authentication/)).toBeVisible();});
 for(const locale of ["en","ar","id"] as const){test(`locale ${locale} renders platform with correct language direction`,async({page})=>{await page.goto(`/${locale}/platform`);const frame=page.locator(".locale-frame");await expect(frame).toHaveAttribute("lang",locale);await expect(frame).toHaveAttribute("dir",locale==="ar"?"rtl":"ltr");await expect(page.getByRole("navigation").last().getByRole("link")).toHaveCount(3);await expect(page.getByRole("heading",{level:1})).toBeVisible();});}
 test("Arabic interface is RTL and links remain localised",async({page})=>{await page.goto("/ar/play");await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");await expect(page.getByRole("link",{name:"الأهل"})).toHaveAttribute("href","/ar/parents");await expect(page.getByRole("heading",{name:"ماذا نكتشف اليوم؟"})).toBeVisible();});
