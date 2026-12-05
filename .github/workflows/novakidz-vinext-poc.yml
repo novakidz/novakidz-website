@@ -1,0 +1,76 @@
+name: NovaKidz isolated vinext POC
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "poc/nextjs-vinext/**"
+      - ".github/workflows/novakidz-vinext-poc.yml"
+  push:
+    branches: ["poc/nextjs-vinext"]
+    paths:
+      - "poc/nextjs-vinext/**"
+      - ".github/workflows/novakidz-vinext-poc.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novakidz-vinext-poc-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-runtime-test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+
+      - name: Install base dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Initialize Cloudflare vinext configuration
+        if: ${{ !hashFiles('poc/nextjs-vinext/cloudflare.config.ts') }}
+        run: npx vinext init --platform=cloudflare --name novakidz-poc --cdn-cache=none --data-cache=none --image-optimization=none
+
+      - name: Install generated dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Commit generated scaffold to this PR branch
+        working-directory: .
+        env:
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poc/nextjs-vinext
+          if ! git diff --cached --quiet; then
+            git commit -m "Complete Cloudflare vinext POC scaffold"
+            git push origin "HEAD:${BRANCH_NAME}"
+          fi
+
+      - name: Build production Worker
+        run: npm run build:vinext
+
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run local Worker and browser tests
+        run: npm run test:e2e
+        env:
+          CI: true
