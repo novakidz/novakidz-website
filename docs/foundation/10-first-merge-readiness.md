@@ -23,10 +23,10 @@ A successful merge would place the reviewed foundation and its isolated applicat
 ## 2. Current evidence
 
 - PR #14 is open, draft and unmerged.
-- The branch head at this review is `4879bf9364534916c47d6df4c1b6b506308f91ba`.
-- GitHub checks for that exact commit report success, including `build-and-runtime-test` and the Cloudflare Pages preview check.
-- The preview check is a unique Pages deployment; it is not evidence of production cutover.
-- The PR changes 28 files. Its changed-file list is confined to `.github/workflows/`, `docs/foundation/` and `poc/nextjs-vinext/`.
+- The current branch head at this review is `c80b5ab1257d8469af87abed5e87d39e30eee20f`. The latest application-code change is `80ac68c32221ea8bc71e2650b7d0b8f379bf9020`.
+- The preceding application-code commit `4879bf9364534916c47d6df4c1b6b506308f91ba` passed build and browser tests. The latest activity-feedback change is still under CI review; the final branch-head PR check is queued. Do not treat earlier green checks as validation of the newest code.
+- The dedicated Preview 8 Worker is the intended visual-review environment. A separate Pages deployment URL was previously confused with this Worker preview; use the canonical Preview 8 address for review. Neither preview is evidence of production cutover.
+- The PR currently changes 30 files. Its changed-file list is confined to `.github/workflows/`, `docs/foundation/` and `poc/nextjs-vinext/`.
 - The existing root `index.html` is not changed by this PR.
 - The Stage 8 Worker workflow names the deployment `preview-8`. Stage 7 and Stage 6 workflows target separate preview Worker names. The PR validation workflow runs build and browser tests; it has no deploy step.
 - The Stage 8, Stage 7 and Stage 6 preview workflows contain manual dispatch triggers. They must remain scoped to their respective preview Worker names and must never be repurposed to deploy production.
@@ -41,8 +41,8 @@ A successful merge would place the reviewed foundation and its isolated applicat
 - [ ] Confirm no production domain, DNS, environment variable, secret, database or production setting is changed by the merge.
 
 ### Gate B — Technical validation
-- [x] Exact latest PR commit has successful GitHub checks.
-- [x] Production Worker bundle build and Playwright browser tests pass in CI.
+- [ ] Exact current PR head has successful GitHub checks; the latest code and final branch-head runs are pending.
+- [x] Production Worker bundle build and Playwright browser tests passed on the preceding application commit.\n- [ ] Reconfirm these checks on the latest activity-feedback change.
 - [ ] Repeat the full test run after any further code changes; checks must match the final PR head SHA.
 - [ ] Review dependency and lockfile changes, runtime compatibility and build reproducibility.
 - [ ] Verify the canonical preview URL and all key routes on real mobile and desktop browsers.
@@ -81,7 +81,7 @@ The first merge does not:
 
 **Current status: AMBER — merge preparation only.**
 
-The exact PR head has passing automated checks and the diff appears intentionally isolated from the root public website. However, Blueprint 1.0 remains proposed, production hosting behaviour still needs explicit confirmation, and the content, accessibility, legal, privacy and operational release gates remain open.
+The preceding application commit passed automated checks, and the current diff remains confined to the isolated application, workflows and foundation documentation. The latest activity-feedback change has not yet completed CI. However, Blueprint 1.0 remains proposed, production hosting behaviour still needs explicit confirmation, and the content, accessibility, legal, privacy and operational release gates remain open.
 
 **Recommendation:** keep PR #14 draft and unmerged while completing Gate A and the formal Blueprint decision. Once the owner approves the baseline and the production boundary is confirmed, the first merge can be treated as a controlled repository integration—not a production launch.
 
