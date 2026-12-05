@@ -135,6 +135,23 @@ test("Stage 8B activity drafts cover all five pillars and validate the full cont
     expect(activity.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
     expect(activity.accessibilityAlternatives.length).toBeGreaterThan(0);
   }
+  const pictureStory = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-story-picture-detective-001");
+  expect(pictureStory?.storyContent?.pages).toHaveLength(3);
+  expect(pictureStory?.storyContent?.conversationPrompts).toHaveLength(3);
+  const pattern = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-pattern-parade-001");
+  expect(pattern?.objectiveIds).toEqual(["math-pattern-01"]);
+  expect(pattern?.childInstructions[0]).toContain("shapes");
+  const materials = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-materials-detective-001");
+  expect(materials?.audioGuidance).toContain("Never taste");
+  const turns = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-taking-turns-together-001");
+  expect(turns?.completionCriteria).toContain("joining is always optional");
+});
+
+test("activity validator rejects objective links outside the activity age bands", () => {
+  const countActivity = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-count-the-fruit-001");
+  if (!countActivity) throw new Error("Count the Fruit draft is missing");
+  const mismatched = { ...countActivity, ageBands: ["2-3"] as ("2-3" | "3-4" | "4-5")[] };
+  expect(validateActivityLibrary([mismatched]).errors).toContain("Objective age-band mismatch: activity-count-the-fruit-001 -> math-count-01");
 });
 
 test("activity validator rejects duplicate IDs, missing objective links and unsafe publication states", async () => {
