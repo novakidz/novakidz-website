@@ -74,8 +74,9 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .learning-room-intro { margin:0; color:var(--muted); line-height:1.6; }
 .learning-language-control { display:grid; gap:7px; min-width:190px; color:var(--muted); font-size:13px; font-weight:700; }
 .learning-language-control select { width:100%; min-height:46px; padding:10px 36px 10px 13px; border:1px solid var(--line); border-radius:12px; background:white; color:var(--ink); font:inherit; }
-.learning-tabs { display:flex; gap:9px; margin:26px 0 14px; padding-bottom:4px; overflow-x:auto; scrollbar-width:thin; }
-.learning-tabs button { flex:0 0 auto; min-height:46px; padding:10px 18px; border:1px solid var(--line); background:#fffdf9; color:var(--muted); font-weight:700; }
+.learning-tabs { display:flex; flex-wrap:wrap; gap:9px; margin:26px 0 14px; padding-bottom:4px; }
+.learning-tabs button { flex:0 1 auto; min-width:0; min-height:46px; padding:10px 18px; border:1px solid var(--line); background:#fffdf9; color:var(--muted); font-weight:700; white-space:normal; }
+@media (max-width:760px) { .learning-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; } .learning-tabs button { width:100%; padding:10px 7px; line-height:1.2; } }
 .learning-tabs button[aria-selected="true"] { border-color:var(--ink); background:var(--ink); color:#fff; }
 @media (hover:hover) and (pointer:fine) { .learning-tabs button:hover:not([aria-selected="true"]) { border-color:var(--accent); color:var(--ink); } }
 .learning-selection { min-height:28px; margin:8px 0 14px; color:var(--muted); font-size:14px; }
