@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ACTIVITY_TEMPLATES, LEARNING_OBJECTIVES, LEARNING_PILLARS, validateLearningCatalogue } from "../lib/learning-catalogue";
 test("App Router server-rendered page and client hydration",async({page})=>{await page.goto("/runtime-check");await expect(page.getByRole("heading",{name:"Platform foundation test"})).toBeVisible();await expect(page.getByText("This timestamp was rendered by the server component:")).toBeVisible();const button=page.getByRole("button",{name:"Test client interaction"});await expect(page.getByText("Button interaction count: 0")).toBeVisible();await button.click();await expect(page.getByText("Button interaction count: 1")).toBeVisible();});
 test("product homepage opens the NovaKidz platform instead of the engineering test screen",async({page})=>{
   await page.goto("/");
@@ -90,4 +91,24 @@ test("mobile Learning Room keeps all five topic tabs visible without horizontal 
   await tabs.getByRole("tab",{name:"Shapes"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(8);
   await expect(page.getByRole("heading",{name:"Shape explorer"})).toHaveCount(0);
+});
+
+test("Stage 8 catalogue has five pillars, measurable draft objectives and reusable activity templates",async()=>{
+  const validation=validateLearningCatalogue();
+  expect(validation).toEqual({valid:true,errors:[]});
+  expect(LEARNING_PILLARS).toHaveLength(5);
+  expect(LEARNING_OBJECTIVES).toHaveLength(15);
+  expect(ACTIVITY_TEMPLATES).toHaveLength(7);
+  for(const pillar of LEARNING_PILLARS){
+    const objectives=LEARNING_OBJECTIVES.filter(item=>item.pillarId===pillar.id);
+    expect(objectives).toHaveLength(3);
+    for(const objective of objectives){
+      expect(objective.id).toBeTruthy();
+      expect(objective.statement.length).toBeGreaterThan(20);
+      expect(objective.ageBands.length).toBeGreaterThan(0);
+      expect(objective.observableEvidence.length).toBeGreaterThan(0);
+      expect(objective.status).toBe("draft");
+      expect(objective.translationStatus).toEqual({en:"draft",ar:"not-started",id:"not-started"});
+    }
+  }
 });
