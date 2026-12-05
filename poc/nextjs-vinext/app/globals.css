@@ -208,3 +208,41 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
   .learning-tile { min-height:128px; }
 }
 
+.environment-card-label {
+  margin:0 0 14px;
+  color:#57766a;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.environment-card-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:24px;
+}
+.environment-status {
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:5px 10px;
+  border:1px solid #dce6dc;
+  border-radius:999px;
+  background:#f5f8f2;
+  color:#52675a;
+  font-size:12px;
+  font-weight:650;
+}
+.preview-disclaimer {
+  margin:18px 0 0;
+  color:#6b716c;
+  font-size:13px;
+  line-height:1.6;
+}
+@media (max-width:560px) {
+  .environment-card-footer { align-items:flex-start; flex-direction:column; }
+}
+
