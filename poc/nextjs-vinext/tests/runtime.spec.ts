@@ -211,3 +211,12 @@ test("kindness guidance is translated in Arabic and Indonesian",async({page})=>{
   await page.getByRole("button",{name:"Menertawakannya"}).click();
   await expect(page.getByRole("status")).toContainText("Kamu bisa membantu");
 });
+
+test("Arabic number cards use Arabic-Indic numerals and localised accessible labels",async({page})=>{
+  await page.goto("/ar/play");
+  await page.getByRole("tab",{name:"١٢٣"}).click();
+  const first=page.locator("#learning-tiles button").first();
+  await expect(first).toContainText("١");
+  await expect(first.locator(".learning-number-count")).toHaveAttribute("aria-label","١ أشياء");
+  await expect(page.locator("#learning-tiles button").nth(1)).toContainText("٢");
+});
