@@ -172,7 +172,7 @@ test("Stage 8B activity explorer offers interactive choices and an honest video 
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
   await page.getByRole("button",{name:"Count the fruit"}).click();
   await page.locator(".activity-stage .activity-choices button").nth(1).click();
-  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+  await expect(page.getByRole("status")).toHaveText("That’s right!");
   await page.getByRole("button",{name:"From seed to plant"}).click();
   await expect(page.getByText(/Video preview is not available yet/)).toBeVisible();
 });
@@ -258,5 +258,32 @@ for (const localeCase of [
     await expect(page.getByRole("status")).toHaveText(localeCase.correct);
     await page.locator(".activity-choices button").nth(0).click();
     await expect(page.getByRole("status")).toHaveText(localeCase.hint);
+  });
+}
+
+
+for (const locale of ["en", "id", "ar"] as const) {
+  test(`activity explorer fits a narrow mobile viewport in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto(`/${locale}/play`);
+    const picker = page.locator(".activity-picker");
+    await expect(picker.getByRole("button")).toHaveCount(5);
+    const bounds = await picker.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const buttons = [...el.querySelectorAll("button")].map((button) => {
+        const buttonRect = button.getBoundingClientRect();
+        return { left: buttonRect.left, right: buttonRect.right, height: buttonRect.height };
+      });
+      return { left: rect.left, right: rect.right, buttons };
+    });
+    expect(bounds.left).toBeGreaterThanOrEqual(0);
+    expect(bounds.right).toBeLessThanOrEqual(320);
+    for (const button of bounds.buttons) {
+      expect(button.left).toBeGreaterThanOrEqual(bounds.left);
+      expect(button.right).toBeLessThanOrEqual(bounds.right);
+      expect(button.height).toBeGreaterThanOrEqual(44);
+    }
+    await picker.getByRole("button").nth(4).click();
+    await expect(page.locator(".activity-stage h3")).toBeVisible();
   });
 }
