@@ -145,3 +145,12 @@ The first structured curriculum catalogue lives in `lib/learning-catalogue.ts`. 
 All initial objectives remain explicitly marked as draft. English wording, Arabic and Indonesian translations, age guidance and observable evidence require review by qualified early-years educators and local-language reviewers before publication. This catalogue is static synthetic content only: it does not connect to a database, child profiles, accounts, analytics or progress tracking.
 
 The Stage 8 catalogue integrity test checks pillar coverage, objective IDs, age bands, evidence fields, draft status and template coverage.
+
+
+## Stage 8B — representative activity drafts
+
+The activity contract and five synthetic examples live in `lib/activity-library.ts`. The examples cover story/listening, interactive counting, open-ended creation, purposeful video with an active follow-up, and a parent-child offline conversation. Each includes versioning, objective links, age bands, instructions, demo, feedback, hints, completion criteria, accessibility alternatives, media rights and review/translation states.
+
+All examples remain draft. Media entries are placeholders with rights pending; no video is embedded or published. This is a content-model milestone, not a complete activity UI or an educator-approved curriculum.
+
+Preserve the current public website's curated video gallery, in-page player, latest YouTube integration and grown-up-gated external social links. The isolated POC does not replace or migrate these features.

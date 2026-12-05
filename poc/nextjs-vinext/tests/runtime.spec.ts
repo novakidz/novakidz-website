@@ -112,3 +112,29 @@ test("Stage 8 catalogue has five pillars, measurable draft objectives and reusab
     }
   }
 });
+
+import { DRAFT_ACTIVITIES, validateActivityLibrary } from "../lib/activity-library";
+
+test("Stage 8B activity drafts cover all five pillars and validate the full content contract", async () => {
+  const result = validateActivityLibrary();
+  expect(result).toEqual({ valid: true, errors: [] });
+  expect(DRAFT_ACTIVITIES).toHaveLength(5);
+  expect(new Set(DRAFT_ACTIVITIES.map((activity) => activity.pillarId)).size).toBe(5);
+  expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("purposeful-video");
+  expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("parent-child-offline");
+  for (const activity of DRAFT_ACTIVITIES) {
+    expect(activity.version).toBe(1);
+    expect(activity.review).toEqual({ educational: "draft", language: "draft", safety: "draft", accessibility: "draft" });
+    expect(activity.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
+    expect(activity.accessibilityAlternatives.length).toBeGreaterThan(0);
+  }
+});
+
+test("activity validator rejects duplicate IDs, missing objective links and unsafe publication states", async () => {
+  const duplicate = { ...DRAFT_ACTIVITIES[0], id: DRAFT_ACTIVITIES[1].id };
+  expect(validateActivityLibrary([DRAFT_ACTIVITIES[0], duplicate]).errors).toContain(`Duplicate activity ID: ${duplicate.id}`);
+  const missingObjective = { ...DRAFT_ACTIVITIES[0], objectiveIds: ["unknown-objective"] };
+  expect(validateActivityLibrary([missingObjective]).errors).toContain(`Invalid objective links: ${missingObjective.id}`);
+  const prematurelyPublished = { ...DRAFT_ACTIVITIES[0], review: { ...DRAFT_ACTIVITIES[0].review, educational: "published" as const } };
+  expect(validateActivityLibrary([prematurelyPublished]).errors).toContain(`Published activity has uncleared media: ${prematurelyPublished.id}`);
+});
