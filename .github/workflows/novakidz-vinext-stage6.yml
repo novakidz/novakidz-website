@@ -26,22 +26,18 @@ jobs:
           cache-dependency-path: poc/nextjs-vinext/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm run build:vinext
-      - name: Inspect and package Cloudflare build output
+      - name: Inspect Cloudflare build output
         if: success()
         run: |
-          echo 'Build output directories:'
-          find . -maxdepth 3 -type d \\( -name dist -o -name .wrangler -o -name .output -o -name build \\) -print
-          echo 'Build files:'
-          find . -maxdepth 4 -type f \\( -path './dist/*' -o -path './.wrangler/*' -o -path './.output/*' -o -path './build/*' \\) -print | head -200
+          echo 'Cloudflare output directories:'
+          find .cloudflare/output -maxdepth 5 -type d -print
+          echo 'Cloudflare output files:'
+          find .cloudflare/output -maxdepth 6 -type f -print | head -200
       - name: Upload Cloudflare build output for preview deployment
         uses: actions/upload-artifact@v4
         with:
           name: preview-6-build
-          path: |
-            dist/
-            .wrangler/
-            .output/
-            build/
+          path: .cloudflare/output/
           if-no-files-found: error
           retention-days: 2
       - run: npx playwright install --with-deps chromium
