@@ -86,3 +86,12 @@ The latest preview-only pass adds:
 The exact branch head `9e412cbc91bfcc7de83b3f9a35af881639710d68` passed both the isolated POC browser/build workflow (run `47629311862`) and Stage 8 educational-content workflow (run `47629307780`). Stage 8 also deployed the isolated Preview 8 Worker successfully.
 
 These are automated Chromium checks and a targeted colour calculation. They are not a complete WCAG audit, screen-reader test, manual device review, translation review or usability study. Remaining checks are still open.
+
+
+## Numbered-label contrast regression and final browser verification — 6 December 2026
+
+A follow-up regression initially failed because the test queried `.learning-number`, a selector not rendered on the platform overview. The actual numbered labels use `.workflow-step`. The test now targets the rendered element and verifies its computed foreground is `rgb(40, 120, 111)`.
+
+The exact branch head `d25d086b420fcc761e0c730378c2a43f6696a4d2` passed the full isolated Playwright Chromium suite: 63 tests passed (Stage 8 run `47631466658`; isolated POC run `47631469609`). The Stage 8 workflow also completed the production Worker build and deployed isolated Preview 8 successfully. Cloudflare reports Preview 8 version 18 at 100% traffic in the isolated preview environment.
+
+This confirms automated browser coverage and preview deployment only. It is not physical-device testing, a screen-reader assessment, a complete WCAG audit, or professional translation/educator review. Those gates remain open.
