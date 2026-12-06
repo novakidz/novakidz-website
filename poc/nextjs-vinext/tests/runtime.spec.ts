@@ -551,6 +551,7 @@ test("small numbered section labels use the contrast-safe accent foreground", as
 
 test("parent-controlled age selection adapts the early-years learning experience",async({page})=>{
   await page.goto("/en/play");
+  await page.locator(".age-settings summary").click();
   const ageSelect=page.getByLabel("Child's age group");
   await expect(ageSelect).toHaveValue("4-5");
   await expect(page.locator("#learning-tiles button")).toHaveCount(6);
@@ -578,10 +579,12 @@ test("parent-controlled age selection adapts the early-years learning experience
 
 test("age group controls are localised and preserve Arabic right-to-left layout",async({page})=>{
   await page.goto("/id/play");
+  await page.locator(".age-settings summary").click();
   await expect(page.getByLabel("Kelompok usia anak")).toBeVisible();
   await expect(page.getByText("Pengaturan Orang Dewasa")).toBeVisible();
   await page.goto("/ar/play");
   await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");
+  await page.locator(".age-settings summary").click();
   await expect(page.getByLabel("الفئة العمرية للطفل")).toBeVisible();
   await expect(page.getByText("إعدادات الكبار")).toBeVisible();
   await page.getByLabel("الفئة العمرية للطفل").selectOption("2-3");
@@ -591,9 +594,11 @@ test("age group controls are localised and preserve Arabic right-to-left layout"
 
 test("age selection is session-only and does not create a child profile",async({page})=>{
   await page.goto("/en/play");
+  await page.locator(".age-settings summary").click();
   await page.getByLabel("Child's age group").selectOption("2-3");
   await page.getByRole("link",{name:"Parents"}).click();
   await page.getByRole("link",{name:"Play"}).click();
+  await page.locator(".age-settings summary").click();
   await expect(page.getByLabel("Child's age group")).toHaveValue("4-5");
   await expect(page.getByText(/not saved to a child profile/)).toBeVisible();
 });
