@@ -297,11 +297,15 @@ export function validateActivityLibrary(activities: readonly LearningActivity[] 
     if (!activity.title.trim() || !activity.summary.trim() || !activity.learningIntent.trim()) errors.push(`Missing core description: ${activity.id}`);
     if (activity.childInstructions.length === 0 || activity.successCriteria.length === 0) errors.push(`Missing instructions or success criteria: ${activity.id}`);
     if (activity.accessibilityAlternatives.length === 0) errors.push(`Missing accessibility alternatives: ${activity.id}`);
-    if (activity.media.some((asset) => asset.rightsState !== "cleared")) {
-      if (activity.review.educational === "published") errors.push(`Published activity has uncleared media: ${activity.id}`);
-    }
-    if (Object.values(activity.review).some((state) => state === "published") && Object.values(activity.review).some((state) => state !== "approved" && state !== "published")) {
+    const isPublished = Object.values(activity.review).some((state) => state === "published");
+    if (isPublished && Object.values(activity.review).some((state) => state !== "approved" && state !== "published")) {
       errors.push(`Published activity has incomplete review: ${activity.id}`);
+    }
+    if (isPublished && Object.values(activity.translations).some((state) => state !== "approved")) {
+      errors.push(`Published activity has incomplete translations: ${activity.id}`);
+    }
+    if (isPublished && activity.media.some((asset) => asset.rightsState !== "cleared")) {
+      errors.push(`Published activity has uncleared media: ${activity.id}`);
     }
     if (Object.values(activity.translations).some((state) => state === "approved") && activity.review.language !== "approved" && activity.review.language !== "published") {
       errors.push(`Approved translation without language review: ${activity.id}`);
