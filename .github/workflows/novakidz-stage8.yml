@@ -35,6 +35,7 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Build production Worker bundle
+        id: build
         run: npm run build:vinext
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
@@ -42,8 +43,11 @@ jobs:
         run: npm run test:e2e
         env:
           CI: true
+      # Preview deployment is independent of the legacy browser suite.
+      # A successful production bundle may be reviewed on isolated Preview 8;
+      # test failures remain visible and continue to fail this workflow.
       - name: Set isolated Preview 8 Worker name
-        if: success()
+        if: ${{ always() && steps.build.outcome == 'success' }}
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             node -e "const fs=require('node:fs'); const p='.cloudflare/output/v1/workers/default/worker.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.name='preview-8'; fs.writeFileSync(p, JSON.stringify(c));"
@@ -53,7 +57,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Deploy isolated Preview 8 Worker
-        if: success()
+        if: ${{ always() && steps.build.outcome == 'success' }}
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             npx cf deploy --prebuilt --mode production
