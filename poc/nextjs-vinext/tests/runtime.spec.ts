@@ -365,3 +365,50 @@ for (const locale of ["en", "id", "ar"] as const) {
     }
   });
 }
+
+
+// Wider phone viewport regression coverage complements the 320px minimum-width checks.
+for (const viewportWidth of [360, 390, 430] as const) {
+  for (const locale of ["en", "id", "ar"] as const) {
+    test(`Play experience remains contained at ${viewportWidth}px in ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: viewportWidth, height: 844 });
+      await page.goto(`/${locale}/play`);
+      const layout = await page.evaluate(() => {
+        const selectors = [".locale-frame", ".learning-tabs", "#learning-tiles", ".activity-picker"];
+        const elements = selectors.map((selector) => {
+          const element = document.querySelector(selector) as HTMLElement | null;
+          if (!element) throw new Error(`Missing layout region: ${selector}`);
+          const rect = element.getBoundingClientRect();
+          return {
+            selector,
+            left: rect.left,
+            right: rect.right,
+            clientWidth: element.clientWidth,
+            scrollWidth: element.scrollWidth,
+          };
+        });
+        return {
+          viewport: document.documentElement.clientWidth,
+          document: document.documentElement.scrollWidth,
+          elements,
+        };
+      });
+      expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+      for (const element of layout.elements) {
+        expect(element.left, element.selector).toBeGreaterThanOrEqual(0);
+        expect(element.right, element.selector).toBeLessThanOrEqual(viewportWidth);
+        expect(element.scrollWidth, element.selector).toBeLessThanOrEqual(element.clientWidth);
+      }
+      await page.getByRole("tab").last().click();
+      await expect(page.locator("#learning-tiles button").first()).toBeVisible();
+      await page.getByRole("button").filter({ hasText: /Picture match|Cocokkan gambar|مطابقة الصور/ }).first().click();
+      await expect(page.locator(".activity-stage h3")).toBeVisible();
+      const stage = await page.locator(".activity-stage").evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return { left: rect.left, right: rect.right };
+      });
+      expect(stage.left).toBeGreaterThanOrEqual(0);
+      expect(stage.right).toBeLessThanOrEqual(viewportWidth);
+    });
+  }
+}
