@@ -40,7 +40,7 @@ Record the reviewer's name, qualification, institution/employer (if they consent
 | Count the Fruit | 3–4 | One-to-one correspondence, set size, counting progression, response alternatives and physical-material boundaries |
 | Imagine a Garden | 4–5 | Open-ended creativity, child agency, non-verbal participation, feedback and artwork privacy |
 | From Seed to Plant | 4–5 | Scientific accuracy, observation versus causal understanding, screen necessity, media alternatives and seed safety |
-| A Kindness Moment | 3–5 | Emotional safety, multiple interpretations, non-coercive participation, trusted-adult support and objective clarity |
+| A Kindness Moment | 3–4 and 4–5 | Emotional safety, multiple interpretations, non-coercive participation, trusted-adult support and objective clarity |
 
 The age bands shown are the prototype's current content configuration, not a claim that suitability has been independently validated.
 
@@ -173,3 +173,10 @@ Thank you.
 The educator gate closes only when the reviewer's qualifications/experience, activity-by-activity findings, content versions, preview version, dates and explicit decisions are recorded. Positive informal comments, automated test results or an incomplete review do not close this gate.
 
 Until the educator gate and the separate accessibility, language, safeguarding, rights and owner-approval gates are addressed, keep PR #14 draft/unmerged and Preview 8 isolated. Do not begin Stage 9 implementation or deploy to production.
+
+
+## 14. Version 2 review baseline — 7 December 2026
+
+Use application commit `d68e38e6c40f3dccdc24b13340476b6f503222e9` as the version 2 source baseline. The five activities and their revised interactions are described in the Version 2 implementation addendum in `08-first-five-activity-educational-review.md`. The current intended age bands are: Little Sound Hunt 2–3; Count the Fruit 3–4; Imagine a Garden 4–5; From Seed to Plant 4–5; A Kindness Moment 3–4 and 4–5.
+
+Before review begins, record the exact Preview 8 Worker version actually served to the reviewer. If the preview has moved beyond this commit, record both the deployed commit and Worker version; do not assume the branch head and live preview are identical. Review the live version, not screenshots or a previous deployment. All five activities remain drafts until activity-specific written decisions and retest evidence are recorded.
