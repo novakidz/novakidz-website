@@ -383,3 +383,17 @@ This is owner-reported product feedback and is useful for the current review cyc
 - Keep independent English, Indonesian and Arabic/RTL review evidence outstanding.
 - Retain the exact-version written educator review requirement for formal gate closure; if the educator later provides a written alert-only monitoring arrangement rather than an activity-specific decision, record it as monitoring feedback, not approval.
 - Do not merge PR #14, publish activities or begin Stage 9 until the required gates are evidenced and the owner explicitly authorises the next release decision.
+
+
+## Verified Preview 8 deployment — 7 December 2026
+
+- Review URL: https://preview-8.novakidz55.workers.dev/en/platform
+- Application content baseline deployed: `d68e38e6c40f3dccdc24b13340476b6f503222e9`.
+- Workflow-only deployment commit: `c20ef25abe6dfc2c559732ec8e7f22bf96c8b987`.
+- Cloudflare Worker version: `f78b925f-103c-4a42-b800-824b0033de92`.
+- Cloudflare deployment ID: `7b92209f-b3b5-4805-bfda-7e67d1044e39` (100% of Preview 8 traffic), created 7 December 2026 at 06:08:52 UTC.
+- Stage 8 workflow run #90: https://github.com/novakidz/novakidz-website/actions/runs/47714339671. Build and isolated deployment steps succeeded; Chromium installation succeeded; the browser-test step was still in progress at this checkpoint. Do not record the browser suite as passed until the workflow reports a completed success.
+- The previous run #89 was cancelled by a subsequent push while it was in progress; its build and deployment steps had succeeded. Run #90 is the current validation run for the workflow commit above.
+- PR #14 remains open, draft and unmerged. No production deployment, merge, educator approval, accessibility approval, safeguarding sign-off or independent localization approval is implied.
+
+This deployment is the current controlled review target. Record the exact Worker version in every external review. Keep all five activities in draft status until all required written gate evidence and owner release approval are complete.
