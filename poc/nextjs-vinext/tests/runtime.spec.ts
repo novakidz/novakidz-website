@@ -219,6 +219,19 @@ test("kindness activity gives supportive guidance without shaming and reset word
   await page.getByRole("button",{name:"Help pick them up"}).click();
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
 });
+test("kindness choices include a no-pressure response and avoid shaming language", async ({ page }) => {
+  for (const localeCase of [
+    { locale: "en", activity: "A kindness moment", unsure: "I'm not sure", laugh: "Laugh at them" },
+    { locale: "id", activity: "Saatnya berbuat baik", unsure: "Aku belum tahu", laugh: "Menertawakannya" },
+    { locale: "ar", activity: "لحظة لطف", unsure: "لست متأكداً", laugh: "اضحك عليه" },
+  ] as const) {
+    await page.goto(`/${localeCase.locale}/play`);
+    await page.getByRole("button", { name: localeCase.activity }).click();
+    await expect(page.getByRole("button", { name: localeCase.unsure })).toBeVisible();
+    await expect(page.getByRole("button", { name: localeCase.laugh })).toHaveCount(0);
+  }
+});
+
 test("kindness guidance is translated in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
   await page.getByRole("button",{name:"لحظة لطف"}).click();
