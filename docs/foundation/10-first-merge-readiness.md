@@ -133,3 +133,21 @@ This section supersedes older branch-head and CI statements above.
 - The ten Stage 8B activities remain unreviewed drafts; no educator, language or content approval or publication is implied.
 
 **Decision remains AMBER — isolated technical validation is green, but merge and release gates remain open.** The owner must still review and approve the exact PR diff and proposed Blueprint 1.0. Production hosting boundaries, physical-device review, screen-reader/full accessibility assessment, educator and native-language review, and legal/privacy/security/operations reviews remain outstanding. Keep PR #14 draft and unmerged. No production cutover is authorised.
+
+
+## Verified status update — Stage 8G — 6 December 2026
+
+This update supersedes older branch-head and validation statements above where they conflict.
+
+- Current PR #14 head: `bffd5da1bd404b390fb461ec3b9b3f6eccdb6d89`.
+- PR #14 remains open, draft, unmerged and based on `main`.
+- Latest application-code commit validated: `c1304db1da7e6aa516a26f2264473a4ceed95029`.
+- Stage 8 educational-content workflow run `47638282197`: successful. Production Worker build passed; all **65 Playwright Chromium tests passed**; isolated Preview 8 deployment succeeded.
+- Isolated vinext POC workflow run `47638286866`: successful. Production Worker build and browser suite passed.
+- Preview 8 Worker: https://preview-8.novakidz55.workers.dev
+- Preview 8 version ID: `ac569c4b-1c59-4a80-8cbf-7ce278381325`.
+- Documentation-only commits after the validated application commit added the Stage 8G implementation note and indexed it. They do not change the deployed application code.
+- Stage 8G child-facing feedback is technically validated only. English, Indonesian and Arabic copy still require educator and native-speaker review; Arabic RTL requires hands-on verification.
+- No real child/family data, live authentication, Supabase, production domain, production database or production deployment was introduced or changed.
+
+**Decision remains AMBER — isolated technical validation is green, but PR #14 is not approved to merge and NovaKidz is not launch-ready.** Outstanding gates include owner approval of the exact PR diff and proposed Blueprint 1.0, confirmation of production hosting boundaries, physical-device and assistive-technology review, educator and native-language review, and legal/privacy/security/operations review. Keep PR #14 draft and unmerged. No production cutover is authorised.
