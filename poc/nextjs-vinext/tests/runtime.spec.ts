@@ -300,3 +300,28 @@ for (const videoCase of [
     await expect(page.getByRole("img", { name: videoCase.description })).toBeVisible();
   });
 }
+
+
+for (const locale of ["en", "id", "ar"] as const) {
+  test(`Learning Room reflows at 320px without horizontal overflow in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto(`/${locale}/play`);
+    const measurements = await page.evaluate(() => {
+      const tabs = document.querySelector(".learning-tabs");
+      const tiles = document.querySelector("#learning-tiles");
+      const frame = document.querySelector(".locale-frame");
+      if (!tabs || !tiles || !frame) throw new Error("Learning Room layout is incomplete");
+      const bounds = (element: Element) => {
+        const rect = element.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, width: rect.width, scrollWidth: (element as HTMLElement).scrollWidth, clientWidth: (element as HTMLElement).clientWidth };
+      };
+      return { viewportWidth: document.documentElement.clientWidth, documentWidth: document.documentElement.scrollWidth, tabs: bounds(tabs), tiles: bounds(tiles), frame: bounds(frame) };
+    });
+    expect(measurements.documentWidth).toBeLessThanOrEqual(measurements.viewportWidth);
+    expect(measurements.tabs.scrollWidth).toBeLessThanOrEqual(measurements.tabs.clientWidth);
+    expect(measurements.tiles.scrollWidth).toBeLessThanOrEqual(measurements.tiles.clientWidth);
+    expect(measurements.tabs.left).toBeGreaterThanOrEqual(0);
+    expect(measurements.tabs.right).toBeLessThanOrEqual(320);
+    await expect(page.locator("#learning-tiles button").first()).toBeVisible();
+  });
+}
