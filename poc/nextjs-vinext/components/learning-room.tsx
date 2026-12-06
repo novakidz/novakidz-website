@@ -116,8 +116,10 @@ export function LearningRoom({ locale }: { locale: Locale }) {
   const copy = interfaceCopy[locale];
   const allTiles = useMemo(() => getTiles(topic, learningLocale), [topic, learningLocale]);
   const ageTiles = useMemo(() => {
-    if (ageBand === "2-3") return allTiles.slice(0, topic === "abc" ? 6 : topic === "numbers" ? 5 : topic === "colours" ? 4 : topic === "animals" ? 6 : 3);
-    if (ageBand === "3-4") return allTiles.slice(0, topic === "abc" ? 12 : topic === "numbers" ? 7 : topic === "colours" ? 6 : topic === "animals" ? 8 : 5);
+    // Keep the age progression visible at a glance: fewer, simpler choices for
+    // ages 2–3; a moderate set for 3–4; the full set for 4–5.
+    if (ageBand === "2-3") return allTiles.slice(0, topic === "abc" ? 3 : topic === "numbers" ? 3 : topic === "colours" ? 3 : topic === "animals" ? 4 : 3);
+    if (ageBand === "3-4") return allTiles.slice(0, topic === "abc" ? 6 : topic === "numbers" ? 5 : topic === "colours" ? 5 : topic === "animals" ? 8 : 5);
     return allTiles;
   }, [allTiles, ageBand, topic]);
   const lettersPerStep = 6;
