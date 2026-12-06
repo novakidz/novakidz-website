@@ -77,3 +77,21 @@ Automated tests do not replace educator review, native-speaker review, physical-
 ## Owner review follow-up — clearer activity progression
 
 A further code review found that ages 3–4 and 4–5 still exposed the same activity list. The progression now increases in visible steps: ages 2–3 see three introductory activities; ages 3–4 see four, adding the visual growth sequence; ages 4–5 see all five, including the kindness activity. Automated regression coverage checks the activity count and age-specific availability. These are prototype distinctions only and still require educator validation before any suitability claim or publication.
+
+
+## Verified follow-up — distinct activity progression
+
+This update supersedes earlier activity-progression details above where they conflict.
+
+- Ages 2–3: three introductory activities (sound, counting and garden).
+- Ages 3–4: four activities, adding the visual growth sequence.
+- Ages 4–5: all five activities, including the kindness activity.
+- Learning tile sets and counting choices also increase across the supported age bands.
+- Stage 8 workflow run 47689213789 (run #71): successful.
+- Production Worker bundle build: successful.
+- Playwright Chromium suite: **68 passed**.
+- Preview 8 Worker version 23: `31f31d44-6ad3-4de6-abdc-0b9f843e6586`, deployed at 100% traffic.
+- Application-code validation commit: `f654c067d3b007dbaaf394799a17a147dfb61501`.
+- A subsequent documentation-only commit records this result; it does not change application code.
+
+These distinctions are prototype-level curriculum presentation choices, not validated developmental prescriptions. Qualified educator review remains required. Owner device review, native-language review, assistive-technology review and safeguarding review remain open. PR #14 remains draft and unmerged; no production change is authorised.
