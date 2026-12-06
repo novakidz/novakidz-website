@@ -284,3 +284,29 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
   .age-settings summary { align-items:flex-start; flex-wrap:wrap; }
   .age-settings summary strong { margin-inline-start:0; }
 }
+
+
+/* Stage 8H — age-specific activity interactions */
+.count-apples { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+.count-apple { display:flex; min-width:76px; min-height:76px; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:2px solid var(--line); border-radius:18px; background:#fff; color:var(--ink); }
+.count-apple span { font-size:34px; line-height:1.1; }
+.count-apple small { font-size:13px; font-weight:800; }
+.count-apple[aria-pressed="true"] { border-color:var(--accent); background:#eaf4ef; }
+.count-progress { font-weight:750; }
+.garden-preview { min-height:90px; margin:16px 0; padding:16px 18px; border:1px dashed var(--line); border-radius:16px; background:#f8f5ee; }
+.garden-preview p { margin:4px 0 8px; }
+.garden-preview ul { display:flex; flex-wrap:wrap; gap:8px 22px; margin:8px 0 0; padding-inline-start:22px; }
+.seed-sequence { display:grid; justify-items:center; gap:6px; min-height:220px; margin:18px 0; padding:22px; border:1px solid var(--line); border-radius:18px; background:#f6f3e9; text-align:center; }
+.seed-illustration { font-size:64px; line-height:1.2; }
+.seed-step-count { margin:0; font-size:13px; font-weight:750; }
+.seed-sequence h4 { margin:4px 0; font-size:20px; }
+.seed-sequence p { max-width:42ch; margin:4px 0; }
+.seed-step-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.seed-step-actions button:disabled { opacity:.45; cursor:not-allowed; }
+.activity-note { padding-inline-start:12px; border-inline-start:3px solid var(--accent); font-size:13px; }
+@media(max-width:480px) {
+  .count-apples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .count-apple { min-width:0; width:100%; }
+  .seed-step-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .seed-step-actions button { padding-inline:8px; }
+}
