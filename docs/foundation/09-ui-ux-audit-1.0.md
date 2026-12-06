@@ -57,3 +57,17 @@ The current experience has a coherent warm palette, responsive grids, language s
 ## Audit decision
 
 Proceed with a restrained visual improvement pass on the isolated preview, then repeat the audit using actual browser/device evidence. Do not defer all UI/UX review until the end: this is the first checkpoint, with a final usability and accessibility pass still required before release.
+
+## Automated browser regression evidence — 6 December 2026
+
+The isolated Playwright suite now adds narrow-screen layout checks at 320 CSS pixels for English, Indonesian and Arabic:
+
+- Learning Room tabs and tile grid remain within the viewport without horizontal overflow.
+- Activity picker and activity stage remain within the viewport.
+- Activity choice buttons are checked for minimum 44px height and horizontal containment.
+- The seed-to-plant concept visual has a localized accessible name in all three interface languages.
+- Existing checks cover keyboard topic navigation, Arabic RTL arrow behaviour, localized content and language switching.
+
+The expanded activity-choice test exposed a real Indonesian narrow-screen overflow caused by a long unbroken choice label. The preview CSS now applies safe word wrapping to activity choice buttons. The corrected suite passed in both GitHub Actions workflows, and the isolated Preview 8 deployment completed successfully.
+
+This evidence is automated Chromium coverage at a defined viewport, not a manual inspection on physical phones or tablets. It does not establish screen-reader compatibility, colour-contrast compliance, translation quality or overall accessibility conformance; those reviews remain open.
