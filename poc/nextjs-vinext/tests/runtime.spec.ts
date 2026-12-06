@@ -561,7 +561,7 @@ test("parent-controlled age selection adapts the early-years learning experience
   await page.getByRole("tab",{name:"123"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(3);
   await page.getByRole("button",{name:"Count the fruit"}).click();
-  await expect(page.locator(".activity-picker button")).toHaveCount(4);
+  await expect(page.locator(".activity-picker button")).toHaveCount(3);
   await expect(page.locator(".activity-choices button")).toHaveCount(3);
   await expect(page.getByRole("button",{name:"A kindness moment"})).toHaveCount(0);
   await ageSelect.selectOption("3-4");
@@ -571,13 +571,16 @@ test("parent-controlled age selection adapts the early-years learning experience
   await page.getByRole("tab",{name:"123"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(5);
   await page.getByRole("button",{name:"Count the fruit"}).click();
+  await expect(page.locator(".activity-picker button")).toHaveCount(4);
   await expect(page.locator(".activity-choices button")).toHaveCount(4);
-  await expect(page.getByRole("button",{name:"A kindness moment"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"A kindness moment"})).toHaveCount(0);
   await ageSelect.selectOption("4-5");
   await page.getByRole("tab",{name:"123"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(10);
   await page.getByRole("button",{name:"Count the fruit"}).click();
+  await expect(page.locator(".activity-picker button")).toHaveCount(5);
   await expect(page.locator(".activity-choices button")).toHaveCount(4);
+  await expect(page.getByRole("button",{name:"A kindness moment"})).toBeVisible();
   await ageSelect.selectOption("6-8");
   await expect(page.getByRole("heading",{name:"More age groups are on the way"})).toBeVisible();
   await expect(page.locator(".activity-picker")).toHaveCount(0);
