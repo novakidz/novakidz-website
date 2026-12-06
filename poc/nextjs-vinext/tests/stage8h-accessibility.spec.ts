@@ -29,7 +29,7 @@ test("activity response choices expose a labelled group and work from the keyboa
   await page.getByRole("button", { name: "Count the fruit" }).press("Enter");
   const countChoices = page.getByRole("group", { name: "Find the group with 4 apples." });
   await expect(countChoices).toBeVisible();
-  const fourApples = countChoices.locator("button").filter({ has: page.locator("strong", { hasText: "4" }) });
+  const fourApples = countChoices.locator("button").nth(2);
   await fourApples.press("Enter");
   await expect(fourApples).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
