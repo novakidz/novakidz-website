@@ -39,9 +39,20 @@ The existing curriculum catalogue remains defined for ages 2–5. The two older 
 - The activity catalogue and all existing content approval gates remain unchanged.
 - No production site, database, authentication, DNS, domain or production deployment is changed.
 
-## Validation added
+## Automated validation results
 
-Playwright coverage checks:
+For branch validation commit `5c17905427d12a48913838b725bf23dc6fa2dd24`:
+
+- Stage 8 workflow run `47639599379`: successful.
+- Production Worker bundle build: successful.
+- Playwright Chromium suite: **68 passed**.
+- Isolated Preview 8 deployment: successful.
+- Preview 8 Worker version 21: `53047f54-e083-4fe7-8113-bdcc91d28a35` (100% traffic).
+- Preview URL: https://preview-8.novakidz55.workers.dev
+
+The automated suite includes the following coverage:
+
+
 
 1. The age selector is available in English, Indonesian and Arabic.
 2. Arabic layout remains right-to-left.
