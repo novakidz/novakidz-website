@@ -357,3 +357,29 @@ This is recorded as encouraging preliminary feedback, not formal gate closure. T
 - Owner-reported verbal educator “OK” remains preliminary only. Written, activity-by-activity review is expected after the product is ready and must be tied to the reviewed commit and Preview 8 Worker version.
 
 This checkpoint supersedes the older branch-head and CI claims in earlier sections where they conflict. Production remains untouched. Do not merge PR #14 or start Stage 9 until the applicable release gates are explicitly closed.
+
+
+## Owner review update — 7 December 2026
+
+The project owner now reports:
+- All five activities are OK across the supported age groups and all three interface languages: English, Indonesian and Arabic.
+- Mobile experience: OK.
+- The educator is continuing to monitor the experience and will contact the project owner if an issue or alert arises.
+
+This is owner-reported product feedback and is useful for the current review cycle. It does not constitute a written educator decision, independent localization approval, formal accessibility audit, or safeguarding sign-off. The educator's monitoring arrangement is not a substitute for the promised written, activity-by-activity review if formal educator approval is required for release.
+
+### Engineering checkpoint at this update
+
+- PR #14 head: `05fc147058886b6db933729ff3400d244003f58e` (documentation/index update).
+- Latest Stage 8H application implementation baseline: `d68e38e6c40f3dccdc24b13340476b6f503222e9`.
+- Current PR validation run #138: `https://github.com/novakidz/novakidz-website/actions/runs/47711326727`.
+- At the time of this update, the production Worker build and Chromium installation had passed; the local Worker/browser-test step was still running. No browser-test pass or new Preview 8 deployment is claimed here.
+- PR #14 remains open, draft and unmerged. Production remains untouched.
+
+### Remaining controls
+
+- Keep all five activities in draft/review status.
+- Keep formal accessibility and safeguarding reviews open.
+- Keep independent English, Indonesian and Arabic/RTL review evidence outstanding.
+- Retain the exact-version written educator review requirement for formal gate closure; if the educator later provides a written alert-only monitoring arrangement rather than an activity-specific decision, record it as monitoring feedback, not approval.
+- Do not merge PR #14, publish activities or begin Stage 9 until the required gates are evidenced and the owner explicitly authorises the next release decision.
