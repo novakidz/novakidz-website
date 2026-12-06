@@ -194,3 +194,73 @@ The current review target is the isolated Preview 8 deployment below. Use this l
 - Deployment time: 7 December 2026, 06:08:52 UTC.
 
 The application build and Preview 8 deployment succeeded. Automated browser tests were still in progress at the time this pack was updated. The deployment does not imply educator, accessibility, safeguarding or localization approval. Keep the five activities in draft status pending the required written activity-by-activity decisions and independent gate evidence.
+
+
+## 16. Educator review lens and activity-level verdict form — 7 December 2026
+
+This section adds the educator's supplied review lens to the formal review method. It is a review instrument, not an assessment result or approval.
+
+### Four cross-activity lenses
+
+For every exposed activity and every intended age band, assess:
+
+1. **Pre-reader orientation:** Can a child participate without an adult reading a dense block of text? Inspect picture-led grouping, recognisable controls, clear start/repeat/stop cues, spoken or caregiver-led prompts, and whether any essential instruction is text-only. Do not assume that an icon is self-explanatory; record what the child is expected to understand.
+2. **Exploration rather than performance:** Does the activity invite curiosity, noticing, trying and sense-making? Check for timers, scores, rushed completion, unnecessary right/wrong states, or language that frames exploration as failure.
+3. **Developmental fit and flexibility:** Assess each band separately, including the younger and older ends of the band. Ages 2–3 generally need simple sensory recognition, naming and cause-and-effect opportunities; ages 4–5 may be ready for sequencing, early reasoning and multi-step ideas, but individual variation is expected. Avoid labelling a child as behind or assuming age alone establishes readiness.
+4. **Emotional safety and warmth:** Review every prompt, hint, retry and feedback state. Exploratory guesses should receive gentle guidance or a fresh way to explore, never shame, pressure, moral judgement or forced disclosure. Children must be able to pause, decline or stop.
+
+For each lens record: screen/step; observed wording or behaviour; age band; whether the requirement is met; severity; recommended change; and retest evidence.
+
+### Specific activity checkpoints
+
+| Activity / ID | Age band(s) | Review focus |
+|---|---|---|
+| The Little Sound Hunt / `activity-sound-hunt-001` | 2–3 | Picture-led orientation; calm, caregiver-generated sound; simple sound-picture association; optional non-audio route clearly distinguished from auditory learning; no requirement to speak or tap precisely. |
+| Count the Fruit / `activity-count-the-fruit-001` | 3–4 | Playful one-to-one correspondence; one count per pictured item; accessible pointing/gaze/caregiver support; off-count response invites a calm recount rather than a wrong-answer judgement; no real food or small loose objects required. |
+| Imagine a Garden / `activity-imagine-a-garden-001` | 4–5 | Genuine creative agency; no expected garden arrangement; choices and prompts do not narrow acceptable outcomes; neutral encouragement; optional sharing and non-verbal participation. |
+| From Seed to Plant / `activity-seed-to-plant-001` | 4–5 | Accurate, clearly ordered still-picture stages; child-controlled pacing; support noticing change over time without overstating causal understanding; no handling of loose seeds or small parts. |
+| A Kindness Moment / `activity-kindness-cards-001` | 3–4 and 4–5 | Relatable everyday situations; more than one plausible feeling and response; non-preachy language; no forced personal disclosure; child is not made responsible for fixing another person's emotions; trusted-adult support. |
+
+### Picture Matching discrepancy — must resolve before any verdict
+
+The supplied checkpoint list also names **Picture Matching**, but the current five-activity review scope above does not include an activity with that title or ID. The current activity library contains a separate draft catalogue record named **The Picture Detective** (`activity-story-picture-detective-001`), a short picture story for ages 3–4 and 4–5; it is not the same name or necessarily the same interaction as Picture Matching. It is not one of the five activities currently exposed in the Learning Room review pack.
+
+Do not silently substitute The Picture Detective for Picture Matching, and do not issue a verdict for either item until the product owner confirms which activity is intended and whether it is in the review scope. If Picture Matching is a planned but unimplemented activity, record it as out of scope/not present; do not present it to the educator as a live screen.
+
+### Required individual verdicts
+
+Use exactly one verdict per activity, not one blanket verdict for the product:
+
+- **Approved:** The educator explicitly considers this exact activity version suitable for its stated age band(s), gives a rationale, and identifies no unresolved blocker or major required revision.
+- **Revisions Required:** Specific changes are needed before approval. Keep the activity draft; list each change and retest it against the same criteria.
+- **Rejected:** The educator considers the activity unsuitable in its current form and recommends withdrawal or fundamental redesign. Do not publish or expose it as approved.
+
+A verdict must be tied to the exact content version, deployed Preview 8 Worker version, review date and reviewer identity/qualification. A change after approval invalidates approval for the changed content until the educator confirms the revision or reviews it again.
+
+### Blank activity decision record — duplicate once per activity
+
+| Field | Educator entry |
+|---|---|
+| Activity title and stable ID | |
+| Content version / source commit | |
+| Preview URL and Worker version | |
+| Review date | |
+| Intended age band(s) and age range actually assessed | |
+| Reviewer name, verified qualification and relevant 2–5 experience | |
+| Conflict-of-interest declaration | |
+| Pre-reader orientation findings | |
+| Exploration / performance-pressure findings | |
+| Developmental fit and flexibility findings | |
+| Emotional safety and feedback findings | |
+| Strengths and evidence | |
+| Blocker / major / minor findings with screen and step references | |
+| Required revisions and retest conditions | |
+| **Final verdict: Approved / Revisions Required / Rejected** | |
+| Rationale for verdict | |
+| Reviewer written confirmation / signature | |
+
+No score average overrides a safety or developmental blocker. “Approved” is not inferred from a high rating, a positive general impression, silence, or a verbal “looks good.” Record “not assessed” where evidence is missing.
+
+### Review status at the time this section was added
+
+No completed educator verdicts are recorded by this section. The educator's supplied framework is accepted as the review lens; it is not evidence that the five activities have passed. The existing requirements for verified reviewer credentials, exact-version review, written decisions, remediation/retest and separate accessibility, safeguarding, language and rights gates remain in force.
