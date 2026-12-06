@@ -71,3 +71,18 @@ The isolated Playwright suite now adds narrow-screen layout checks at 320 CSS pi
 The expanded activity-choice test exposed a real Indonesian narrow-screen overflow caused by a long unbroken choice label. The preview CSS now applies safe word wrapping to activity choice buttons. The corrected suite passed in both GitHub Actions workflows, and the isolated Preview 8 deployment completed successfully.
 
 This evidence is automated Chromium coverage at a defined viewport, not a manual inspection on physical phones or tablets. It does not establish screen-reader compatibility, colour-contrast compliance, translation quality or overall accessibility conformance; those reviews remain open.
+
+
+## Additional accessibility regression evidence — 6 December 2026
+
+The latest preview-only pass adds:
+- Keyboard activation of the activity picker with Enter.
+- Keyboard activation of activity choices with Space.
+- Verification that focus is visibly indicated on the activity picker.
+- Verification that response feedback is exposed through the existing status region and reset clears that feedback.
+- A guard confirming the ten unreviewed Stage 8B library drafts do not appear in the child-facing activity picker.
+- A focused contrast correction for small accent eyebrow text. The foreground changed from the palette accent `#398c83` to `#28786f`; calculated contrast against the `#fffdf9` surface is approximately 5.16:1, above the WCAG AA 4.5:1 threshold for normal text.
+
+The exact branch head `9e412cbc91bfcc7de83b3f9a35af881639710d68` passed both the isolated POC browser/build workflow (run `47629311862`) and Stage 8 educational-content workflow (run `47629307780`). Stage 8 also deployed the isolated Preview 8 Worker successfully.
+
+These are automated Chromium checks and a targeted colour calculation. They are not a complete WCAG audit, screen-reader test, manual device review, translation review or usability study. Remaining checks are still open.
