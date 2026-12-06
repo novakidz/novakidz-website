@@ -245,3 +245,14 @@ The Stage 8H activity experience has been revised for the next review cycle:
 Visible guided-activity interface copy is implemented in English, Indonesian and Arabic, including Arabic RTL handling. This is not independent translation approval. The structured activity-library records remain draft, with their translation states not formally approved. No third-party media assets are included in these five current records.
 
 **Disposition:** All five activities remain drafts. This implementation addendum records what the reviewer should inspect; it is not educator approval, accessibility approval, safeguarding approval, media-rights certification or permission to publish. Review findings must identify the exact content commit and deployed preview version.
+
+
+## Preview 8 deployment checkpoint — 7 December 2026
+
+- Application content baseline deployed: `d68e38e6c40f3dccdc24b13340476b6f503222e9` (the later workflow-only commit does not change application code).
+- Workflow commit that performed the deployment: `c20ef25abe6dfc2c559732ec8e7f22bf96c8b987`.
+- Preview 8 URL: https://preview-8.novakidz55.workers.dev/en/platform
+- Cloudflare Worker version: `f78b925f-103c-4a42-b800-824b0033de92`.
+- Cloudflare deployment ID: `7b92209f-b3b5-4805-bfda-7e67d1044e39`; deployed 7 December 2026 at 06:08:52 UTC.
+- The production Worker bundle and isolated Preview 8 deployment steps succeeded. Browser tests were still running when this checkpoint was recorded; this is not a browser-test pass or a formal review sign-off.
+- This is an isolated review deployment only. All five activities remain drafts and no production release is authorised.
