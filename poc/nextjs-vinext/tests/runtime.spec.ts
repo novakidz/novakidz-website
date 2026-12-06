@@ -547,3 +547,53 @@ test("small numbered section labels use the contrast-safe accent foreground", as
   await expect(label).toBeVisible();
   await expect(label).toHaveCSS("color", "rgb(40, 120, 111)");
 });
+
+
+test("parent-controlled age selection adapts the early-years learning experience",async({page})=>{
+  await page.goto("/en/play");
+  const ageSelect=page.getByLabel("Child's age group");
+  await expect(ageSelect).toHaveValue("4-5");
+  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
+  await ageSelect.selectOption("2-3");
+  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
+  await expect(page.getByText("Letter set 1 / 1")).toBeVisible();
+  await page.getByRole("tab",{name:"123"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(5);
+  await page.getByRole("button",{name:"Count the fruit"}).click();
+  await expect(page.locator(".activity-picker button")).toHaveCount(4);
+  await expect(page.locator(".activity-choices button")).toHaveCount(3);
+  await expect(page.getByRole("button",{name:"A kindness moment"})).toHaveCount(0);
+  await ageSelect.selectOption("3-4");
+  await page.getByRole("tab",{name:"ABC"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
+  await expect(page.getByText("Letter set 1 / 2")).toBeVisible();
+  await expect(page.getByRole("button",{name:"A kindness moment"})).toBeVisible();
+  await ageSelect.selectOption("6-8");
+  await expect(page.getByRole("heading",{name:"More age groups are on the way"})).toBeVisible();
+  await expect(page.locator(".activity-picker")).toHaveCount(0);
+  await ageSelect.selectOption("9-12");
+  await expect(page.getByRole("heading",{name:"More age groups are on the way"})).toBeVisible();
+  await expect(page.locator(".activity-picker")).toHaveCount(0);
+});
+
+test("age group controls are localised and preserve Arabic right-to-left layout",async({page})=>{
+  await page.goto("/id/play");
+  await expect(page.getByLabel("Kelompok usia anak")).toBeVisible();
+  await expect(page.getByText("Pengaturan Orang Dewasa")).toBeVisible();
+  await page.goto("/ar/play");
+  await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");
+  await expect(page.getByLabel("الفئة العمرية للطفل")).toBeVisible();
+  await expect(page.getByText("إعدادات الكبار")).toBeVisible();
+  await page.getByLabel("الفئة العمرية للطفل").selectOption("2-3");
+  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
+  await expect(page.locator("#learning-tiles")).toHaveAttribute("dir","rtl");
+});
+
+test("age selection is session-only and does not create a child profile",async({page})=>{
+  await page.goto("/en/play");
+  await page.getByLabel("Child's age group").selectOption("2-3");
+  await page.getByRole("link",{name:"Parents"}).click();
+  await page.getByRole("link",{name:"Play"}).click();
+  await expect(page.getByLabel("Child's age group")).toHaveValue("4-5");
+  await expect(page.getByText(/not saved to a child profile/)).toBeVisible();
+});
