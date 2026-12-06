@@ -21,6 +21,9 @@ Define a safe, maintainable foundation for a global, family-centred early-learni
 10. [First merge readiness](10-first-merge-readiness.md)
 11. [Stage 8G child-facing supportive feedback](11-stage8g-child-facing-supportive-feedback.md)
 12. [Stage 8H parent-controlled age selection](12-stage8h-parent-controlled-age-selection.md)
+13. [External educator review pack](13-stage8h-external-educator-review-pack.md)
+14. [Human review gate evidence ledger](14-stage8h-gate-evidence-ledger.md)
+15. [Launch-first MVP scope and release plan](15-launch-first-mvp-scope.md)
 
 ## Proposed product environments
 
@@ -67,3 +70,8 @@ This is an implementation blueprint, not a legal opinion, final migration, SQL m
 - [Indonesia PP 17/2025](https://peraturan.bpk.go.id/Details/316698/pp-no-17-tahun-2025)
 - [Indonesia Permenkomdigi 9/2026](https://peraturan.bpk.go.id/Details/346040/permenkomdigi-no-9-tahun-2026)
 - [FTC COPPA Rule amendments (2025)](https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm)
+
+
+## Launch-first execution direction — 7 December 2026
+
+A narrow first-release scope is proposed in document 15. It prioritises the existing public site plus a controlled learning beta, while deferring accounts, persistent child data, payments and a full admin CMS. This is a delivery prioritisation proposal, not approval to deploy. The human review and production release gates remain mandatory.
