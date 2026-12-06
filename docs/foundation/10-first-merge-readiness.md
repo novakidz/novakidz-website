@@ -105,3 +105,19 @@ This update supersedes any earlier branch-head and CI statements above where the
 The first merge is still not the product launch. Before merging, the owner must review and approve the exact PR diff and decide whether to approve or amend the proposed Foundation Blueprint 1.0. Production hosting/Pages behaviour and the production boundary still require confirmation. Educator, language, accessibility, legal, privacy and operational reviews remain outstanding.
 
 **Current decision: AMBER — technically validated isolated foundation; owner approval and release-readiness gates remain open.** Keep PR #14 unmerged. No production change is authorised by this update.
+
+
+## Verified status update — exact branch head `9e412cbc` — 6 December 2026
+
+This section supersedes older branch-head and CI statements above.
+
+- PR #14 head: `9e412cbc91bfcc7de83b3f9a35af881639710d68`.
+- PR #14 remains open, draft, unmerged and based on `main`.
+- Isolated vinext POC workflow run `47629311862`: successful. Production Worker build and full Playwright Chromium suite passed.
+- Stage 8 educational-content workflow run `47629307780`: successful. Production Worker bundle build, full Playwright Chromium suite and isolated Preview 8 deployment passed.
+- Latest automated checks include keyboard-only activity selection/answer/reset, visible focus, response status, draft-library exclusion and the accent-label contrast regression.
+- The accent-label foreground was adjusted to `#28786f`; calculated contrast against `#fffdf9` is approximately 5.16:1.
+- The ten Stage 8B activities remain unreviewed drafts. No content approval or publication is implied.
+- Preview 8 is the isolated review environment. No production homepage, production domain, live database or production deployment was changed.
+
+**Decision remains AMBER — technical preview checks are green, but merge and release gates remain open.** Still outstanding: owner approval of the exact PR diff and proposed Blueprint 1.0, confirmation of production hosting boundaries, real-device review, screen-reader and full accessibility assessment, educator and native-language review, legal/privacy/security/operations review. Keep PR #14 draft and unmerged. No production cutover is authorised.
