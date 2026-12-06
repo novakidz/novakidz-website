@@ -121,3 +121,15 @@ This section supersedes older branch-head and CI statements above.
 - Preview 8 is the isolated review environment. No production homepage, production domain, live database or production deployment was changed.
 
 **Decision remains AMBER — technical preview checks are green, but merge and release gates remain open.** Still outstanding: owner approval of the exact PR diff and proposed Blueprint 1.0, confirmation of production hosting boundaries, real-device review, screen-reader and full accessibility assessment, educator and native-language review, legal/privacy/security/operations review. Keep PR #14 draft and unmerged. No production cutover is authorised.
+
+
+## Verified status update — exact application head `d25d086` — 6 December 2026
+
+- PR #14 remains open, draft, unmerged and based on `main`; the exact application head validated here is `d25d086b420fcc761e0c730378c2a43f6696a4d2`.
+- Stage 8 educational-content workflow run `47631466658`: successful. Production Worker build, full Playwright Chromium suite (63 passed) and isolated Preview 8 deployment all completed successfully.
+- Isolated vinext POC workflow run `47631469609`: successful. Production Worker build and full Playwright Chromium suite passed.
+- The numbered-label contrast regression now targets the actual rendered `.workflow-step` element; the corrected assertion passed.
+- Cloudflare Preview 8 version 18 is deployed at 100% within the isolated preview environment. This is not a production deployment.
+- The ten Stage 8B activities remain unreviewed drafts; no educator, language or content approval or publication is implied.
+
+**Decision remains AMBER — isolated technical validation is green, but merge and release gates remain open.** The owner must still review and approve the exact PR diff and proposed Blueprint 1.0. Production hosting boundaries, physical-device review, screen-reader/full accessibility assessment, educator and native-language review, and legal/privacy/security/operations reviews remain outstanding. Keep PR #14 draft and unmerged. No production cutover is authorised.
