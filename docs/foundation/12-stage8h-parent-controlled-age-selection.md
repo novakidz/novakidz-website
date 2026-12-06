@@ -95,3 +95,13 @@ This update supersedes earlier activity-progression details above where they con
 - A subsequent documentation-only commit records this result; it does not change application code.
 
 These distinctions are prototype-level curriculum presentation choices, not validated developmental prescriptions. Qualified educator review remains required. Owner device review, native-language review, assistive-technology review and safeguarding review remain open. PR #14 remains draft and unmerged; no production change is authorised.
+
+
+## Additional interaction and counting-quality corrections
+
+A code review found two prototype issues and addressed them:
+
+- The counting prompt previously asked how many apples could be counted while always treating three as the correct answer. It now asks the child to find a group containing the age-band target: two apples for ages 2–3, three for ages 3–4 and four for ages 4–5. The prompt is localised in English, Indonesian and Arabic, and the correct response follows the selected target.
+- Changing the age band now resets the current activity, answer and garden selections. A previously selected activity that is not available in the newly selected age band cannot silently reappear when switching back.
+
+Regression tests cover age-specific counting prompts/answers and state reset. These are interaction-quality corrections only; they do not constitute educator approval of developmental suitability.
