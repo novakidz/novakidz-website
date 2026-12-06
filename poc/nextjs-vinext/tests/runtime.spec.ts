@@ -157,7 +157,7 @@ test("first three pilot activity drafts use supportive feedback and clear non-co
   expect(count?.interaction.description).toContain("dragging is not required");
   expect(garden?.successCriteria[0]).toContain("sharing is optional");
   expect(garden?.completionCriteria).toContain("Artwork is not uploaded");
-  expect(kindness?.childInstructions.join(" ")).toContain("not to answer");
+  expect(kindness?.successCriteria.join(" ")).toContain("choose not to answer");
   expect(kindness?.completionCriteria).toContain("not responsible for fixing");
   for (const activity of [count, garden, kindness]) {
     expect(activity?.feedback).not.toHaveProperty("incorrect");
