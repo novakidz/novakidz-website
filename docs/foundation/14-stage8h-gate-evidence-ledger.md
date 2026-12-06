@@ -397,3 +397,32 @@ This is owner-reported product feedback and is useful for the current review cyc
 - PR #14 remains open, draft and unmerged. No production deployment, merge, educator approval, accessibility approval, safeguarding sign-off or independent localization approval is implied.
 
 This deployment is the current controlled review target. Record the exact Worker version in every external review. Keep all five activities in draft status until all required written gate evidence and owner release approval are complete.
+
+
+## Educator review framework update — 7 December 2026
+
+The external educator review pack now includes the supplied four-part lens: pre-reader orientation, exploration rather than performance pressure, developmental fit/flexibility, and emotional safety/warmth. It also includes activity-specific checkpoints and a blank written verdict record requiring one explicit decision per activity: Approved, Revisions Required or Rejected.
+
+Documentation commit: `c651e6a1b5de2f908082ea4bd8dbf2179953a6aa` (educator review pack).
+
+### Scope clarification
+
+The current five exposed activities remain:
+- The Little Sound Hunt — 2–3
+- Count the Fruit — 3–4
+- Imagine a Garden — 4–5
+- From Seed to Plant — 4–5
+- A Kindness Moment — 3–4 and 4–5
+
+The supplied checkpoint list additionally names “Picture Matching.” No activity with that title or ID is in the current five-activity review scope. The activity library contains a separate draft catalogue item, “The Picture Detective” (`activity-story-picture-detective-001`), which is not the same title and is not currently exposed in the Learning Room review scope. These must not be treated as interchangeable. Owner confirmation is required before Picture Matching can be included in the educator's live review; until then it is recorded as a scope discrepancy, not an approved or rejected activity.
+
+### Evidence status
+
+- The supplied educator framework is accepted as the review criteria.
+- No activity-specific written educator verdict has been supplied or inferred.
+- No educator qualification or age-2–5 experience has been verified by this documentation update.
+- All five activities remain draft. The educator gate remains pending.
+- Separate formal accessibility, safeguarding, localization and media-rights gates remain open.
+- PR #14 remains draft/open/unmerged; no production release is authorised.
+
+The next educator evidence must identify the reviewer and qualifications, exact activity/content version, Preview 8 Worker version, date, findings, explicit verdict, rationale and required retest. Any revised activity must be reviewed against its revised version before approval.
