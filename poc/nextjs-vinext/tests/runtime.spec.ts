@@ -492,7 +492,7 @@ test("activity picker and choices are fully keyboard operable with visible focus
   await help.focus();
   await page.keyboard.press("Space");
   await expect(help).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+  await expect(page.getByRole("status")).toContainText("That is a caring idea. You can help together.");
   const reset = page.getByRole("button", { name: "Start this activity again" });
   await reset.focus();
   await page.keyboard.press("Enter");
