@@ -34,7 +34,7 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .principle-note { margin-top:18px; padding:22px 24px; border-radius:18px; background:#f4ead9; }
 .principle-note p { color:var(--muted); line-height:1.6; margin-bottom:0; }
 .learning-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.learning-number,.workflow-step { display:inline-block; margin-bottom:22px; color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.13em; }
+.learning-number,.workflow-step { display:inline-block; margin-bottom:22px; color:#28786f; font-size:11px; font-weight:800; letter-spacing:.13em; }
 .feature-list { max-width:760px; }
 .feature-row { display:flex; gap:18px; padding:22px 0; border-bottom:1px solid var(--line); }
 .feature-row p { margin:0; }
