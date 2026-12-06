@@ -109,6 +109,18 @@ test("activity controls retain comfortable touch targets on a mobile viewport", 
   }
 });
 
+
+test("learning-language selection also localizes guided activities and direction", async ({ page }) => {
+  await page.goto("/en/play");
+  await page.getByLabel("Learning language").selectOption("ar");
+
+  const activity = page.locator(".activity-explorer");
+  await expect(activity).toHaveAttribute("lang", "ar");
+  await expect(activity).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("button", { name: "تخيّل حديقة" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "اكتشافات صغيرة" })).toBeVisible();
+});
+
 test("Arabic activity groups retain RTL semantics and translated feedback", async ({ page }) => {
   await page.goto("/ar/play");
   const activity = page.locator(".activity-explorer");
