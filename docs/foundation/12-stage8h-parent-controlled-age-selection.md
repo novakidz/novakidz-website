@@ -105,3 +105,67 @@ A code review found two prototype issues and addressed them:
 - Changing the age band now resets the current activity, answer and garden selections. A previously selected activity that is not available in the newly selected age band cannot silently reappear when switching back.
 
 Regression tests cover age-specific counting prompts/answers and state reset. These are interaction-quality corrections only; they do not constitute educator approval of developmental suitability.
+
+
+## Stage 8H — structured human-review handoff
+
+This section turns the outstanding review gates into a repeatable evidence-based review. Reviewers should use the current isolated Preview 8 build, record findings against the exact screen/activity, and distinguish a blocking issue from a suggestion.
+
+### Review environment
+
+- Preview: https://preview-8.novakidz55.workers.dev
+- Latest recorded Preview 8 Worker version: `33ffe900-0cc7-4711-92f6-2ed2f841e772`
+- Latest validated application-code commit: `a8cd0346c664a367ac15850fa55ac1ae60c0d086`
+- Review only the isolated preview. Do not enter real child or family information.
+- Recheck the version above before each formal review session; if the preview changes, record the version actually reviewed.
+
+### Review sequence and acceptance evidence
+
+| Gate | Reviewer task | Evidence required to close |
+|---|---|---|
+| Owner device review | On a physical iPhone, open Play → Grown-up settings. Switch through 2–3, 3–4 and 4–5; test Count the Fruit; switch to 6–8 and 9–12; check layout, touch response and unavailable messaging. | Device/model, browser and OS; preview version; pass/fail; exact reproduction steps for each issue. |
+| Educator review | Review each activity exposed to ages 2–3, 3–4 and 4–5, including instructions, expected response, feedback, participation demands and any implied developmental claim. | Reviewer qualifications; activity-by-activity decision; age-band rationale; required changes; explicit approval or rejection. |
+| Indonesian language review | Review every child-facing and parent-facing Indonesian string in context, including counting prompts, feedback and unavailable states. | Native-speaker reviewer; string/screen reference; correction list; approval status. |
+| Arabic language and RTL review | Review Arabic wording, grammar, child suitability, number/count phrasing, punctuation, mixed-direction content and visual RTL order in context. | Native-speaker reviewer; string/screen reference; RTL findings; correction list; approval status. |
+| Accessibility review | Test keyboard-only use, focus order/visibility, screen-reader names and announcements, semantic structure, contrast, zoom/reflow, touch target size and reduced-motion behaviour where applicable. | Assistive technology, browser, OS and device tested; WCAG 2.2 AA issue list with reproduction steps; explicit reviewer conclusion. |
+| Safeguarding/content review | Check that age selection is not presented as verified parental control, that older bands are honestly unavailable, and that no activity contains coercive, shaming, unsafe or misleading content. | Reviewer identity/role; findings by screen/activity; required mitigations; explicit approval or rejection. |
+
+### Finding format
+
+Record each finding with:
+
+- **ID:** unique review reference
+- **Gate:** owner / educator / Indonesian / Arabic-RTL / accessibility / safeguarding
+- **Location:** age band, activity and screen
+- **Severity:** blocker / major / minor / suggestion
+- **Observed:** what happened, using neutral factual wording
+- **Expected:** what should happen
+- **Reproduction:** shortest repeatable steps
+- **Evidence:** screenshot or assistive-technology/device details, with personal information excluded
+- **Disposition:** open / fixed / accepted with rationale / not reproducible
+- **Retest:** reviewer and result after correction
+
+### Closure rules
+
+1. A gate is closed only when its named reviewer has recorded an explicit decision and supporting evidence. Silence, automated test success or general positive feedback is not a substitute.
+2. All blockers and major findings must be fixed and retested before merge-readiness assessment.
+3. Minor findings must be fixed or explicitly accepted with a written rationale by the owner and relevant reviewer.
+4. Educator approval is required before making developmental-suitability claims or publishing curriculum activities.
+5. Native Indonesian and Arabic approval is required before treating those translations as publication-ready.
+6. Accessibility review must identify the tested assistive technologies and devices; automated browser tests alone cannot establish WCAG conformance.
+7. Safeguarding approval and explicit owner merge approval remain separate decisions.
+8. Until all required gates are closed, keep PR #14 draft/unmerged and Preview 8 isolated. Do not begin Stage 9 implementation or change production.
+
+### Review record
+
+| Gate | Status | Reviewer / date | Evidence or issue reference |
+|---|---|---|---|
+| Owner physical-device review | Pending formal evidence | — | — |
+| Qualified educator | Pending | — | — |
+| Indonesian native-speaker review | Pending | — | — |
+| Arabic native-speaker and RTL review | Pending | — | — |
+| Accessibility / assistive technology | Pending | — | — |
+| Safeguarding / content publication | Pending | — | — |
+| Owner merge approval | Not requested | — | — |
+
+**Current decision:** This handoff is review preparation only. It does not record any review as passed, grant content publication approval, authorise merging, or authorise production deployment.
