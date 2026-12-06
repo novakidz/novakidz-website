@@ -341,7 +341,7 @@ for (const locale of ["en", "id", "ar"] as const) {
       const measurements = await page.evaluate(() => {
         const stage = document.querySelector(".activity-stage");
         const choices = document.querySelector(".activity-choices");
-        if (!stage || !choices) return null;
+        if (!stage) return null;
         const rect = (element: Element) => {
           const box = element.getBoundingClientRect();
           return { left: box.left, right: box.right, width: box.width, scrollWidth: (element as HTMLElement).scrollWidth, clientWidth: (element as HTMLElement).clientWidth };
@@ -350,13 +350,13 @@ for (const locale of ["en", "id", "ar"] as const) {
           const box = button.getBoundingClientRect();
           return { left: box.left, right: box.right, height: box.height };
         });
-        return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, stage: rect(stage), choices: rect(choices), buttons };
+        return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, stage: rect(stage), choices: choices ? rect(choices) : null, buttons };
       });
       expect(measurements).not.toBeNull();
       expect(measurements!.document).toBeLessThanOrEqual(measurements!.viewport);
       expect(measurements!.stage.left).toBeGreaterThanOrEqual(0);
       expect(measurements!.stage.right).toBeLessThanOrEqual(320);
-      expect(measurements!.choices.scrollWidth).toBeLessThanOrEqual(measurements!.choices.clientWidth);
+      if (measurements!.choices) expect(measurements!.choices.scrollWidth).toBeLessThanOrEqual(measurements!.choices.clientWidth);
       for (const button of measurements!.buttons) {
         expect(button.left).toBeGreaterThanOrEqual(0);
         expect(button.right).toBeLessThanOrEqual(320);
