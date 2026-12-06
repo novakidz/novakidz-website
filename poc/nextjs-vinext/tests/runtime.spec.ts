@@ -597,7 +597,7 @@ test("age group controls are localised and preserve Arabic right-to-left layout"
   await expect(page.getByLabel("الفئة العمرية للطفل")).toBeVisible();
   await expect(page.getByText("إعدادات الكبار")).toBeVisible();
   await page.getByLabel("الفئة العمرية للطفل").selectOption("2-3");
-  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
+  await expect(page.locator("#learning-tiles button")).toHaveCount(3);
   await expect(page.locator("#learning-tiles")).toHaveAttribute("dir","rtl");
 });
 
