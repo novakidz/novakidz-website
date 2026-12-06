@@ -86,3 +86,22 @@ The preceding application commit passed automated checks, and the current diff r
 **Recommendation:** keep PR #14 draft and unmerged while completing Gate A and the formal Blueprint decision. Once the owner approves the baseline and the production boundary is confirmed, the first merge can be treated as a controlled repository integration—not a production launch.
 
 No merge or production change is authorised by this document.
+
+
+## Verified status update — 6 December 2026
+
+This update supersedes any earlier branch-head and CI statements above where they conflict.
+
+- Current PR #14 head: `f4e0b64388710ec7c10b7d90f74ad5022fb38761`.
+- PR #14 remains open and unmerged; base branch is `main`.
+- The isolated vinext POC workflow for the exact current head completed successfully (run `47620372330`).
+- The Stage 8 educational-content workflow and isolated POC workflow both passed for the latest application-code commit `ee3e59f2f361b484cb406c98ef896a8a148e2f95`.
+- The latest code change fixed Indonesian long-label wrapping in narrow layouts. The 320px regression suite passed for English, Indonesian and Arabic, including touch-target and horizontal-containment assertions.
+- Preview 8 Worker version 13 was deployed 100% to the isolated preview environment. This confirms deployment, not a manual visual inspection on physical devices.
+- No merge or production cutover has been performed.
+
+### Remaining decision gates
+
+The first merge is still not the product launch. Before merging, the owner must review and approve the exact PR diff and decide whether to approve or amend the proposed Foundation Blueprint 1.0. Production hosting/Pages behaviour and the production boundary still require confirmation. Educator, language, accessibility, legal, privacy and operational reviews remain outstanding.
+
+**Current decision: AMBER — technically validated isolated foundation; owner approval and release-readiness gates remain open.** Keep PR #14 unmerged. No production change is authorised by this update.
