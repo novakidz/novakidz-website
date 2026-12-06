@@ -19,6 +19,7 @@ Define a safe, maintainable foundation for a global, family-centred early-learni
 8. [Blueprint alignment audit 1.0](08-blueprint-alignment-audit-1.0.md)
 9. [UI/UX audit 1.0](09-ui-ux-audit-1.0.md)
 10. [First merge readiness](10-first-merge-readiness.md)
+11. [Stage 8G child-facing supportive feedback](11-stage8g-child-facing-supportive-feedback.md)
 
 ## Proposed product environments
 
