@@ -69,7 +69,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   const visibleActivity = activityOptions.includes(activity) ? activity : "sound";
   function chooseActivity(next: Activity) { setActivity(next); setAnswer(null); setGarden([]); setFinished(false); }
   function respond(value: string) { setAnswer(value); setFinished(true); }
-  const countOptions = ageBand === "2-3" ? [1, 2, 3] : [2, 3, 4];
+  const countOptions = ageBand === "2-3" ? [1, 2, 3] : ageBand === "3-4" ? [1, 2, 3, 4] : [2, 3, 4, 5];
 
   return <section className="activity-explorer" aria-labelledby="activity-explorer-title" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
     <div className="activity-heading"><div><p className="eyebrow">LEARN BY DOING</p><h2 id="activity-explorer-title">{t.heading}</h2><p>{t.intro}</p><p className="age-guidance">{t.ageGuidance[ageBand]}</p></div></div>
