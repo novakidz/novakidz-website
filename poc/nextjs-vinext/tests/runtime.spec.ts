@@ -485,3 +485,26 @@ test("small accent eyebrow text uses a contrast-safe foreground on the light sur
   await expect(eyebrow).toBeVisible();
   await expect(eyebrow).toHaveCSS("color", "rgb(40, 120, 111)");
 });
+
+
+for (const localeCase of [
+  { locale: "id", picker: "Jelajahi", activity: "Saatnya berbuat baik", answer: "Membantu mengambilnya", feedback: "Asyik sekali menjelajah!", reset: "Ulangi aktivitas ini" },
+  { locale: "ar", picker: "استكشف", activity: "لحظة لطف", answer: "ساعده في جمعها", feedback: "أحسنت الاستكشاف!", reset: "أعد هذا النشاط" },
+] as const) {
+  test(`activity picker and choices support keyboard interaction in ${localeCase.locale}`, async ({ page }) => {
+    await page.goto(`/${localeCase.locale}/play`);
+    const picker = page.getByRole("group", { name: localeCase.picker });
+    const activity = picker.getByRole("button", { name: localeCase.activity });
+    await activity.focus();
+    await page.keyboard.press("Enter");
+    await expect(activity).toHaveAttribute("aria-pressed", "true");
+    const answer = page.getByRole("button", { name: new RegExp(localeCase.answer) });
+    await answer.focus();
+    await page.keyboard.press("Space");
+    await expect(answer).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("status")).toContainText(localeCase.feedback);
+    await page.getByRole("button", { name: localeCase.reset }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("status")).toHaveCount(0);
+  });
+}
