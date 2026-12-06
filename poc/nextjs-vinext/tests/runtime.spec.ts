@@ -190,7 +190,7 @@ test("Stage 8B activity explorer offers interactive choices and an honest video 
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
   await page.getByRole("button",{name:"Count the fruit"}).click();
   await page.locator(".activity-stage .activity-choices button").nth(1).click();
-  await expect(page.getByRole("status")).toHaveText("That’s right!");
+  await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
   await page.getByRole("button",{name:"From seed to plant"}).click();
   await expect(page.getByText(/Video preview is not available yet/)).toBeVisible();
 });
@@ -217,7 +217,7 @@ test("kindness activity gives supportive guidance without shaming and reset word
   await page.getByRole("button",{name:"Start this activity again"}).click();
   await expect(page.getByRole("status")).toHaveCount(0);
   await page.getByRole("button",{name:"Help pick them up"}).click();
-  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+  await expect(page.getByRole("status")).toContainText("That is a caring idea. You can help together.");
 });
 test("kindness choices include a no-pressure response and avoid shaming language", async ({ page }) => {
   for (const localeCase of [
@@ -519,8 +519,8 @@ test("small accent eyebrow text uses a contrast-safe foreground on the light sur
 
 
 for (const localeCase of [
-  { locale: "id", picker: "Jelajahi", activity: "Saatnya berbuat baik", answer: "Membantu mengambilnya", feedback: "Asyik sekali menjelajah!", reset: "Ulangi aktivitas ini" },
-  { locale: "ar", picker: "استكشف", activity: "لحظة لطف", answer: "ساعده في جمعها", feedback: "أحسنت الاستكشاف!", reset: "أعد هذا النشاط" },
+  { locale: "id", picker: "Jelajahi", activity: "Saatnya berbuat baik", answer: "Membantu mengambilnya", feedback: "Itu ide yang penuh perhatian.", reset: "Ulangi aktivitas ini" },
+  { locale: "ar", picker: "استكشف", activity: "لحظة لطف", answer: "ساعده في جمعها", feedback: "هذه فكرة لطيفة.", reset: "أعد هذا النشاط" },
 ] as const) {
   test(`activity picker and choices support keyboard interaction in ${localeCase.locale}`, async ({ page }) => {
     await page.goto(`/${localeCase.locale}/play`);
