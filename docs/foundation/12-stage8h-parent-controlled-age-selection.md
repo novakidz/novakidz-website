@@ -169,3 +169,30 @@ Record each finding with:
 | Owner merge approval | Not requested | — | — |
 
 **Current decision:** This handoff is review preparation only. It does not record any review as passed, grant content publication approval, authorise merging, or authorise production deployment.
+
+
+## Owner review update — reported results
+
+Owner feedback recorded on 7 December 2026:
+
+| Review area | Owner-reported result | Formal status / next step |
+|---|---|---|
+| Overall product experience and Learning Room | Perfect | Owner review passed at a high level; retain feedback as owner acceptance of the current experience. |
+| Qualified educator review | Pending | Still requires a qualified early-years educator and activity-by-activity evidence. |
+| Indonesian language | All OK | Owner-reported pass; independent native-speaker review remains outstanding unless the owner is acting in that qualified capacity and records the review evidence. |
+| Arabic language and RTL | All OK | Owner-reported pass; independent native-speaker review remains outstanding unless the owner is acting in that qualified capacity and records the review evidence. |
+| Mobile usability | OK | Owner-reported mobile review passed. Exact device, OS and browser were not supplied. |
+| PC / desktop usability | Pending | Complete a desktop browser review at common viewport sizes, including navigation, age selection, activity layout, overflow and keyboard focus. |
+| Safeguarding | Looks OK | Preliminary owner impression only; formal safeguarding/content-publication review remains outstanding. |
+
+The owner feedback is useful product-review evidence, but it must not be represented as an independent educator, language, accessibility or safeguarding certification. The mobile check does not close desktop review or assistive-technology accessibility testing.
+
+### Remaining work after owner feedback
+
+1. Complete PC/desktop review and record browser, OS, viewport and findings.
+2. Obtain qualified educator review of each exposed activity and its age-band suitability.
+3. Obtain formal accessibility/assistive-technology review.
+4. Obtain formal safeguarding/content-publication review.
+5. Reconcile all findings, fix blockers/major issues, retest and then prepare a merge-readiness assessment.
+
+**Current decision:** Owner's initial product and mobile review is recorded as positive. Indonesian and Arabic are recorded as owner-reported OK. Educator and desktop reviews remain pending; formal accessibility and safeguarding reviews remain open. PR #14 remains draft/unmerged and production remains untouched.
