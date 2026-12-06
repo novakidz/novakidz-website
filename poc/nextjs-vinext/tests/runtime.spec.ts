@@ -412,3 +412,31 @@ for (const viewportWidth of [360, 390, 430] as const) {
     });
   }
 }
+
+
+test("publication is blocked until every review, translation and media-rights gate is complete", () => {
+  const offline = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-materials-detective-001");
+  if (!offline) throw new Error("Offline materials activity is missing");
+  const publishedWithDraftTranslations = {
+    ...offline,
+    review: { educational: "published" as const, language: "approved" as const, safety: "approved" as const, accessibility: "approved" as const },
+  };
+  expect(validateActivityLibrary([publishedWithDraftTranslations]).errors).toContain(
+    `Published activity has incomplete translations: ${offline.id}`,
+  );
+
+  const publishedWithPendingMedia = {
+    ...DRAFT_ACTIVITIES[0],
+    review: { educational: "published" as const, language: "approved" as const, safety: "approved" as const, accessibility: "approved" as const },
+    translations: { en: "approved" as const, ar: "approved" as const, id: "approved" as const },
+  };
+  expect(validateActivityLibrary([publishedWithPendingMedia]).errors).toContain(
+    `Published activity has uncleared media: ${publishedWithPendingMedia.id}`,
+  );
+
+  const fullyClearedOffline = {
+    ...publishedWithDraftTranslations,
+    translations: { en: "approved" as const, ar: "approved" as const, id: "approved" as const },
+  };
+  expect(validateActivityLibrary([fullyClearedOffline])).toEqual({ valid: true, errors: [] });
+});
