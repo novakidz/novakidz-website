@@ -426,3 +426,20 @@ The supplied checkpoint list additionally names “Picture Matching.” No activ
 - PR #14 remains draft/open/unmerged; no production release is authorised.
 
 The next educator evidence must identify the reviewer and qualifications, exact activity/content version, Preview 8 Worker version, date, findings, explicit verdict, rationale and required retest. Any revised activity must be reviewed against its revised version before approval.
+
+
+## Automated validation result — Stage 8 workflow run #90
+
+The completed result for workflow run #90 is **failure**. Build, isolated Preview 8 deployment and Chromium installation succeeded; the browser suite completed with **43 passed and 37 failed**. This supersedes the earlier in-progress checkpoint for run #90.
+
+Run: https://github.com/novakidz/novakidz-website/actions/runs/47714339671
+
+Initial log review shows a mixture of test-contract drift and UI interaction failures:
+- Several catalogue assertions still expect the earlier Stage 8B contract (for example, a `purposeful-video` activity kind, version-1 records and older exact material strings), while the current five pilot activities are version 2 and use a revised no-video/safety model.
+- Multiple browser tests expect legacy activity-picker labels and controls such as “Picture match”, “Count the fruit”, and a named “Explore” group; these selectors did not resolve in the tested UI.
+- A publication-validation assertion expects a legacy uncleared-media error for an activity whose current media array is empty.
+- The run also includes keyboard, locale and responsive tests that time out because their expected activity controls were not found. These cannot be dismissed as stale without checking the current rendered experience and updating tests to exercise the actual controls.
+
+Do not weaken or delete assertions merely to make CI green. Reconcile each test against the current product requirements and UI: update obsolete expected copy/schema only where the current behaviour is intentional; retain or add equivalent checks for activity availability, age-band filtering, keyboard access, locale/RTL, touch targets, child-safe feedback and publication gates. Investigate any failure that reveals a real regression. Then rerun the complete suite.
+
+The 43 passing tests do not offset the 37 failures. The automated validation gate remains open. The successful Preview 8 deployment is still isolated and does not imply production readiness. PR #14 remains draft/open/unmerged; all human-review gates remain open.
