@@ -40,7 +40,7 @@ export type LearningActivity = {
   childInstructions: string[];
   audioGuidance: string;
   demo: { description: string; example: string };
-  feedback: { correct: string; incorrect: string; partial: string };
+  feedback: { encouragement: string; invitation: string; scaffold: string };
   hint: string;
   retryPolicy: string;
   completionCriteria: string;
@@ -64,7 +64,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     childInstructions: ["Listen carefully.", "Can you find what made that sound?"],
     audioGuidance: "Use a calm, short sound sample followed by a pause; caregiver narration is an alternative.",
     demo: { description: "Model one example before inviting a response.", example: "A bird sound is paired with a picture of a bird." },
-    feedback: { correct: "You found it!", incorrect: "Let's listen once more.", partial: "Good listening. Let's look together." },
+    feedback: { encouragement: "You found it!", invitation: "Would you like to listen again?", scaffold: "Let's look at the pictures together." },
     hint: "Replay the sound and gently highlight two possible pictures.",
     retryPolicy: "Allow a calm replay or caregiver-supported choice; no score or penalty.",
     completionCriteria: "Finish the short story sequence or leave at any time without penalty.",
@@ -80,12 +80,12 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     prerequisiteSkills: ["Recognising a few familiar objects"], difficulty: "introductory", estimatedMinutes: 4,
     learningIntent: "Practise one-to-one counting with a small, visible group.",
     successCriteria: ["The child attempts to count each item once, with support where needed."],
-    materials: ["Fruit illustrations or safe real fruit with an adult"],
-    interaction: { mode: "tap-choice", description: "Touch or move each fruit while saying the number word." },
-    childInstructions: ["Let's count together.", "Touch each fruit as we count."],
+    materials: ["Digital fruit illustrations as the default", "Optional large, clean counters selected and supervised by a grown-up; no loose small objects or food is required"],
+    interaction: { mode: "tap-choice", description: "Touch or highlight each pictured fruit once while counting together. A grown-up may point to each item; dragging is not required." },
+    childInstructions: ["Let's count together.", "Touch or point to each fruit once.", "Would you like to count with me?"],
     audioGuidance: "Speak slowly and leave time for the child to respond.",
     demo: { description: "Model counting each object once.", example: "Touch one apple and say 'one' before moving to the next." },
-    feedback: { correct: "You counted them together!", incorrect: "Let's try slowly, one at a time.", partial: "You're counting. Shall we finish together?" },
+    feedback: { encouragement: "You counted them together!", invitation: "Would you like to count together?", scaffold: "Let's touch each fruit once, slowly." },
     hint: "Highlight the next fruit to count.",
     retryPolicy: "Offer a smaller group or count together; never mark the child as a failure.",
     completionCriteria: "The child completes or explores the small set with or without adult support.",
@@ -100,16 +100,16 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     ageBands: ["4-5"], pillarId: "creativity-expression", objectiveIds: ["creative-mark-01", "creative-express-01"],
     prerequisiteSkills: [], difficulty: "developing", estimatedMinutes: 6,
     learningIntent: "Encourage open-ended expression and communication about a creative choice.",
-    successCriteria: ["The child makes at least one creative choice and may share or demonstrate an idea."],
-    materials: ["Digital drawing surface or paper", "Crayons or approved drawing tools"],
-    interaction: { mode: "create", description: "Arrange or draw garden elements without a single correct outcome." },
+    successCriteria: ["The child explores or makes a creative choice through drawing, arranging, pointing, gesture, speech or caregiver-supported participation; sharing is optional."],
+    materials: ["Digital large-shape and simple-mark tools", "Optional paper and age-appropriate, non-toxic drawing materials used with a grown-up"],
+    interaction: { mode: "create", description: "Arrange large selectable elements or make simple marks; an offline paper version is optional. There is no required finished picture." },
     childInstructions: ["What might grow in your garden?", "Make your own garden."],
     audioGuidance: "Offer optional prompts; do not direct the child toward one expected picture.",
     demo: { description: "Show how to place one item, then invite free creation.", example: "Add one flower, then choose what else belongs in the garden." },
-    feedback: { correct: "You made your own idea!", incorrect: "There is no wrong garden. Try another idea if you like.", partial: "Tell me or show me about one part." },
+    feedback: { encouragement: "You made your own idea!", invitation: "Would you like to add something else?", scaffold: "You can show, point to or tell me about your garden." },
     hint: "Offer an optional prompt such as a flower, tree, insect or path.",
     retryPolicy: "No retry requirement; the child may change or finish the creation freely.",
-    completionCriteria: "The child chooses to finish, share or leave the activity.",
+    completionCriteria: "The child may explore, create, share, finish or leave at any time. Artwork is not uploaded, stored as a child profile or shared in this prototype.",
     accessibilityAlternatives: ["Offer large selectable shapes.", "Allow verbal description, pointing or caregiver-assisted drawing."],
     media: [{ assetId: "garden-creation-elements", mediaType: "image", purpose: "Optional creative elements", rightsState: "pending" }],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
@@ -127,7 +127,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     childInstructions: ["Watch what happens to the seed.", "What changed?", "Can you find the seed or plant?"],
     audioGuidance: "Narration should be brief, concrete and available as captions or caregiver-read text.",
     demo: { description: "Model noticing one visible change.", example: "Point out that a small root appears as the seed begins to grow." },
-    feedback: { correct: "You noticed a change!", incorrect: "Let's look at the pictures again.", partial: "You spotted part of the change. Let's explore together." },
+    feedback: { encouragement: "You noticed a change!", invitation: "Would you like to look at the pictures again?", scaffold: "Let's compare the first and last pictures together." },
     hint: "Compare the first and last pictures and ask what looks different.",
     retryPolicy: "Replay only by choice; provide a still-image sequence as an alternative.",
     completionCriteria: "Complete the optional observation prompt; watching alone is not counted as demonstrating the objective.",
@@ -142,16 +142,16 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     ageBands: ["3-4", "4-5"], pillarId: "social-emotional", objectiveIds: ["social-emotion-01", "social-empathy-01"],
     prerequisiteSkills: [], difficulty: "introductory", estimatedMinutes: 4,
     learningIntent: "Practise noticing a feeling and considering a caring response in a supported conversation.",
-    successCriteria: ["The child identifies or communicates a possible feeling, or explores a caring response with an adult."],
-    materials: ["Illustrated situation card", "A familiar grown-up"],
+    successCriteria: ["The child may explore a possible feeling, consider a caring response, communicate through words or gestures, listen, or choose not to answer; no single response is required."],
+    materials: ["Optional illustrated situation card", "A familiar grown-up; the activity can be completed without an image"],
     interaction: { mode: "offline-with-caregiver", description: "Discuss a short scenario together; the child may speak, point, gesture or simply listen." },
-    childInstructions: ["How might they feel?", "What could we do to help?"],
+    childInstructions: ["How might someone feel?", "What are a few things someone could do?", "It is okay to say you are not sure or just listen."],
     audioGuidance: "Caregiver reads the scenario and accepts words, gestures, pointing or silence.",
-    demo: { description: "Model more than one possible feeling or helpful response.", example: "A toy falls; someone may feel sad, and we could help pick it up." },
-    feedback: { correct: "That is a thoughtful idea.", incorrect: "Let's think of another way together.", partial: "You noticed something. We can talk about it together." },
+    demo: { description: "Offer more than one possible interpretation and make clear that asking a trusted grown-up for help is also an option.", example: "When blocks fall, someone might feel upset, surprised or something else. They could ask for help, pick them up together or take a pause." },
+    feedback: { encouragement: "That is a thoughtful idea.", invitation: "What else might someone feel or do?", scaffold: "We can think of a few possibilities together." },
     hint: "Name two possible feelings without insisting on one answer.",
     retryPolicy: "Keep the conversation gentle and optional; do not require disclosure of personal experiences.",
-    completionCriteria: "End when the child or caregiver is ready; there is no scored result.",
+    completionCriteria: "End when the child or caregiver is ready. The child is not responsible for fixing another person's feelings and may choose not to answer; there is no scored result or personal disclosure request.",
     accessibilityAlternatives: ["Use picture choices or gestures.", "Allow the caregiver to describe the situation aloud."],
     media: [{ assetId: "kindness-situation-card", mediaType: "image", purpose: "Optional scenario illustration", rightsState: "pending" }],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
@@ -173,7 +173,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     },
     audioGuidance: "Read slowly, describe illustrations when helpful and leave time for responses.",
     demo: { description: "Model noticing one visible detail.", example: "I can see a small red bird in the tree." },
-    feedback: { correct: "You noticed something in the story!", incorrect: "Let's look at the picture together.", partial: "That's an interesting detail. What else can you see?" },
+    feedback: { encouragement: "You noticed something in the story!", invitation: "What else do you notice?", scaffold: "Let's look at the picture together." },
     hint: "Offer two visible details to notice without requiring a spoken answer.",
     retryPolicy: "Repeat a page or move on; accept pointing, gesture, speech or shared attention.",
     completionCriteria: "Finish the short story or stop whenever the child is ready.",
@@ -194,7 +194,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     childInstructions: ["Look at the shapes or colours.", "What might come next?", "Let's make a pattern together."],
     audioGuidance: "Name each item in order and pause before the next position; describe shape or position as well as colour.",
     demo: { description: "Model a short AB sequence, then offer a longer repeating sequence only when the child is ready.", example: "Circle, square, circle... what could come next?" },
-    feedback: { correct: "You spotted the repeating pattern!", incorrect: "Let's look at what repeats.", partial: "You found part of the pattern. Let's finish it together." },
+    feedback: { encouragement: "You spotted the repeating pattern!", invitation: "Would you like to look at what repeats?", scaffold: "Let's say the sequence together and see what might come next." },
     hint: "Repeat the sequence aloud and point to the repeating shapes or positions; offer two choices without relying on colour alone.",
     retryPolicy: "Offer a shorter two-choice pattern or build it together without penalty.",
     completionCriteria: "Explore one sequence or create a short pattern; no timed completion.",
@@ -215,7 +215,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     childInstructions: ["Who is in your story?", "Where are they?", "What happens next?"],
     audioGuidance: "Use open prompts and follow the child's idea rather than correcting or taking over.",
     demo: { description: "Model a very short pretend scene.", example: "A little turtle visits a garden and finds a friend." },
-    feedback: { correct: "You created your own story!", incorrect: "There are many ways a story can go.", partial: "That's one idea. Would you like to add anything?" },
+    feedback: { encouragement: "You created your own story!", invitation: "Would you like to add another idea?", scaffold: "You can show, draw, act or tell your story in your own way." },
     hint: "Offer optional prompts such as an animal, a place or a surprising sound.",
     retryPolicy: "No retry requirement; the child can change the story or stop at any time.",
     completionCriteria: "The child chooses to share, act out, draw or simply imagine a scene.",
@@ -236,7 +236,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     childInstructions: ["Let's look at these things.", "Which one looks or feels soft?", "What is different?"],
     audioGuidance: "The grown-up checks every object and stays with the child. Never taste, smell objects closely or put them in the mouth; touching is optional and a visual-only comparison is always available.",
     demo: { description: "Model comparing two safe objects.", example: "This cloth feels soft. This wooden block feels hard." },
-    feedback: { correct: "You noticed how they are different!", incorrect: "Let's explore them together.", partial: "You found one feature. What else do you notice?" },
+    feedback: { encouragement: "You noticed how they are different!", invitation: "Would you like to compare another feature?", scaffold: "Let's look at or describe the two objects together." },
     hint: "Compare only two objects and name one property at a time.",
     retryPolicy: "Keep exploration optional; the adult handles object selection and supervision.",
     completionCriteria: "Finish after one comparison or whenever the child loses interest.",
@@ -257,7 +257,7 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     childInstructions: ["My turn.", "Your turn.", "Would you like a turn or would you like to watch?"],
     audioGuidance: "Use a warm, predictable phrase for each turn and allow generous waiting time; never insist on waiting or handing over a valued object.",
     demo: { description: "Model one short exchange.", example: "The adult rolls a soft ball, pauses, then invites the child to roll it back." },
-    feedback: { correct: "We played together!", incorrect: "That's okay. We can pause or play another way.", partial: "You watched my turn. You can join, keep watching or stop." },
+    feedback: { encouragement: "We played together!", invitation: "Would you like to join, watch or stop?", scaffold: "We can pause or try another way whenever you like." },
     hint: "Make the activity shorter and let the child choose whether to join.",
     retryPolicy: "Never force waiting or sharing; pause or stop if the child is uncomfortable.",
     completionCriteria: "End after a few exchanges, while watching together, or whenever the child or grown-up is ready; joining is always optional and there is no scored result.",
@@ -295,6 +295,8 @@ export function validateActivityLibrary(activities: readonly LearningActivity[] 
     if (activity.ageBands.length === 0) errors.push(`Missing age bands: ${activity.id}`);
     if (activity.estimatedMinutes < 1 || activity.estimatedMinutes > 20) errors.push(`Duration outside child-friendly bounds: ${activity.id}`);
     if (!activity.title.trim() || !activity.summary.trim() || !activity.learningIntent.trim()) errors.push(`Missing core description: ${activity.id}`);
+    const feedbackKeys = Object.keys(activity.feedback).sort().join(",");
+    if (feedbackKeys !== "encouragement,invitation,scaffold" || Object.values(activity.feedback).some((message) => !message.trim())) errors.push(`Invalid supportive feedback contract: ${activity.id}`);
     if (activity.childInstructions.length === 0 || activity.successCriteria.length === 0) errors.push(`Missing instructions or success criteria: ${activity.id}`);
     if (activity.accessibilityAlternatives.length === 0) errors.push(`Missing accessibility alternatives: ${activity.id}`);
     const isPublished = Object.values(activity.review).some((state) => state === "published");
