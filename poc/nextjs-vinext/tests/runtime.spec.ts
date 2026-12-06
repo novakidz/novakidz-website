@@ -134,6 +134,8 @@ test("Stage 8B activity drafts cover all five pillars and validate the full cont
     expect(activity.review).toEqual({ educational: "draft", language: "draft", safety: "draft", accessibility: "draft" });
     expect(activity.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
     expect(activity.accessibilityAlternatives.length).toBeGreaterThan(0);
+    expect(Object.keys(activity.feedback).sort()).toEqual(["encouragement", "invitation", "scaffold"]);
+    expect(Object.values(activity.feedback).every((message) => message.trim().length > 0)).toBe(true);
   }
   const pictureStory = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-story-picture-detective-001");
   expect(pictureStory?.storyContent?.pages).toHaveLength(3);
@@ -145,6 +147,22 @@ test("Stage 8B activity drafts cover all five pillars and validate the full cont
   expect(materials?.audioGuidance).toContain("Never taste");
   const turns = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-taking-turns-together-001");
   expect(turns?.completionCriteria).toContain("joining is always optional");
+});
+
+test("first three pilot activity drafts use supportive feedback and clear non-coercive participation", () => {
+  const count = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-count-the-fruit-001");
+  const garden = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-imagine-a-garden-001");
+  const kindness = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-kindness-cards-001");
+  expect(count?.materials[0]).toContain("Digital fruit illustrations");
+  expect(count?.interaction.description).toContain("dragging is not required");
+  expect(garden?.successCriteria[0]).toContain("sharing is optional");
+  expect(garden?.completionCriteria).toContain("Artwork is not uploaded");
+  expect(kindness?.childInstructions.join(" ")).toContain("not to answer");
+  expect(kindness?.completionCriteria).toContain("not responsible for fixing");
+  for (const activity of [count, garden, kindness]) {
+    expect(activity?.feedback).not.toHaveProperty("incorrect");
+    expect(activity?.feedback).not.toHaveProperty("correct");
+  }
 });
 
 test("activity validator rejects objective links outside the activity age bands", () => {
