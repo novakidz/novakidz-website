@@ -20,6 +20,7 @@ Define a safe, maintainable foundation for a global, family-centred early-learni
 9. [UI/UX audit 1.0](09-ui-ux-audit-1.0.md)
 10. [First merge readiness](10-first-merge-readiness.md)
 11. [Stage 8G child-facing supportive feedback](11-stage8g-child-facing-supportive-feedback.md)
+12. [Stage 8H parent-controlled age selection](12-stage8h-parent-controlled-age-selection.md)
 
 ## Proposed product environments
 
