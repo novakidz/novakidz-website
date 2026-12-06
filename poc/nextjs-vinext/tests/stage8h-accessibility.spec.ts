@@ -113,6 +113,31 @@ test("activity controls retain comfortable touch targets on a mobile viewport", 
 });
 
 
+
+test("sound hunt is caregiver-led and does not record or embed media", async ({ page }) => {
+  await page.goto("/en/play");
+  await page.locator(".age-settings > summary").click();
+  await page.getByLabel("Child's age group").selectOption("2-3");
+  await page.getByRole("button", { name: "The Little Sound Hunt" }).click();
+
+  await expect(page.getByText(/A grown-up can gently make a bird sound/)).toBeVisible();
+  await page.getByRole("button", { name: "Bird" }).press("Enter");
+  await expect(page.getByRole("status")).toContainText("You found the bird.");
+  await expect(page.getByText(/Nothing is recorded or uploaded/)).toBeVisible();
+  await expect(page.locator("audio, video")).toHaveCount(0);
+});
+
+test("Indonesian learning language is applied to guided activities", async ({ page }) => {
+  await page.goto("/en/play");
+  await page.getByLabel("Learning language").selectOption("id");
+
+  const activity = page.locator(".activity-explorer");
+  await expect(activity).toHaveAttribute("lang", "id");
+  await expect(activity).toHaveAttribute("dir", "ltr");
+  await expect(page.getByRole("button", { name: "Bayangkan Taman" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Penemuan kecil" })).toBeVisible();
+});
+
 test("learning-language selection also localizes guided activities and direction", async ({ page }) => {
   await page.goto("/en/play");
   await page.getByLabel("Learning language").selectOption("ar");
