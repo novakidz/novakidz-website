@@ -508,3 +508,11 @@ for (const localeCase of [
     await expect(page.getByRole("status")).toHaveCount(0);
   });
 }
+
+
+test("small numbered section labels use the contrast-safe accent foreground", async ({ page }) => {
+  await page.goto("/en/platform");
+  const label = page.locator(".learning-number").first();
+  await expect(label).toBeVisible();
+  await expect(label).toHaveCSS("color", "rgb(40, 120, 111)");
+});
