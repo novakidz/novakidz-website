@@ -226,3 +226,22 @@ For each activity, record:
 **Proceed with controlled revisions, not publication.** Start with Count the Fruit, Imagine a Garden and A Kindness Moment as the first three candidates for qualified review. Resolve the cross-activity feedback and review-evidence gaps before treating the activity library as an auditable publishing workflow.
 
 This document is an internal desktop review of the current source records. It is not a substitute for qualified early-years educator review, native-language review, safeguarding assessment, accessibility testing or media-rights clearance.
+
+
+## Version 2 implementation addendum — 7 December 2026
+
+**Application baseline:** `d68e38e6c40f3dccdc24b13340476b6f503222e9` (implementation baseline; automated browser workflows were still running when this addendum was prepared).
+
+The Stage 8H activity experience has been revised for the next review cycle:
+
+| Activity | Current prototype age band | Version 2 design for review |
+|---|---|---|
+| The Little Sound Hunt | 2–3 | Caregiver-led bird sound or spoken prompt; no recorded audio, upload or recording. Picture naming is an alternative activity, not equivalent evidence of listening. |
+| Count the Fruit | 3–4 | Three digital apples support one-to-one counting; after each has been touched once, the child is invited to consider the total. No real-food handling is required. |
+| Imagine a Garden | 4–5 | Open-ended multi-select creation with no correct/incorrect outcome; optional caregiver-led paper extension; no artwork storage or sharing. |
+| From Seed to Plant | 4–5 | Four still-picture stages (seed, root, shoot, young plant); no video or loose-seed handling. The stated intent is noticing visible change, not proving causal biological understanding. |
+| A Kindness Moment | 3–4 and 4–5 | Multiple feelings and caring responses accepted; no forced disclosure and no responsibility placed on the child to fix another person's emotions; trusted-adult support is available. |
+
+Visible guided-activity interface copy is implemented in English, Indonesian and Arabic, including Arabic RTL handling. This is not independent translation approval. The structured activity-library records remain draft, with their translation states not formally approved. No third-party media assets are included in these five current records.
+
+**Disposition:** All five activities remain drafts. This implementation addendum records what the reviewer should inspect; it is not educator approval, accessibility approval, safeguarding approval, media-rights certification or permission to publish. Review findings must identify the exact content commit and deployed preview version.
