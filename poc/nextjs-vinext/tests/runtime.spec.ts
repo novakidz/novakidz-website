@@ -440,3 +440,40 @@ test("publication is blocked until every review, translation and media-rights ga
   };
   expect(validateActivityLibrary([fullyClearedOffline])).toEqual({ valid: true, errors: [] });
 });
+
+
+test("activity picker and choices are fully keyboard operable with visible focus and reset", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/play");
+  const picker = page.getByRole("group", { name: "Explore" });
+  const kindness = picker.getByRole("button", { name: "A kindness moment" });
+  await kindness.focus();
+  await expect(kindness).toBeFocused();
+  const focusStyle = await kindness.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth, outlineColor: style.outlineColor };
+  });
+  expect(focusStyle.outlineStyle).not.toBe("none");
+  expect(focusStyle.outlineWidth).not.toBe("0px");
+  await page.keyboard.press("Enter");
+  await expect(kindness).toHaveAttribute("aria-pressed", "true");
+  const help = page.getByRole("button", { name: /Help pick them up/ });
+  await help.focus();
+  await page.keyboard.press("Space");
+  await expect(help).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
+  const reset = page.getByRole("button", { name: "Start this activity again" });
+  await reset.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(kindness).toHaveAttribute("aria-pressed", "true");
+});
+
+test("unreviewed Stage 8B library drafts are not exposed as child-facing activity choices", async ({ page }) => {
+  await page.goto("/en/play");
+  const picker = page.getByRole("group", { name: "Explore" });
+  await expect(picker.getByRole("button")).toHaveCount(5);
+  await expect(page.getByText("The Picture Detective")).toHaveCount(0);
+  await expect(page.getByText("The Pattern Parade")).toHaveCount(0);
+  await expect(page.getByText("Everyday Materials Detective")).toHaveCount(0);
+});
