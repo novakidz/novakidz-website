@@ -477,3 +477,11 @@ test("unreviewed Stage 8B library drafts are not exposed as child-facing activit
   await expect(page.getByText("The Pattern Parade")).toHaveCount(0);
   await expect(page.getByText("Everyday Materials Detective")).toHaveCount(0);
 });
+
+
+test("small accent eyebrow text uses a contrast-safe foreground on the light surface", async ({ page }) => {
+  await page.goto("/en/play");
+  const eyebrow = page.locator(".activity-heading .eyebrow");
+  await expect(eyebrow).toBeVisible();
+  await expect(eyebrow).toHaveCSS("color", "rgb(40, 120, 111)");
+});
