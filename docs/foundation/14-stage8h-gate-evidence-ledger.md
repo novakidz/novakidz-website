@@ -51,7 +51,7 @@ Evidence links:
 | Gate | Current status | What is still required |
 |---|---|---|
 | Product owner review | Partially recorded | Owner previously reported the overall experience and mobile use as positive; record exact device/browser/version and complete owner desktop review if still required |
-| Early-years educator | **Pending** | Verify reviewer credentials and ages 2–5 experience; obtain independent activity-by-activity decisions; revise and retest |
+| Early-years educator | **Pending — preliminary verbal OK reported; written review pending after product completion** | Obtain written activity-by-activity decisions tied to the completed content version; verify reviewer credentials and ages 2–5 experience; revise and retest |
 | Accessibility | **Pending** | Formal review by a competent accessibility reviewer using assistive technologies and representative devices |
 | Safeguarding | **Pending** | Independent review of physical safety, emotional safety, adult supervision, parent age selection and privacy boundaries |
 | English source content | Draft / needs review | Approve source copy and age-appropriate instructions before translation sign-off |
@@ -333,3 +333,12 @@ A gate can be marked **closed** only when:
 Only after the applicable gates are closed should the project owner request a formal merge-readiness assessment. That assessment must verify the final PR diff, all evidence records, unresolved issues, preview version, rollback plan and production separation.
 
 **Current decision: NOT READY FOR MERGE OR PUBLICATION.** PR #14 remains draft/unmerged. Stage 9 remains blocked. Preview 8 remains review-only. No human gate is marked passed by this document.
+
+
+## Owner-reported educator feedback — 7 December 2026
+
+The project owner reports that one educator has reviewed the app informally and verbally said **“OK”**. The educator is expected to provide the written review once the app is complete, before the project proceeds to the next approval decision.
+
+This is recorded as encouraging preliminary feedback, not formal gate closure. The written review, reviewer qualifications, exact content version, activity-by-activity rationale, review date and explicit decision have not yet been recorded in this repository.
+
+**Required follow-through:** when the app is ready, request the promised written review against the exact deployed content version. Attach or transcribe the educator's activity-specific findings and decision into the review record. Until then, keep all five activities in draft/review status; do not claim educator approval, publication approval or merge readiness.
