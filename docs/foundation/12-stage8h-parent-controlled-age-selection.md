@@ -196,3 +196,29 @@ The owner feedback is useful product-review evidence, but it must not be represe
 5. Reconcile all findings, fix blockers/major issues, retest and then prepare a merge-readiness assessment.
 
 **Current decision:** Owner's initial product and mobile review is recorded as positive. Indonesian and Arabic are recorded as owner-reported OK. Educator and desktop reviews remain pending; formal accessibility and safeguarding reviews remain open. PR #14 remains draft/unmerged and production remains untouched.
+
+
+## Desktop browser smoke review — 7 December 2026
+
+An assistant-operated desktop browser smoke review was completed against the isolated Preview 8 URL.
+
+**Environment**
+- Browser: Chromium / Chrome for Testing 159.0.8154.6
+- Viewport: desktop window, 1280 × 800 display
+- Preview URL: https://preview-8.novakidz55.workers.dev
+- Preview version intended for this review: `33ffe900-0cc7-4711-92f6-2ed2f841e772`
+- Review scope: visible layout and basic pointer interaction; not a formal cross-browser or accessibility audit.
+
+**Observed checks**
+- Overview page loaded and navigation to Play / Learning Room worked.
+- Learning Room content remained within the page container at the tested desktop size.
+- Grown-up settings expanded and collapsed; the age selector was visible and usable.
+- Ages 6–8 displayed the unavailable-content notice rather than the 2–5 activities.
+- Returning to ages 4–5 showed the learning tiles and five activity choices.
+- Count the Fruit displayed the age-4–5 prompt (“Find the group with 4 apples.”), with the 2/3/4/5 options visible.
+- Selecting the four-apple option produced the supportive “Lovely exploring!” response.
+- No obvious clipped controls, broken layout or horizontal overflow was observed in the screens inspected.
+
+**Result:** Desktop browser smoke review passed for the inspected flows at 1280 × 800. This is not the owner's own PC review, does not cover other desktop browsers or viewport sizes, and does not establish keyboard/screen-reader accessibility or WCAG conformance. Owner PC review remains pending if cross-device confirmation is desired. Formal accessibility, educator and safeguarding reviews remain open.
+
+No application code was changed and no deployment was performed for this review.
