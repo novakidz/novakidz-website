@@ -1,0 +1,335 @@
+# Stage 8H — Human Review Gate Evidence Ledger
+
+**Status:** Active control document — review preparation and evidence tracking only  
+**Branch:** `stage8/educational-content-foundation`  
+**PR:** #14 — draft, open, unmerged  
+**Last verified branch head:** `743645a8ceac17408470979b408015192cad1879`  
+**Preview:** Preview 8 isolated environment  
+**Production:** No production release or deployment authorised
+
+## 1. Purpose and release rule
+
+This ledger is the single working register for the remaining Stage 8H human-review and release gates. It makes the distinction between automated verification, owner feedback and independent professional review explicit.
+
+**Stage 8H is not complete until all applicable gates have named reviewers, evidence tied to exact content and preview versions, documented decisions, remediation and retest records, and owner sign-off.** A green CI run, a successful preview deployment, a positive informal comment or an empty issue list does not close a human-review gate.
+
+Until the required gates close:
+- Keep PR #14 draft, open and unmerged.
+- Keep Preview 8 isolated; do not deploy production.
+- Do not begin Stage 9 implementation.
+- Do not publish or describe any of the five activities as educator-approved.
+- Do not introduce new activities, child accounts/profiles, child-data collection, engagement features or unrelated prototypes.
+- Keep child testing and collection of child/family information out of this review process.
+
+## 2. Verified engineering baseline
+
+The following is the latest engineering state verified when this ledger was prepared:
+
+| Item | Verified state |
+|---|---|
+| Repository | `novakidz/novakidz-website` |
+| Branch | `stage8/educational-content-foundation` |
+| Branch head | `743645a8ceac17408470979b408015192cad1879` |
+| PR #14 | Open, draft, unmerged |
+| Stage 8 workflow | Run #77 succeeded on the branch head |
+| Isolated vinext PR validation | Run #122 succeeded on the branch head |
+| Worker build | Passed |
+| Automated browser tests | Passed |
+| Preview 8 isolated deployment step | Passed in Stage 8 workflow |
+| Production deployment | Not performed |
+
+Evidence links:
+- PR #14: https://github.com/novakidz/novakidz-website/pull/14
+- Stage 8 workflow #77: https://github.com/novakidz/novakidz-website/actions/runs/47709430015
+- PR validation #122: https://github.com/novakidz/novakidz-website/actions/runs/47709435690
+- Branch head commit: https://github.com/novakidz/novakidz-website/commit/743645a8ceac17408470979b408015192cad1879
+
+**Important:** The successful workflow confirms the automated build/test path and the isolated deployment step. It does not, by itself, prove the currently served Preview 8 content/version, Cloudflare access policy, reviewer access restrictions or any human-review outcome. Before inviting an external reviewer, record the exact live Worker version, confirm the preview URL and confirm that access is appropriate for a private review. Do not share credentials or real child information.
+
+## 3. Current gate status
+
+| Gate | Current status | What is still required |
+|---|---|---|
+| Product owner review | Partially recorded | Owner previously reported the overall experience and mobile use as positive; record exact device/browser/version and complete owner desktop review if still required |
+| Early-years educator | **Pending** | Verify reviewer credentials and ages 2–5 experience; obtain independent activity-by-activity decisions; revise and retest |
+| Accessibility | **Pending** | Formal review by a competent accessibility reviewer using assistive technologies and representative devices |
+| Safeguarding | **Pending** | Independent review of physical safety, emotional safety, adult supervision, parent age selection and privacy boundaries |
+| English source content | Draft / needs review | Approve source copy and age-appropriate instructions before translation sign-off |
+| Indonesian localization | Owner-reported OK; independent review pending | Native/proficient reviewer records exact strings, context, corrections and approval |
+| Arabic localization and RTL | Owner-reported OK; independent review pending | Native/proficient reviewer records wording, child suitability, mixed-direction behaviour and RTL approval |
+| Media and usage rights | Pending per activity records | Verify licences/permissions and asset provenance for every included audio, image, illustration or video |
+| Owner merge approval | Not requested | Only after all required gates close and evidence is reviewed |
+
+The owner-reported Indonesian and Arabic checks are retained as useful product feedback. They are not represented as independent linguistic approval. The desktop smoke check recorded elsewhere is not a formal accessibility audit or a substitute for the owner's own PC review.
+
+## 4. Activity-level disposition
+
+All five activities remain draft content. No automatic approval is implied.
+
+| Activity | Age band | Current disposition | Minimum exit condition |
+|---|---|---|---|
+| The Little Sound Hunt | 2–3 | Revise | Decide whether this is a story or listening/matching activity; clarify toddler-level instructions; complete audio provenance, user-controlled playback and meaningful non-audio participation/accessibility design |
+| Count the Fruit | 3–4 | Revise | Define number sets and progression; demonstrate one-to-one correspondence; clarify response alternatives; use digital fruit by default and remove unsafe real-food assumptions |
+| Imagine a Garden | 4–5 | Revise | Remove any correct/incorrect feedback; reduce cognitive load; support non-verbal and optional participation; define digital/offline tools and confirm artwork is not collected or shared |
+| From Seed to Plant | 4–5 | **HOLD — redesign and safety review** | Prefer a still-image sequence; remove loose-seed handling from child instructions; have an educator verify science; document physical-safety review before any testing or pilot |
+| A Kindness Moment | 3–5 | Revise | Accept multiple feelings and responses; remove judgemental feedback; avoid forced disclosure or responsibility for fixing others' emotions; provide trusted-adult support |
+
+No activity may move from draft to approved/published based solely on this ledger or automated tests.
+
+## 5. Gate A — Independent early-years educator
+
+### Reviewer eligibility
+
+Record and verify:
+- Full name and preferred professional contact.
+- Recognised qualification in Early Childhood Education, Early Childhood Development, preschool teaching or a closely related field.
+- Relevant practical experience with children aged 2–5.
+- Current role/institution, if disclosed and relevant.
+- Conflict-of-interest declaration.
+- Agreed scope, fee (if any), review date and deliverables.
+
+Do not call a reviewer qualified until the qualification and relevant experience have been checked.
+
+### Required review scope
+
+The educator must assess each of the five activities independently, including:
+- Proposed age band and developmental appropriateness across the full band.
+- Learning intent and alignment with the linked objective.
+- Clarity, length, vocabulary and suitability of child-facing instructions.
+- Cognitive load, interaction, play value and progression.
+- Response alternatives, child agency and inclusive participation.
+- Feedback tone and whether any answer is implicitly judged.
+- Physical/offline extensions and adult-supervision assumptions.
+- Whether the activity should be revised, held, withdrawn or considered suitable for further review.
+
+### Required educator evidence record
+
+Complete one record per activity:
+
+| Field | Required entry |
+|---|---|
+| Reviewer name | |
+| Verified qualification and institution | |
+| Relevant experience with ages 2–5 | |
+| Conflict-of-interest declaration | |
+| Activity title and ID | |
+| Exact content/version or commit reviewed | |
+| Age band assessed | |
+| Exact Preview 8 Worker version and review date | |
+| Developmental suitability and rationale | |
+| Objective alignment and rationale | |
+| Instruction clarity and cognitive load | |
+| Play/interaction quality | |
+| Child agency and response alternatives | |
+| Feedback and emotional-safety observations | |
+| Physical/offline safety observations | |
+| Findings with severity and reproduction/context | |
+| Overall decision: revise / suitable for further review / not suitable | |
+| Required changes and conditions | |
+| Reviewer signature or written confirmation | |
+
+### Retest
+
+After changes, the same educator should review the revised content/version or explicitly identify what can be accepted from evidence. Record the new version, date, findings closed, remaining findings and final decision. An initial review does not automatically approve a later version.
+
+## 6. Gate B — Formal accessibility review
+
+The review must be conducted by a person with demonstrable accessibility testing experience. Automated Playwright checks are supporting evidence only.
+
+### Required test scope
+
+- Keyboard-only navigation, logical focus order, visible focus and no keyboard traps.
+- Screen-reader names, roles, states, group labels and live announcements.
+- Touch target dimensions and spacing on representative mobile devices.
+- Zoom/reflow, text resizing, contrast and readable typography.
+- Motor alternatives to drag, precision drawing or rapid interactions.
+- Non-audio participation, captions/transcripts and controllable audio where audio exists.
+- Reduced motion and avoidance of unexpected movement or sound.
+- Language attributes, Arabic RTL layout, mixed-direction text and reading order.
+- Parent-facing age selection and unavailable-age messaging.
+- WCAG 2.2 AA review, with criteria assessed and any exceptions explained.
+
+### Required accessibility evidence
+
+| Field | Required entry |
+|---|---|
+| Reviewer and accessibility qualifications | |
+| Standard/version and scope | |
+| Preview URL, Worker version and content commit | |
+| Date and tested locale(s) | |
+| Device, OS, browser and viewport | |
+| Assistive technology and version | |
+| Keyboard-only result | |
+| Screen-reader result | |
+| Zoom/reflow and contrast result | |
+| Touch/motor alternatives result | |
+| Audio/caption/non-audio result | |
+| Arabic RTL result | |
+| Findings and WCAG success-criterion references | |
+| Overall conclusion and limitations | |
+| Reviewer confirmation | |
+
+Every blocker and major finding must be corrected and retested. Do not claim WCAG conformance unless the reviewer has assessed and documented the applicable scope.
+
+## 7. Gate C — Safeguarding and content safety review
+
+The safeguarding reviewer must have relevant child-safety, early-years safeguarding or child-protection expertise. Keep this review independent of the educator review unless the reviewer is explicitly qualified and engaged for both scopes.
+
+### Required test scope
+
+**Physical safety**
+- No child-facing instruction to handle loose seeds or other small choking-risk objects.
+- No unsafe food handling, tasting or eating assumptions in Count the Fruit.
+- Clear adult preparation/supervision boundaries for any offline extension.
+- No unreviewed physical materials, tools or activities introduced implicitly.
+
+**Emotional and developmental safety**
+- No shame, penalty, coercion or forced repetition.
+- No correct/incorrect judgement for open-ended creative or social-emotional responses.
+- No forced personal disclosure.
+- No expectation that a child must fix another person's emotions or intervene without adult support.
+- Clear permission to pause, decline or stop.
+
+**Parent control, privacy and trust**
+- Age selection is a parent-facing preference, not identity verification, age assurance or proof of consent.
+- No child profile, account, behavioural tracking, voice, face, video, artwork upload, free-form child data or progress collection is introduced.
+- No misleading safety, privacy or developmental claims.
+- Review links and preview access are shared only with intended reviewers; no secrets or real child/family data are used.
+
+### Required safeguarding evidence
+
+| Field | Required entry |
+|---|---|
+| Reviewer and relevant qualification/role | |
+| Scope and safeguarding standard/policy used | |
+| Preview URL, Worker version and content commit | |
+| Date and locales reviewed | |
+| Activity-by-activity physical safety findings | |
+| Activity-by-activity emotional safety findings | |
+| Parent age-selection and supervision findings | |
+| Privacy/data-boundary findings | |
+| Severity, mitigations and required changes | |
+| Retest evidence and residual risks | |
+| Overall decision: approve for continued controlled review / revise / reject | |
+| Reviewer confirmation | |
+
+Any unresolved risk of harm is a blocker. A reviewer must explicitly state the scope and limitations of their conclusion.
+
+## 8. Gate D — Localization and language quality
+
+Localization is a separate approval for each locale, not a single combined pass.
+
+### English source
+- Approve the source wording, age-appropriate vocabulary, instructions, feedback and parent-facing explanations.
+- Lock a source-copy version before final translation review.
+
+### Indonesian
+- Independent reviewer records fluency/qualification or native-level competence.
+- Check natural child-facing language, age-appropriate vocabulary, clarity for parents, counting language and supportive feedback.
+- Review actual interface context, not a spreadsheet of strings alone.
+
+### Arabic and RTL
+- Independent reviewer records fluency/qualification or native-level competence.
+- Check grammar, child suitability, vocabulary, counting expressions, punctuation, numerals and mixed-direction content.
+- Check visual RTL order, alignment, control order, screen-reader reading order and mixed Latin/Arabic labels in the actual interface.
+
+### Required language evidence (repeat for each locale)
+
+| Field | Required entry |
+|---|---|
+| Locale | en / id / ar |
+| Reviewer and language qualifications | |
+| Source-copy version | |
+| Translation/string version or commit | |
+| Preview Worker version and review date | |
+| Screens and activity IDs reviewed | |
+| Corrections and rationale | |
+| Child-facing clarity and age suitability | |
+| Parent-facing clarity | |
+| Arabic RTL and mixed-direction result (if ar) | |
+| Retest result | |
+| Explicit decision: approved / revise / not approved | |
+| Reviewer confirmation | |
+
+No locale is publication-ready until its own review record is complete.
+
+## 9. Gate E — Media and third-party rights
+
+For every image, illustration, sound, narration, font or video that appears in an activity, record:
+- Asset identifier and exact location/use.
+- Creator, source and provenance.
+- Licence/permission and any attribution requirements.
+- Whether commercial use, modification and distribution are allowed.
+- Expiry, territory or other restrictions if applicable.
+- Reviewer/owner who checked the rights and date.
+
+Unknown, placeholder or rights-pending assets must not be published. For From Seed to Plant, do not source or embed a video while the activity remains on hold.
+
+## 10. Finding and retest template
+
+Use one record for each distinct finding.
+
+| Field | Entry |
+|---|---|
+| Finding ID | |
+| Gate | Educator / accessibility / safeguarding / English / Indonesian / Arabic-RTL / media rights / owner |
+| Activity, age band and screen | |
+| Exact content commit and Preview Worker version | |
+| Severity | Blocker / major / minor / suggestion |
+| Observed behaviour or content | |
+| Expected behaviour or standard | |
+| Reproduction/context | |
+| Evidence reference (no child personal data) | |
+| Required correction | |
+| Owner and target date | |
+| Disposition | Open / fixed / accepted with rationale / not reproducible |
+| Fix commit/version | |
+| Retest reviewer and date | |
+| Retest outcome | Pass / fail / further work |
+| Residual risk and rationale | |
+
+A finding is not closed merely because code was changed. The relevant reviewer must confirm the retest when the finding concerns their gate.
+
+## 11. Review-session operational checklist
+
+Before sending Preview 8 to any external reviewer:
+- [ ] Verify the exact Preview 8 URL is serving the intended Stage 8 branch build.
+- [ ] Record the deployed Worker version and application commit.
+- [ ] Confirm the environment is isolated from production data, domains, services and secrets.
+- [ ] Confirm access is limited to intended reviewers and does not expose administrative credentials.
+- [ ] Confirm no real child/family information is requested or necessary.
+- [ ] Provide the reviewer with scope, limitations, expected deliverables and a safe reporting channel.
+- [ ] Freeze the reviewed content version during the session; if it changes, record the new version and restart/reconcile review.
+- [ ] Keep a copy of each reviewer decision and findings register.
+
+**Infrastructure note:** A previous deployment attempt was reported to have encountered Vercel collaborator/team permission friction. The current Stage 8 evidence is a successful isolated Cloudflare Preview 8 workflow, not proof that Vercel team permissions have been resolved. Do not alter Vercel membership, production settings or deployment permissions as part of this gate work unless a separate authorised need is established.
+
+## 12. Gate closure and final owner decision
+
+A gate can be marked **closed** only when:
+1. The reviewer identity and relevant competence are recorded.
+2. The exact content commit and preview version reviewed are recorded.
+3. The scope and limitations are clear.
+4. Findings have severity, disposition and retest evidence.
+5. Required corrections are complete and verified by the relevant reviewer.
+6. The reviewer has provided an explicit written conclusion.
+
+### Final closure table
+
+| Gate | Status | Reviewer | Evidence reference | Decision/date |
+|---|---|---|---|---|
+| Owner device/product review | In progress / partial | | | |
+| Early-years educator | Pending | | | |
+| Accessibility | Pending | | | |
+| Safeguarding | Pending | | | |
+| English source copy | Pending | | | |
+| Indonesian localization | Pending independent review | | | |
+| Arabic localization and RTL | Pending independent review | | | |
+| Media/third-party rights | Pending | | | |
+| Owner merge approval | Not requested | | | |
+
+### Release decision
+
+Only after the applicable gates are closed should the project owner request a formal merge-readiness assessment. That assessment must verify the final PR diff, all evidence records, unresolved issues, preview version, rollback plan and production separation.
+
+**Current decision: NOT READY FOR MERGE OR PUBLICATION.** PR #14 remains draft/unmerged. Stage 9 remains blocked. Preview 8 remains review-only. No human gate is marked passed by this document.
