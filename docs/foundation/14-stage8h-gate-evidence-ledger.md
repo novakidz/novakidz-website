@@ -342,3 +342,18 @@ The project owner reports that one educator has reviewed the app informally and 
 This is recorded as encouraging preliminary feedback, not formal gate closure. The written review, reviewer qualifications, exact content version, activity-by-activity rationale, review date and explicit decision have not yet been recorded in this repository.
 
 **Required follow-through:** when the app is ready, request the promised written review against the exact deployed content version. Attach or transcribe the educator's activity-specific findings and decision into the review record. Until then, keep all five activities in draft/review status; do not claim educator approval, publication approval or merge readiness.
+
+
+## 9. Version 2 engineering checkpoint — 7 December 2026
+
+- Latest application-code baseline at checkpoint: `d68e38e6c40f3dccdc24b13340476b6f503222e9`.
+- PR #14 remains open, draft and unmerged.
+- Stage 8 workflow run #88: `https://github.com/novakidz/novakidz-website/actions/runs/47710777505`.
+- Isolated POC validation run #135: `https://github.com/novakidz/novakidz-website/actions/runs/47710783469`.
+- In the latest check, both workflows had completed the production Worker build and Chromium installation; the local Worker/browser-test step was still in progress. No test pass, preview deployment or current Worker version is claimed by this entry.
+- The new activity experience maps age bands as follows: 2–3 Little Sound Hunt; 3–4 Count the Fruit and A Kindness Moment; 4–5 Imagine a Garden, From Seed to Plant and A Kindness Moment. Ages 6–8 and 9–12 have no activities in this prototype.
+- Guided-activity UI copy is present in English, Indonesian and Arabic, with Arabic RTL support. Independent language review remains open.
+- The five activity-library records remain drafts. No activity is approved or published by this implementation.
+- Owner-reported verbal educator “OK” remains preliminary only. Written, activity-by-activity review is expected after the product is ready and must be tied to the reviewed commit and Preview 8 Worker version.
+
+This checkpoint supersedes the older branch-head and CI claims in earlier sections where they conflict. Production remains untouched. Do not merge PR #14 or start Stage 9 until the applicable release gates are explicitly closed.
