@@ -10,6 +10,7 @@ type Feeling = "sad" | "surprised" | "frustrated" | "unsure";
 
 const copy = {
   en: {
+    eyebrow: "LEARN BY DOING",
     heading: "Little discoveries",
     intro: "Explore together. There are no scores, no rush and no need to finish.",
     choose: "Choose an activity",
@@ -98,6 +99,7 @@ const copy = {
     }
   },
   id: {
+    eyebrow: "BELAJAR SAMBIL BERMAIN",
     heading: "Penemuan kecil",
     intro: "Jelajahi bersama. Tidak ada nilai, tidak perlu terburu-buru, dan tidak harus selesai.",
     choose: "Pilih aktivitas",
@@ -186,6 +188,7 @@ const copy = {
     }
   },
   ar: {
+    eyebrow: "تعلّم من خلال اللعب",
     heading: "اكتشافات صغيرة",
     intro: "استكشفوا معاً. لا توجد درجات ولا داعي للعجلة أو لإكمال النشاط.",
     choose: "اختر نشاطاً",
@@ -340,7 +343,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     <section className="activity-explorer" aria-labelledby="activity-explorer-title" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className="activity-heading">
         <div>
-          <p className="eyebrow">LEARN BY DOING</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 id="activity-explorer-title">{t.heading}</h2>
           <p>{t.intro}</p>
           <p className="age-guidance">{t.ageGuidance[ageBand]}</p>
