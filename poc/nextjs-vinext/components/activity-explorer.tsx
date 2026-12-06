@@ -424,7 +424,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                 </button>
               ))}
             </div>
-            <div className="garden-preview" aria-live="polite">
+            <div className="garden-preview" role="status" aria-live="polite">
               <p>{t.garden.selected}</p>
               {garden.length > 0 ? (
                 <ul>{garden.map((item) => <li key={item}>{t.garden[item]}</li>)}</ul>
