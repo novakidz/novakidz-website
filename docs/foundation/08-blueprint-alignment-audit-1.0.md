@@ -141,3 +141,14 @@ No original five activity records were changed. No production code, database, ac
 Keep the five new activities library-only drafts. Keep PR #14 in draft and unmerged until review evidence and automated checks are inspected. Preview deployments are for controlled review only. Do not promote to production.
 
 The next best action is to inspect the CI result for the latest audit changes, then continue specialist content review and complete the remaining blueprint decisions. This audit should be updated as evidence is produced; it is not a substitute for the formal owner approval of Foundation Blueprint 1.0.
+
+
+## Version 2 MVP checkpoint — 7 December 2026
+
+The Stage 8H branch now contains a version 2 implementation of the five guided activities and age-band filtering, learning-language switching for English/Indonesian/Arabic, Arabic RTL handling, and additional browser regression coverage. The exact implementation baseline is `d68e38e6c40f3dccdc24b13340476b6f503222e9`.
+
+This remains an isolated proof-of-concept, not a complete production platform. The public static site and the new app are still separate. No production integration, parent authentication, family/child profiles, persistent progress, database/RLS, payments or secure administration has been implemented. Those capabilities are excluded from the launch-first MVP unless a later, explicit release scope requires them.
+
+At the time of this checkpoint, the two latest GitHub workflows had built the Worker bundle successfully but their browser-test step was still running. No current preview deployment or final test result is asserted here. The five activities remain drafts, and the educator, accessibility, safeguarding, independent localization, rights and owner release gates remain open.
+
+**MVP direction:** prioritise a controlled, no-child-account/no-child-data learning beta using the existing public website as the public-facing surface, only after the isolated app is verified and the essential review gates are satisfied. This does not authorise a production cutover or public exposure of the preview.
