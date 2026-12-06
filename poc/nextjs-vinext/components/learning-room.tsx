@@ -197,7 +197,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
               </button>
             ))}
           </div>
-          <ActivityExplorer locale={locale} ageBand={ageBand} />
+          <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
         </>
       ) : (
         <div className="age-unavailable" role="status">
