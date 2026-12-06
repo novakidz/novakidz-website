@@ -212,8 +212,8 @@ test("platform overview clearly distinguishes interactive and informational prev
 test("kindness activity gives supportive guidance without shaming and reset wording is accurate",async({page})=>{
   await page.goto("/en/play");
   await page.getByRole("button",{name:"A kindness moment"}).click();
-  await page.getByRole("button",{name:"Laugh at them"}).click();
-  await expect(page.getByRole("status")).toContainText("You could help pick them up");
+  await page.getByRole("button",{name:"Ask what they need"}).click();
+  await expect(page.getByRole("status")).toContainText("Asking what your friend needs");
   await page.getByRole("button",{name:"Start this activity again"}).click();
   await expect(page.getByRole("status")).toHaveCount(0);
   await page.getByRole("button",{name:"Help pick them up"}).click();
@@ -222,12 +222,12 @@ test("kindness activity gives supportive guidance without shaming and reset word
 test("kindness guidance is translated in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
   await page.getByRole("button",{name:"لحظة لطف"}).click();
-  await page.getByRole("button",{name:"اضحك عليه"}).click();
-  await expect(page.getByRole("status")).toContainText("يمكنك مساعدته");
+  await page.getByRole("button",{name:"اسأله عمّا يحتاج إليه"}).click();
+  await expect(page.getByRole("status")).toContainText("سؤاله عمّا يحتاج إليه");
   await page.goto("/id/play");
   await page.getByRole("button",{name:"Saatnya berbuat baik"}).click();
-  await page.getByRole("button",{name:"Menertawakannya"}).click();
-  await expect(page.getByRole("status")).toContainText("Kamu bisa membantu");
+  await page.getByRole("button",{name:"Tanyakan apa yang dibutuhkan"}).click();
+  await expect(page.getByRole("status")).toContainText("Menanyakan kebutuhan teman");
 });
 
 test("Arabic number cards use Arabic-Indic numerals and localised accessible labels",async({page})=>{
@@ -265,9 +265,9 @@ test("Arabic learning topic tabs follow RTL arrow direction",async({page})=>{
 
 
 for (const localeCase of [
-  { locale: "en", count: "Count the fruit", correct: "That’s right!", hint: "Let’s count the apples together, one by one." },
-  { locale: "id", count: "Hitung buah", correct: "Benar sekali!", hint: "Ayo hitung apel bersama, satu per satu." },
-  { locale: "ar", count: "عدّ الفاكهة", correct: "إجابة صحيحة!", hint: "لنعدّ التفاحات معاً، واحدة تلو الأخرى." },
+  { locale: "en", count: "Count the fruit", correct: "Lovely exploring!", hint: "Let's count the apples together, one by one." },
+  { locale: "id", count: "Hitung buah", correct: "Asyik sekali menjelajah!", hint: "Ayo hitung apel bersama, satu per satu." },
+  { locale: "ar", count: "عدّ الفاكهة", correct: "أحسنت الاستكشاف!", hint: "لنعدّ التفاحات معاً، واحدة تلو الأخرى." },
 ] as const) {
   test(`counting activity gives supportive feedback in ${localeCase.locale}`, async ({ page }) => {
     await page.goto(`/${localeCase.locale}/play`);
