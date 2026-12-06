@@ -64,8 +64,10 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   const [garden, setGarden] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
   const activityOptions: Activity[] = ageBand === "2-3"
-    ? ["sound", "count", "garden", "video"]
-    : ["sound", "count", "garden", "video", "kindness"];
+    ? ["sound", "count", "garden"]
+    : ageBand === "3-4"
+      ? ["sound", "count", "garden", "video"]
+      : ["sound", "count", "garden", "video", "kindness"];
   const visibleActivity = activityOptions.includes(activity) ? activity : "sound";
   function chooseActivity(next: Activity) { setActivity(next); setAnswer(null); setGarden([]); setFinished(false); }
   function respond(value: string) { setAnswer(value); setFinished(true); }
