@@ -56,6 +56,7 @@ const copy = {
       empty: "Your garden can be anything you imagine.",
       selected: "In your garden",
       invitation: "Would you like to add another idea or finish here?",
+      offline: "You can also draw or imagine your garden on paper with a grown-up.",
       privacy: "Your choices stay in this activity and are not saved, uploaded or shared."
     },
     seed: {
@@ -74,7 +75,7 @@ const copy = {
       note: "This is a still-picture activity, not a video. Watching or pointing shows noticing; it does not prove that a child understands why a plant grows."
     },
     kindness: {
-      scenario: "Some blocks have fallen over while a friend was building.",
+      scenario: "Talk together with a grown-up: some blocks have fallen over while a friend was building.",
       feelingsPrompt: "How might the friend feel? There can be more than one answer.",
       feelings: {
         sad: "Sad",
@@ -145,6 +146,7 @@ const copy = {
       empty: "Tamanmu boleh menjadi apa saja yang kamu bayangkan.",
       selected: "Di tamanmu",
       invitation: "Mau menambahkan ide lain atau selesai sampai di sini?",
+      offline: "Kamu juga bisa menggambar atau membayangkan tamanmu di kertas bersama orang dewasa.",
       privacy: "Pilihanmu hanya ada di aktivitas ini dan tidak disimpan, diunggah, atau dibagikan."
     },
     seed: {
@@ -163,7 +165,7 @@ const copy = {
       note: "Ini aktivitas gambar diam, bukan video. Melihat atau menunjuk menunjukkan pengamatan, bukan bukti bahwa anak memahami penyebab tanaman tumbuh."
     },
     kindness: {
-      scenario: "Beberapa balok jatuh saat seorang teman sedang bermain.",
+      scenario: "Bicarakan bersama orang dewasa: beberapa balok jatuh saat seorang teman sedang bermain.",
       feelingsPrompt: "Bagaimana mungkin perasaan teman itu? Bisa ada lebih dari satu jawaban.",
       feelings: {
         sad: "Sedih",
@@ -234,6 +236,7 @@ const copy = {
       empty: "يمكن أن تكون حديقتك كما تتخيّلها.",
       selected: "في حديقتك",
       invitation: "هل ترغب في إضافة فكرة أخرى أم التوقف هنا؟",
+      offline: "يمكنك أيضاً رسم حديقتك أو تخيّلها على الورق مع شخص بالغ.",
       privacy: "تبقى اختياراتك داخل هذا النشاط ولا تُحفظ أو تُرفع أو تُشارك."
     },
     seed: {
@@ -252,7 +255,7 @@ const copy = {
       note: "هذا نشاط بالصور الثابتة وليس فيديو. النظر أو الإشارة يدل على الملاحظة، ولا يثبت أن الطفل يفهم سبب نمو النبتة."
     },
     kindness: {
-      scenario: "سقطت بعض المكعبات بينما كان صديق يبني بها.",
+      scenario: "تحدّثوا مع شخص بالغ: سقطت بعض المكعبات بينما كان صديق يبني بها.",
       feelingsPrompt: "كيف قد يشعر الصديق؟ قد تكون هناك إجابات متعددة.",
       feelings: {
         sad: "حزين",
@@ -368,8 +371,8 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
             <h3>{t.activities.sound}</h3>
             <p>{t.sound.prompt}</p>
             <div className="activity-choices" role="group" aria-label={t.sound.prompt}>
-              <button type="button" onClick={() => setSoundAnswer("bird")} aria-pressed={soundAnswer === "bird"}>🐦 {t.sound.bird}</button>
-              <button type="button" onClick={() => setSoundAnswer("cat")} aria-pressed={soundAnswer === "cat"}>🐱 {t.sound.cat}</button>
+              <button type="button" onClick={() => setSoundAnswer("bird")} aria-pressed={soundAnswer === "bird"}><span aria-hidden="true">🐦</span> {t.sound.bird}</button>
+              <button type="button" onClick={() => setSoundAnswer("cat")} aria-pressed={soundAnswer === "cat"}><span aria-hidden="true">🐱</span> {t.sound.cat}</button>
             </div>
             {soundAnswer && <p role="status">{soundAnswer === "bird" ? t.sound.match : t.sound.retry}</p>}
             <p>{t.sound.nonAudio}</p>
@@ -423,7 +426,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
             <div className="activity-choices" role="group" aria-label={t.garden.prompt}>
               {gardenOptions.map((item, index) => (
                 <button key={item} type="button" aria-pressed={garden.includes(item)} onClick={() => toggleGarden(item)}>
-                  {["🌼", "🌳", "☀️", "🦋"][index]} {t.garden[item]}
+                  <span aria-hidden="true">{["🌼", "🌳", "☀️", "🦋"][index]}</span> {t.garden[item]}
                 </button>
               ))}
             </div>
@@ -434,6 +437,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
               ) : <p>{t.garden.empty}</p>}
             </div>
             <p>{t.garden.invitation}</p>
+            <p>{t.garden.offline}</p>
             <p className="activity-note">{t.garden.privacy}</p>
           </>
         )}
