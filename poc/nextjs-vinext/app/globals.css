@@ -246,3 +246,41 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
   .environment-card-footer { align-items:flex-start; flex-direction:column; }
 }
 
+
+
+/* Stage 8H — parent-controlled age selection */
+.age-settings {
+  margin:18px 0 22px;
+  border:1px solid #dfe8df;
+  border-radius:16px;
+  background:#f7faf6;
+}
+.age-settings summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:54px;
+  padding:14px 18px;
+  color:var(--ink);
+  cursor:pointer;
+  font-weight:700;
+  list-style:none;
+}
+.age-settings summary::-webkit-details-marker { display:none; }
+.age-settings summary::after { content:"+"; color:#28786f; font-size:20px; line-height:1; }
+.age-settings[open] summary::after { content:"−"; }
+.age-settings summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:12px; }
+.age-settings summary strong { margin-inline-start:auto; color:#28786f; font-size:13px; }
+.age-settings-panel { display:grid; gap:10px; padding:0 18px 16px; }
+.age-settings-panel label { display:grid; gap:7px; color:var(--muted); font-size:13px; font-weight:700; }
+.age-settings-panel select { width:100%; min-height:48px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font:inherit; }
+.age-settings-panel p,.age-guidance { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+.age-guidance { margin-top:8px; }
+.age-unavailable { margin-top:18px; padding:clamp(22px,4vw,32px); border:1px solid #e5e9df; border-radius:18px; background:#fffdf9; }
+.age-unavailable h3 { margin:0 0 8px; font-size:21px; }
+.age-unavailable p { max-width:62ch; margin:0; color:var(--muted); line-height:1.65; }
+@media (max-width:560px) {
+  .age-settings summary { align-items:flex-start; flex-wrap:wrap; }
+  .age-settings summary strong { margin-inline-start:0; }
+}
