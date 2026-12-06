@@ -285,7 +285,7 @@ for (const localeCase of [
   test(`counting activity gives supportive feedback in ${localeCase.locale}`, async ({ page }) => {
     await page.goto(`/${localeCase.locale}/play`);
     await page.getByRole("button", { name: localeCase.count }).click();
-    await page.locator(".activity-choices button").nth(1).click();
+    await page.locator(".activity-choices button").nth(2).click();
     await expect(page.getByRole("status")).toHaveText(localeCase.correct);
     await page.locator(".activity-choices button").nth(0).click();
     await expect(page.getByRole("status")).toHaveText(localeCase.hint);
@@ -548,6 +548,33 @@ test("small numbered section labels use the contrast-safe accent foreground", as
   await expect(label).toHaveCSS("color", "rgb(40, 120, 111)");
 });
 
+
+test("counting challenge and correct answer progress with the selected age band",async({page})=>{
+  await page.goto("/en/play");
+  await page.locator(".age-settings summary").click();
+  const age=page.getByLabel("Child's age group");
+  for (const band of [{value:"2-3",prompt:"Find the group with 2 apples.",correct:1},{value:"3-4",prompt:"Find the group with 3 apples.",correct:2},{value:"4-5",prompt:"Find the group with 4 apples.",correct:2}] as const) {
+    await age.selectOption(band.value);
+    await page.getByRole("button",{name:"Count the fruit"}).click();
+    await expect(page.locator(".activity-stage p").first()).toHaveText(band.prompt);
+    await page.locator(".activity-choices button").nth(band.correct).click();
+    await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
+  }
+});
+
+test("changing age band resets the current activity and its previous answer",async({page})=>{
+  await page.goto("/en/play");
+  await page.locator(".age-settings summary").click();
+  const age=page.getByLabel("Child's age group");
+  await page.getByRole("button",{name:"A kindness moment"}).click();
+  await page.getByRole("button",{name:"Help pick them up"}).click();
+  await expect(page.getByRole("status")).toBeVisible();
+  await age.selectOption("2-3");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Picture match");
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await age.selectOption("4-5");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Picture match");
+});
 
 test("parent-controlled age selection adapts the early-years learning experience",async({page})=>{
   await page.goto("/en/play");
