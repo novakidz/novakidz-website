@@ -180,3 +180,17 @@ Until the educator gate and the separate accessibility, language, safeguarding, 
 Use application commit `d68e38e6c40f3dccdc24b13340476b6f503222e9` as the version 2 source baseline. The five activities and their revised interactions are described in the Version 2 implementation addendum in `08-first-five-activity-educational-review.md`. The current intended age bands are: Little Sound Hunt 2–3; Count the Fruit 3–4; Imagine a Garden 4–5; From Seed to Plant 4–5; A Kindness Moment 3–4 and 4–5.
 
 Before review begins, record the exact Preview 8 Worker version actually served to the reviewer. If the preview has moved beyond this commit, record both the deployed commit and Worker version; do not assume the branch head and live preview are identical. Review the live version, not screenshots or a previous deployment. All five activities remain drafts until activity-specific written decisions and retest evidence are recorded.
+
+
+## 15. Deployed review target — 7 December 2026
+
+The current review target is the isolated Preview 8 deployment below. Use this live target for any review and record the date/time and exact Worker version in each activity record:
+
+- URL: https://preview-8.novakidz55.workers.dev/en/platform
+- Application content baseline: `d68e38e6c40f3dccdc24b13340476b6f503222e9`.
+- Workflow/deployment configuration commit: `c20ef25abe6dfc2c559732ec8e7f22bf96c8b987`.
+- Cloudflare Worker version: `f78b925f-103c-4a42-b800-824b0033de92`.
+- Cloudflare deployment ID: `7b92209f-b3b5-4805-bfda-7e67d1044e39`.
+- Deployment time: 7 December 2026, 06:08:52 UTC.
+
+The application build and Preview 8 deployment succeeded. Automated browser tests were still in progress at the time this pack was updated. The deployment does not imply educator, accessibility, safeguarding or localization approval. Keep the five activities in draft status pending the required written activity-by-activity decisions and independent gate evidence.
