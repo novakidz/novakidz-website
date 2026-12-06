@@ -170,3 +170,20 @@ This update supersedes older branch-head and validation statements above where t
 - No real child/family data, live authentication, Supabase, production domain, production database or production deployment was introduced or changed.
 
 **Decision remains AMBER — technically validated in isolated Preview 8, not approved for production or merge.** Educator review of age suitability, native Indonesian and Arabic review, hands-on accessibility and device review, safeguarding review, owner approval of the exact PR diff and the proposed Foundation Blueprint 1.0 remain outstanding. Keep PR #14 draft and unmerged. No production cutover is authorised by this update.
+
+
+## Verified status update — Stage 8H age-band review correction
+
+This update supersedes earlier Stage 8H validation details above where they conflict.
+
+- PR #14 remains open, draft, unmerged and based on `main`.
+- Application-code commit validated: `f654c067d3b007dbaaf394799a17a147dfb61501`.
+- Stage 8 workflow run #71 (`47689213789`): successful.
+- Production Worker bundle build: successful.
+- Playwright Chromium suite: **68 passed**.
+- Preview 8 Worker version 23 (`31f31d44-6ad3-4de6-abdc-0b9f843e6586`) deployed at 100% traffic.
+- The supported age-band prototype now visibly progresses from three introductory activities (2–3), to four activities (3–4), to all five activities (4–5). Learning tile set sizes and counting choices also vary.
+- These are prototype distinctions only; educator review must establish whether they are developmentally appropriate.
+- Owner iPhone retest of the latest Preview 8 build remains pending. Native Indonesian and Arabic review, accessibility/assistive-technology testing, safeguarding review, production-boundary confirmation and explicit owner approval remain open.
+
+**Decision: AMBER — latest isolated application code is technically validated and deployed, but merge and production release are not approved.** Keep PR #14 draft and unmerged. No production website, domain, DNS, database or production deployment was changed.
