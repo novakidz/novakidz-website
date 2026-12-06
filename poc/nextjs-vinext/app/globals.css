@@ -5,7 +5,7 @@ body { background:var(--canvas); color:var(--ink); font-family:ui-rounded, "Aven
 a { color:#28786f; }
 a:focus-visible,button:focus-visible,select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:5px; }
 .shell { width:min(760px,calc(100% - 32px)); margin:0 auto; padding:64px 0; }
-.eyebrow { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.14em; }
+.eyebrow { color:#28786f; font-size:12px; font-weight:700; letter-spacing:.14em; }
 h1 { margin:12px 0; font-size:clamp(32px,7vw,48px); line-height:1.08; }
 .intro,.panel p { color:var(--muted); line-height:1.65; }
 .panel { margin-top:18px; padding:22px; border:1px solid var(--line); border-radius:22px; background:var(--surface); box-shadow:0 8px 24px #5a49300a; }
