@@ -117,7 +117,7 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .activity-stage { margin-top:18px; padding:clamp(18px,3vw,26px); border-radius:18px; background:#fffdf9; }
 .activity-stage h3 { margin-top:0; font-size:22px; }
 .activity-stage p { color:var(--muted); line-height:1.6; }
-.activity-choices button { display:flex; align-items:center; gap:8px; justify-content:center; }
+.activity-choices button { display:flex; align-items:center; gap:8px; justify-content:center; overflow-wrap:anywhere; }
 .activity-choices button span { font-size:25px; }
 .activity-reset { margin-top:12px; }
 .video-placeholder { display:flex; min-height:110px; align-items:center; justify-content:center; border:1px dashed var(--line); border-radius:16px; background:#f6eee3; font-size:32px; }
