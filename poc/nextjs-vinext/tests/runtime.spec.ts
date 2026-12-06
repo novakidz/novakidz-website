@@ -325,3 +325,43 @@ for (const locale of ["en", "id", "ar"] as const) {
     await expect(page.locator("#learning-tiles button").first()).toBeVisible();
   });
 }
+
+
+for (const locale of ["en", "id", "ar"] as const) {
+  test(`activity choices remain within the 320px viewport with usable touch targets in ${locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto(`/${locale}/play`);
+    const activityNames = {
+      en: ["Picture match", "Count the fruit", "Imagine a garden", "From seed to plant", "A kindness moment"],
+      id: ["Cocokkan gambar", "Hitung buah", "Bayangkan taman", "Dari biji menjadi tanaman", "Saatnya berbuat baik"],
+      ar: ["مطابقة الصور", "عدّ الفاكهة", "تخيّل حديقة", "من بذرة إلى نبتة", "لحظة لطف"],
+    }[locale];
+    for (const name of activityNames) {
+      await page.getByRole("button", { name }).click();
+      const measurements = await page.evaluate(() => {
+        const stage = document.querySelector(".activity-stage");
+        const choices = document.querySelector(".activity-choices");
+        if (!stage || !choices) return null;
+        const rect = (element: Element) => {
+          const box = element.getBoundingClientRect();
+          return { left: box.left, right: box.right, width: box.width, scrollWidth: (element as HTMLElement).scrollWidth, clientWidth: (element as HTMLElement).clientWidth };
+        };
+        const buttons = [...choices.querySelectorAll("button")].map(button => {
+          const box = button.getBoundingClientRect();
+          return { left: box.left, right: box.right, height: box.height };
+        });
+        return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, stage: rect(stage), choices: rect(choices), buttons };
+      });
+      expect(measurements).not.toBeNull();
+      expect(measurements!.document).toBeLessThanOrEqual(measurements!.viewport);
+      expect(measurements!.stage.left).toBeGreaterThanOrEqual(0);
+      expect(measurements!.stage.right).toBeLessThanOrEqual(320);
+      expect(measurements!.choices.scrollWidth).toBeLessThanOrEqual(measurements!.choices.clientWidth);
+      for (const button of measurements!.buttons) {
+        expect(button.left).toBeGreaterThanOrEqual(0);
+        expect(button.right).toBeLessThanOrEqual(320);
+        expect(button.height).toBeGreaterThanOrEqual(44);
+      }
+    }
+  });
+}
