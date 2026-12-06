@@ -346,10 +346,10 @@ for (const locale of ["en", "id", "ar"] as const) {
           const box = element.getBoundingClientRect();
           return { left: box.left, right: box.right, width: box.width, scrollWidth: (element as HTMLElement).scrollWidth, clientWidth: (element as HTMLElement).clientWidth };
         };
-        const buttons = [...choices.querySelectorAll("button")].map(button => {
+        const buttons = choices ? [...choices.querySelectorAll("button")].map(button => {
           const box = button.getBoundingClientRect();
           return { left: box.left, right: box.right, height: box.height };
-        });
+        }) : [];
         return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, stage: rect(stage), choices: choices ? rect(choices) : null, buttons };
       });
       expect(measurements).not.toBeNull();
