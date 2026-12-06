@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("activity availability follows the selected parent age band", async ({ page }) => {
   await page.goto("/en/play");
+  await page.locator(".age-settings > summary").click();
   const age = page.getByLabel("Child's age group");
 
   await age.selectOption("2-3");
@@ -46,6 +47,7 @@ test("garden choices are keyboard-operable and announced without an answer judge
 
 test("counting uses one-to-one apple selection before asking for the total", async ({ page }) => {
   await page.goto("/en/play");
+  await page.locator(".age-settings > summary").click();
   await page.getByLabel("Child's age group").selectOption("3-4");
   await page.getByRole("button", { name: "Count the Fruit" }).press("Enter");
 
@@ -91,6 +93,7 @@ test("kindness activity accepts multiple feelings and non-prescriptive responses
 test("activity controls retain comfortable touch targets on a mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en/play");
+  await page.locator(".age-settings > summary").click();
   await page.getByLabel("Child's age group").selectOption("3-4");
   await page.getByRole("button", { name: "Count the Fruit" }).click();
 
