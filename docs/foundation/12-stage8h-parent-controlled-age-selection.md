@@ -13,9 +13,9 @@ The selector preserves the current curriculum's three early-years bands and adds
 
 | Age band | Current experience |
 |---|---|
-| 2–3 | Available. Smaller sets of letters, numbers, colours, animals and shapes; simpler counting choices; shorter activity selection. |
-| 3–4 | Available. Intermediate-sized learning sets and the full current activity selection. |
-| 4–5 | Available. Full current early-years learning sets and activity selection. |
+| 2–3 | Available. Smaller learning sets, simpler counting choices and three introductory activities. |
+| 3–4 | Available. Intermediate learning sets, a wider counting range and four activities, including the visual growth sequence. |
+| 4–5 | Available. Full current early-years learning sets, the broadest counting range and all five activities, including the kindness activity. |
 | 6–8 | Not yet available. Clear message shown; no 2–5 activities are presented as suitable. |
 | 9–12 | Not yet available. Clear message shown; no 2–5 activities are presented as suitable. |
 
@@ -72,3 +72,8 @@ Automated tests do not replace educator review, native-speaker review, physical-
 - Owner: review the Preview 8 implementation before any merge decision.
 
 **Decision:** Keep PR #14 draft and unmerged. This Stage 8H addition is for isolated preview review only; no publication or production launch is authorised.
+
+
+## Owner review follow-up — clearer activity progression
+
+A further code review found that ages 3–4 and 4–5 still exposed the same activity list. The progression now increases in visible steps: ages 2–3 see three introductory activities; ages 3–4 see four, adding the visual growth sequence; ages 4–5 see all five, including the kindness activity. Automated regression coverage checks the activity count and age-specific availability. These are prototype distinctions only and still require educator validation before any suitability claim or publication.
