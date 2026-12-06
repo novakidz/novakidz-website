@@ -151,3 +151,22 @@ This update supersedes older branch-head and validation statements above where t
 - No real child/family data, live authentication, Supabase, production domain, production database or production deployment was introduced or changed.
 
 **Decision remains AMBER — isolated technical validation is green, but PR #14 is not approved to merge and NovaKidz is not launch-ready.** Outstanding gates include owner approval of the exact PR diff and proposed Blueprint 1.0, confirmation of production hosting boundaries, physical-device and assistive-technology review, educator and native-language review, and legal/privacy/security/operations review. Keep PR #14 draft and unmerged. No production cutover is authorised.
+
+
+## Verified status update — Stage 8H age selection — 6 December 2026
+
+This update supersedes older branch-head and validation statements above where they conflict.
+
+- PR #14 remains open, draft, unmerged and based on `main`.
+- The Stage 8H age-selection implementation and test suite were validated at commit `5c17905427d12a48913838b725bf23dc6fa2dd24`.
+- Stage 8 workflow run `47639599379`: successful.
+- Production Worker bundle build: successful.
+- Playwright Chromium suite: **68 passed**, including the new age-band selection, age-aware activity, localisation, Arabic RTL and session-only behaviour checks.
+- Preview 8 Worker version 21: `53047f54-e083-4fe7-8113-bdcc91d28a35`, deployed at 100% traffic.
+- Preview URL: https://preview-8.novakidz55.workers.dev
+- Subsequent commits update documentation only; they do not change the tested application code or deployed Worker.
+- Age bands 2–3, 3–4 and 4–5 have a prototype experience. Ages 6–8 and 9–12 are selectable placeholders and correctly show that reviewed activities are not yet available.
+- The age setting is local component state only. It is not parent authentication, identity verification, consent, age assurance or a saved child profile.
+- No real child/family data, live authentication, Supabase, production domain, production database or production deployment was introduced or changed.
+
+**Decision remains AMBER — technically validated in isolated Preview 8, not approved for production or merge.** Educator review of age suitability, native Indonesian and Arabic review, hands-on accessibility and device review, safeguarding review, owner approval of the exact PR diff and the proposed Foundation Blueprint 1.0 remain outstanding. Keep PR #14 draft and unmerged. No production cutover is authorised by this update.
