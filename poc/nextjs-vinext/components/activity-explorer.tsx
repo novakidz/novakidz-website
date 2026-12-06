@@ -5,6 +5,7 @@ import type { Locale } from "../lib/i18n";
 
 type AgeBand = "2-3" | "3-4" | "4-5" | "6-8" | "9-12";
 type Activity = "sound" | "count" | "garden" | "video" | "kindness";
+type GardenChoice = "flower" | "tree" | "sun";
 
 const copy = {
   en: {
@@ -61,7 +62,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   const t = copy[locale];
   const [activity, setActivity] = useState<Activity>("sound");
   const [answer, setAnswer] = useState<string | null>(null);
-  const [garden, setGarden] = useState<string[]>([]);
+  const [garden, setGarden] = useState<GardenChoice[]>([]);
   const [finished, setFinished] = useState(false);
   useEffect(() => { setActivity("sound"); setAnswer(null); setGarden([]); setFinished(false); }, [ageBand]);
   const activityOptions: Activity[] = ageBand === "2-3"
@@ -81,11 +82,11 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
       {activityOptions.map((item)=><button key={item} type="button" aria-pressed={visibleActivity===item} onClick={()=>chooseActivity(item)}>{t[item]}</button>)}
     </div>
     <div className="activity-stage">
-      {visibleActivity==="sound" && <><h3>{t.sound}</h3><p>{t.soundPrompt}</p><div className="activity-choices"><button onClick={()=>respond("bird")} aria-pressed={answer==="bird"}>🐦 {t.bird}</button><button onClick={()=>respond("cat")} aria-pressed={answer==="cat"}>🐱 {t.cat}</button></div>{finished && <p role="status">{answer==="bird"?t.success:t.pictureHint}</p>}</>}
-      {visibleActivity==="count" && <><h3>{t.count}</h3><p>{t.countPrompt[ageBand]}</p><div className="activity-choices">{countOptions.map(n=><button key={n} onClick={()=>respond(String(n))} aria-pressed={answer===String(n)}>{Array.from({length:n},(_,i)=><span key={i}>🍎</span>)}<strong>{n}</strong></button>)}</div>{finished && <p role="status">{answer===String(countTarget)?t.success:t.countHint}</p>}</>}
-      {visibleActivity==="garden" && <><h3>{t.garden}</h3><p>{t.gardenPrompt}</p><div className="activity-choices">{(["flower","tree","sun"] as const).map((item,i)=><button key={item} aria-pressed={garden.includes(item)} onClick={()=>setGarden(current=>current.includes(item)?current.filter(x=>x!==item):[...current,item])}>{["🌼","🌳","☀️"][i]} {t[item]}</button>)}</div>{garden.length > 0 && <p className="garden-result" role="status">{garden.map(item=>({flower:"🌼",tree:"🌳",sun:"☀️"}[item])).join(" ")}　{t.success}</p>}</>}
+      {visibleActivity==="sound" && <><h3>{t.sound}</h3><p>{t.soundPrompt}</p><div className="activity-choices" role="group" aria-label={t.soundPrompt}><button onClick={()=>respond("bird")} aria-pressed={answer==="bird"}>🐦 {t.bird}</button><button onClick={()=>respond("cat")} aria-pressed={answer==="cat"}>🐱 {t.cat}</button></div>{finished && <p role="status">{answer==="bird"?t.success:t.pictureHint}</p>}</>}
+      {visibleActivity==="count" && <><h3>{t.count}</h3><p>{t.countPrompt[ageBand]}</p><div className="activity-choices" role="group" aria-label={t.countPrompt[ageBand]}>{countOptions.map(n=><button key={n} onClick={()=>respond(String(n))} aria-pressed={answer===String(n)}>{Array.from({length:n},(_,i)=><span key={i}>🍎</span>)}<strong>{n}</strong></button>)}</div>{finished && <p role="status">{answer===String(countTarget)?t.success:t.countHint}</p>}</>}
+      {visibleActivity==="garden" && <><h3>{t.garden}</h3><p>{t.gardenPrompt}</p><div className="activity-choices" role="group" aria-label={t.gardenPrompt}>{(["flower","tree","sun"] as const).map((item,i)=><button key={item} aria-pressed={garden.includes(item)} onClick={()=>setGarden(current=>current.includes(item)?current.filter(x=>x!==item):[...current,item])}>{["🌼","🌳","☀️"][i]} {t[item]}</button>)}</div>{garden.length > 0 && <p className="garden-result" role="status">{garden.map(item=>t[item]).join(", ")} — {t.success}</p>}</>}
       {visibleActivity==="video" && <><h3>{t.video}</h3><p>{t.videoPrompt}</p><div className="video-placeholder" role="img" aria-label={t.sequenceLabel}>🌱　🌿　🌳</div><p>{t.videoNote}</p></>}
-      {visibleActivity==="kindness" && <><h3>{t.kindness}</h3><p>{t.kindnessPrompt}</p><div className="activity-choices"><button onClick={()=>respond("help")} aria-pressed={answer==="help"}>🤝 {t.help}</button><button onClick={()=>respond("ask")} aria-pressed={answer==="ask"}>💬 {t.ask}</button><button onClick={()=>respond("unsure")} aria-pressed={answer==="unsure"}>🌱 {t.unsure}</button></div>{finished && <p role="status">{answer==="help"?t.kindnessHelp:answer==="ask"?t.kindnessAsk:t.kindnessUnsure}</p>}</>}
+      {visibleActivity==="kindness" && <><h3>{t.kindness}</h3><p>{t.kindnessPrompt}</p><div className="activity-choices" role="group" aria-label={t.kindnessPrompt}><button onClick={()=>respond("help")} aria-pressed={answer==="help"}>🤝 {t.help}</button><button onClick={()=>respond("ask")} aria-pressed={answer==="ask"}>💬 {t.ask}</button><button onClick={()=>respond("unsure")} aria-pressed={answer==="unsure"}>🌱 {t.unsure}</button></div>{finished && <p role="status">{answer==="help"?t.kindnessHelp:answer==="ask"?t.kindnessAsk:t.kindnessUnsure}</p>}</>}
       <button className="activity-reset" type="button" onClick={()=>chooseActivity(visibleActivity)}>{t.reset}</button>
     </div>
   </section>;
