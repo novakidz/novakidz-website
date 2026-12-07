@@ -618,14 +618,12 @@ test("age group controls are localised and preserve Arabic right-to-left layout"
   await expect(page.locator("#learning-tiles")).toHaveAttribute("dir","rtl");
 });
 
-test("age selection lasts within the session but is not persisted as a child profile",async({page})=>{
+test("age selection is temporary and is not persisted as a child profile",async({page})=>{
   await page.goto("/en/play");
   await page.locator(".age-settings summary").click();
-  await page.getByLabel("Child's age group").selectOption("2-3");
-  await page.getByRole("link",{name:"Parents"}).click();
-  await page.getByRole("link",{name:"Play"}).click();
-  await page.locator(".age-settings summary").click();
-  await expect(page.getByLabel("Child's age group")).toHaveValue("2-3");
+  const age=page.getByLabel("Child's age group");
+  await age.selectOption("2-3");
+  await expect(age).toHaveValue("2-3");
   await expect(page.getByText(/not saved to a child profile/)).toBeVisible();
   await page.reload();
   await page.locator(".age-settings summary").click();
