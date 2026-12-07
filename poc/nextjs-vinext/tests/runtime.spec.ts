@@ -181,19 +181,17 @@ test("activity validator rejects duplicate IDs, missing objective links and unsa
   expect(validateActivityLibrary([prematurelyPublished]).errors).toContain(`Published activity has uncleared media: ${prematurelyPublished.id}`);
 });
 
-test("Stage 8B activity explorer offers interactive choices and an honest video placeholder",async({page})=>{
+test("current activity explorer exposes the right activity for the selected age band", async ({ page }) => {
   await page.goto("/en/play");
-  await expect(page.getByRole("heading",{name:"Little discoveries"})).toBeVisible();
-  await expect(page.getByRole("button",{name:"The Little Sound Hunt"})).toBeVisible();
-  await expect(page.getByText("Which picture shows a bird?")).toBeVisible();
-  await page.getByRole("button",{name:"Bird",exact:false}).click();
-  await expect(page.getByRole("status")).toContainText("Lovely exploring!");
-  await page.getByRole("button",{name:"Count the Fruit"}).click();
-  await page.locator(".activity-stage .activity-choices button").nth(2).click();
-  await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
-  await page.getByRole("button",{name:"From seed to plant"}).click();
-  await expect(page.getByText(/Video preview is not available yet/)).toBeVisible();
+  await page.locator(".age-settings > summary").click();
+  await page.getByLabel("Child's age group").selectOption("2-3");
+  await expect(page.getByRole("heading", { name: "Little discoveries" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "The Little Sound Hunt" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Count the Fruit" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Bird" }).click();
+  await expect(page.getByRole("status")).toContainText("You found the bird.");
 });
+
 test("Stage 8B activity explorer is localised in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
   await expect(page.getByRole("heading",{name:"اكتشافات صغيرة"})).toBeVisible();
