@@ -499,3 +499,14 @@ Owner's PC review remains pending by owner choice and is not a current blocker t
 - Complete the owner's PC review when convenient and record any findings against this Preview 8 version.
 - Recheck the exact Preview 8 Worker version before any final reviewer sign-off, because a later deployment changes the reviewed baseline.
 - Keep PR #14 draft/unmerged and production untouched until the required evidence is reviewed and the owner explicitly authorises release.
+
+
+## Assistant-operated desktop review update — 7 December 2026
+
+The assistant completed an expanded desktop smoke review against Preview 8 Worker version `a9a00d3f-b0aa-412c-bdda-dd39ff56726b`, using Chrome 158.0.8127.107 on Ubuntu Linux at 1280 × 800. Inspected flows included Overview/Play/Parents/Admin navigation, parent grown-up continuation and disclosure, age bands 2–3 through 9–12, all five exposed activity experiences across their applicable age bands, Indonesian activity content, Arabic RTL activity content, and keyboard Tab/Enter interaction on kindness controls. Visual reflow was inspected at 100%, 110%, 175% and 200% browser zoom. No blocking desktop visual or pointer-interaction issue was observed in the inspected scope.
+
+Detailed evidence and limitations are in `docs/foundation/12-stage8h-parent-controlled-age-selection.md`. The owner's own PC confirmation remains pending; the owner has said they will check as soon as possible.
+
+The latest documentation-only validation run #47795100785 completed successfully. The production Worker build passed and the Chromium browser suite reported **80 passed, 0 failed**. This run did not change or redeploy application code. Preview 8 remains on Worker version `a9a00d3f-b0aa-412c-bdda-dd39ff56726b`.
+
+Formal accessibility/assistive-technology and safeguarding reviews remain open. Educator approval is owner-reported; the written activity-by-activity evidence remains to be filed. PR #14 remains open, draft and unmerged; production remains untouched.
