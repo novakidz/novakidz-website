@@ -443,3 +443,59 @@ Initial log review shows a mixture of test-contract drift and UI interaction fai
 Do not weaken or delete assertions merely to make CI green. Reconcile each test against the current product requirements and UI: update obsolete expected copy/schema only where the current behaviour is intentional; retain or add equivalent checks for activity availability, age-band filtering, keyboard access, locale/RTL, touch targets, child-safe feedback and publication gates. Investigate any failure that reveals a real regression. Then rerun the complete suite.
 
 The 43 passing tests do not offset the 37 failures. The automated validation gate remains open. The successful Preview 8 deployment is still isolated and does not imply production readiness. PR #14 remains draft/open/unmerged; all human-review gates remain open.
+
+
+## 10. Latest verification update — 7 December 2026
+
+This addendum supersedes earlier engineering-baseline values and any activity-disposition notes above that conflict with the current implemented Learning Room. Earlier entries are retained as historical review records, not current test results.
+
+### Verified engineering state
+
+| Item | Latest verified result |
+|---|---|
+| Branch head | `56c1f585ed50eea2d7846c2d895ce87c175d2aeb` |
+| PR #14 | Open, draft, unmerged |
+| Stage 8 educational-content workflow | Run #47793774770 — **success** |
+| Isolated vinext PR validation | Run #47793782374 — **success** |
+| Production Worker build | Passed |
+| Stage 8 Playwright Chromium suite | **80 passed, 0 failed** |
+| Isolated PR Playwright Chromium suite | **80 passed, 0 failed** |
+| Preview 8 deployment | Successful |
+| Preview 8 Worker version | `a9a00d3f-b0aa-412c-bdda-dd39ff56726b` |
+| Preview URL | https://preview-8.novakidz55.workers.dev |
+| Production deployment | Not performed |
+
+Evidence:
+- Stage 8 workflow #47793774770: https://github.com/novakidz/novakidz-website/actions/runs/47793774770
+- Isolated PR validation #47793782374: https://github.com/novakidz/novakidz-website/actions/runs/47793782374
+- Commit `56c1f585ed50eea2d7846c2d895ce87c175d2aeb`: https://github.com/novakidz/novakidz-website/commit/56c1f585ed50eea2d7846c2d895ce87c175d2aeb
+
+The latest test-only commit reconciles two stale assertions with the current privacy copy and scopes the Arabic no-pressure response to its intended question group. The application behaviour was not weakened to obtain a green run.
+
+### Current exposed activity scope
+
+The current Learning Room exposes the following activities by parent-selected age band:
+
+| Age band | Exposed activities |
+|---|---|
+| 2–3 | The Little Sound Hunt |
+| 3–4 | Count the Fruit; A Kindness Moment |
+| 4–5 | Imagine a Garden; From Seed to Plant; A Kindness Moment |
+| 6–8 and 9–12 | No activities; unavailable notice |
+
+The earlier activity-disposition table is a prior review snapshot and must not be treated as the current implementation or current educator verdict. All five activities remain unpublished drafts pending final documented review and release approval.
+
+### Owner and educator feedback
+
+The owner now reports that the early-years educator has approved the work and remains in contact. Record this as positive owner-reported feedback. The written, activity-by-activity review record tied to the reviewed content/Worker version, reviewer qualification and explicit decisions should still be filed for the audit trail. Do not misrepresent this documentation requirement as a reason to pause technical verification.
+
+Owner's PC review remains pending by owner choice and is not a current blocker to continued isolated engineering work. Owner previously reported Indonesian and Arabic wording/RTL as OK; independent linguistic review remains an outstanding quality check if required for the intended launch claim.
+
+### Remaining release controls
+
+- Formal accessibility review with assistive technology and representative devices remains open; the 80 passing browser tests are supporting evidence, not WCAG certification.
+- Formal safeguarding review remains open; automated tests and owner impressions do not replace a documented safeguarding assessment.
+- Obtain and file the educator's written activity-by-activity record when available.
+- Complete the owner's PC review when convenient and record any findings against this Preview 8 version.
+- Recheck the exact Preview 8 Worker version before any final reviewer sign-off, because a later deployment changes the reviewed baseline.
+- Keep PR #14 draft/unmerged and production untouched until the required evidence is reviewed and the owner explicitly authorises release.
