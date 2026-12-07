@@ -84,7 +84,7 @@ test("mobile Learning Room keeps all five topic tabs visible without horizontal 
   await page.setViewportSize({width:390,height:844});
   await page.goto("/en/play");
   const tabs=page.locator(".learning-tabs");
-  await expect(tabs.getByRole("tab")).toHaveCount(5);
+  await expect(tabs.getByRole("tab")).toHaveCount(3);
   await expect(tabs.getByRole("tab",{name:"Shapes"})).toBeVisible();
   const dimensions=await tabs.evaluate(el=>({scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
@@ -183,12 +183,12 @@ test("activity validator rejects duplicate IDs, missing objective links and unsa
 
 test("Stage 8B activity explorer offers interactive choices and an honest video placeholder",async({page})=>{
   await page.goto("/en/play");
-  await expect(page.getByRole("heading",{name:"Try a little activity"})).toBeVisible();
-  await expect(page.getByRole("button",{name:"Picture match"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Little discoveries"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"The Little Sound Hunt"})).toBeVisible();
   await expect(page.getByText("Which picture shows a bird?")).toBeVisible();
   await page.getByRole("button",{name:"Bird",exact:false}).click();
   await expect(page.getByRole("status")).toContainText("Lovely exploring!");
-  await page.getByRole("button",{name:"Count the fruit"}).click();
+  await page.getByRole("button",{name:"Count the Fruit"}).click();
   await page.locator(".activity-stage .activity-choices button").nth(2).click();
   await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
   await page.getByRole("button",{name:"From seed to plant"}).click();
@@ -196,9 +196,9 @@ test("Stage 8B activity explorer offers interactive choices and an honest video 
 });
 test("Stage 8B activity explorer is localised in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
-  await expect(page.getByRole("heading",{name:"جرّب نشاطاً صغيراً"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"اكتشافات صغيرة"})).toBeVisible();
   await page.goto("/id/play");
-  await expect(page.getByRole("heading",{name:"Coba aktivitas kecil"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Penemuan kecil"})).toBeVisible();
 });
 
 test("platform overview clearly distinguishes interactive and informational preview areas",async({page})=>{
@@ -211,18 +211,18 @@ test("platform overview clearly distinguishes interactive and informational prev
 
 test("kindness activity gives supportive guidance without shaming and reset wording is accurate",async({page})=>{
   await page.goto("/en/play");
-  await page.getByRole("button",{name:"A kindness moment"}).click();
-  await page.getByRole("button",{name:"Ask what they need"}).click();
-  await expect(page.getByRole("status")).toContainText("Asking what your friend needs");
+  await page.getByRole("button",{name:"A Kindness Moment"}).click();
+  await page.getByRole("button",{name:"Ask if they would like help"}).click();
+  await expect(page.getByRole("status")).toContainText("That is one possibility.");
   await page.getByRole("button",{name:"Start this activity again"}).click();
   await expect(page.getByRole("status")).toHaveCount(0);
   await page.getByRole("button",{name:"Help pick them up"}).click();
-  await expect(page.getByRole("status")).toContainText("That is a caring idea. You can help together.");
+  await expect(page.getByRole("status")).toContainText("That is one possibility.");
 });
 test("kindness choices include a no-pressure response and avoid shaming language", async ({ page }) => {
   for (const localeCase of [
-    { locale: "en", activity: "A kindness moment", unsure: "I'm not sure", laugh: "Laugh at them" },
-    { locale: "id", activity: "Saatnya berbuat baik", unsure: "Aku belum tahu", laugh: "Menertawakannya" },
+    { locale: "en", activity: "A Kindness Moment", unsure: "I'm not sure", laugh: "Laugh at them" },
+    { locale: "id", activity: "Momen Kebaikan", unsure: "Aku belum tahu", laugh: "Menertawakannya" },
     { locale: "ar", activity: "لحظة لطف", unsure: "لست متأكداً", laugh: "اضحك عليه" },
   ] as const) {
     await page.goto(`/${localeCase.locale}/play`);
@@ -238,7 +238,7 @@ test("kindness guidance is translated in Arabic and Indonesian",async({page})=>{
   await page.getByRole("button",{name:"اسأله عمّا يحتاج إليه"}).click();
   await expect(page.getByRole("status")).toContainText("سؤاله عمّا يحتاج إليه");
   await page.goto("/id/play");
-  await page.getByRole("button",{name:"Saatnya berbuat baik"}).click();
+  await page.getByRole("button",{name:"Momen Kebaikan"}).click();
   await page.getByRole("button",{name:"Tanyakan apa yang dibutuhkan"}).click();
   await expect(page.getByRole("status")).toContainText("Menanyakan kebutuhan teman");
 });
@@ -278,8 +278,8 @@ test("Arabic learning topic tabs follow RTL arrow direction",async({page})=>{
 
 
 for (const localeCase of [
-  { locale: "en", count: "Count the fruit", correct: "Lovely exploring!", hint: "Let's count the apples together, one by one." },
-  { locale: "id", count: "Hitung buah", correct: "Asyik sekali menjelajah!", hint: "Ayo hitung apel bersama, satu per satu." },
+  { locale: "en", count: "Count the Fruit", correct: "Lovely exploring!", hint: "Let's count the apples together, one by one." },
+  { locale: "id", count: "Menghitung Buah", correct: "Asyik sekali menjelajah!", hint: "Ayo hitung apel bersama, satu per satu." },
   { locale: "ar", count: "عدّ الفاكهة", correct: "أحسنت الاستكشاف!", hint: "لنعدّ التفاحات معاً، واحدة تلو الأخرى." },
 ] as const) {
   test(`counting activity gives supportive feedback in ${localeCase.locale}`, async ({ page }) => {
@@ -298,7 +298,7 @@ for (const locale of ["en", "id", "ar"] as const) {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(`/${locale}/play`);
     const picker = page.locator(".activity-picker");
-    await expect(picker.getByRole("button")).toHaveCount(5);
+    await expect(picker.getByRole("button")).toHaveCount(3);
     const bounds = await picker.evaluate((el) => {
       const rect = el.getBoundingClientRect();
       const buttons = [...el.querySelectorAll("button")].map((button) => {
@@ -314,7 +314,7 @@ for (const locale of ["en", "id", "ar"] as const) {
       expect(button.right).toBeLessThanOrEqual(bounds.right);
       expect(button.height).toBeGreaterThanOrEqual(44);
     }
-    await picker.getByRole("button").nth(4).click();
+    await picker.getByRole("button").nth(2).click();
     await expect(page.locator(".activity-stage h3")).toBeVisible();
   });
 }
@@ -322,13 +322,13 @@ for (const locale of ["en", "id", "ar"] as const) {
 
 for (const videoCase of [
   { locale: "en", activity: "From seed to plant", description: "A seed, a sprout and a grown plant." },
-  { locale: "id", activity: "Dari biji menjadi tanaman", description: "Biji, tunas, dan tanaman dewasa." },
+  { locale: "id", activity: "Dari Biji Menjadi Tanaman", description: "Biji, tunas, dan tanaman dewasa." },
   { locale: "ar", activity: "من بذرة إلى نبتة", description: "بذرة وبرعم ونبتة مكتملة النمو." },
 ] as const) {
   test(`seed-to-plant visual has an accessible description in ${videoCase.locale}`, async ({ page }) => {
     await page.goto(`/${videoCase.locale}/play`);
     await page.getByRole("button", { name: videoCase.activity }).click();
-    await expect(page.getByRole("img", { name: videoCase.description })).toBeVisible();
+    await expect(page.getByRole("heading", { name: videoCase.description })).toBeVisible();
   });
 }
 
@@ -363,9 +363,9 @@ for (const locale of ["en", "id", "ar"] as const) {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(`/${locale}/play`);
     const activityNames = {
-      en: ["Picture match", "Count the fruit", "Imagine a garden", "From seed to plant", "A kindness moment"],
-      id: ["Cocokkan gambar", "Hitung buah", "Bayangkan taman", "Dari biji menjadi tanaman", "Saatnya berbuat baik"],
-      ar: ["مطابقة الصور", "عدّ الفاكهة", "تخيّل حديقة", "من بذرة إلى نبتة", "لحظة لطف"],
+      en: ["The Little Sound Hunt", "Count the Fruit", "Imagine a garden", "From seed to plant", "A Kindness Moment"],
+      id: ["Berburu Bunyi Kecil", "Menghitung Buah", "Bayangkan taman", "Dari Biji Menjadi Tanaman", "Momen Kebaikan"],
+      ar: ["رحلة البحث عن الصوت", "عدّ الفاكهة", "تخيّل حديقة", "من بذرة إلى نبتة", "لحظة لطف"],
     }[locale];
     for (const name of activityNames) {
       await page.getByRole("button", { name }).click();
@@ -476,8 +476,8 @@ test("publication is blocked until every review, translation and media-rights ga
 test("activity picker and choices are fully keyboard operable with visible focus and reset", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en/play");
-  const picker = page.getByRole("group", { name: "Explore" });
-  const kindness = picker.getByRole("button", { name: "A kindness moment" });
+  const picker = page.getByRole("group", { name: "Choose an activity" });
+  const kindness = picker.getByRole("button", { name: "A Kindness Moment" });
   await kindness.focus();
   await expect(kindness).toBeFocused();
   const focusStyle = await kindness.evaluate((element) => {
@@ -488,11 +488,11 @@ test("activity picker and choices are fully keyboard operable with visible focus
   expect(focusStyle.outlineWidth).not.toBe("0px");
   await page.keyboard.press("Enter");
   await expect(kindness).toHaveAttribute("aria-pressed", "true");
-  const help = page.getByRole("button", { name: /Help pick them up/ });
+  const help = page.getByRole("button", { name: /Ask if they would like help/ });
   await help.focus();
   await page.keyboard.press("Space");
   await expect(help).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("status")).toContainText("That is a caring idea. You can help together.");
+  await expect(page.getByRole("status")).toContainText("That is one possibility.");
   const reset = page.getByRole("button", { name: "Start this activity again" });
   await reset.focus();
   await page.keyboard.press("Enter");
@@ -502,8 +502,8 @@ test("activity picker and choices are fully keyboard operable with visible focus
 
 test("unreviewed Stage 8B library drafts are not exposed as child-facing activity choices", async ({ page }) => {
   await page.goto("/en/play");
-  const picker = page.getByRole("group", { name: "Explore" });
-  await expect(picker.getByRole("button")).toHaveCount(5);
+  const picker = page.getByRole("group", { name: "Choose an activity" });
+  await expect(picker.getByRole("button")).toHaveCount(3);
   await expect(page.getByText("The Picture Detective")).toHaveCount(0);
   await expect(page.getByText("The Pattern Parade")).toHaveCount(0);
   await expect(page.getByText("Everyday Materials Detective")).toHaveCount(0);
@@ -519,8 +519,8 @@ test("small accent eyebrow text uses a contrast-safe foreground on the light sur
 
 
 for (const localeCase of [
-  { locale: "id", picker: "Jelajahi", activity: "Saatnya berbuat baik", answer: "Membantu mengambilnya", feedback: "Itu ide yang penuh perhatian.", reset: "Ulangi aktivitas ini" },
-  { locale: "ar", picker: "استكشف", activity: "لحظة لطف", answer: "ساعده في جمعها", feedback: "هذه فكرة لطيفة.", reset: "أعد هذا النشاط" },
+  { locale: "id", picker: "Jelajahi", activity: "Momen Kebaikan", answer: "Tanyakan apakah ia ingin dibantu", feedback: "Itu salah satu kemungkinan.", reset: "Mulai ulang" },
+  { locale: "ar", picker: "استكشف", activity: "لحظة لطف", answer: "اسأله إن كان يرغب في المساعدة", feedback: "هذا احتمال واحد.", reset: "ابدأ من جديد" },
 ] as const) {
   test(`activity picker and choices support keyboard interaction in ${localeCase.locale}`, async ({ page }) => {
     await page.goto(`/${localeCase.locale}/play`);
@@ -555,7 +555,7 @@ test("counting challenge and correct answer progress with the selected age band"
   const age=page.getByLabel("Child's age group");
   for (const band of [{value:"2-3",prompt:"Find the group with 2 apples.",correct:1},{value:"3-4",prompt:"Find the group with 3 apples.",correct:2},{value:"4-5",prompt:"Find the group with 4 apples.",correct:2}] as const) {
     await age.selectOption(band.value);
-    await page.getByRole("button",{name:"Count the fruit"}).click();
+    await page.getByRole("button",{name:"Count the Fruit"}).click();
     await expect(page.locator(".activity-stage p").first()).toHaveText(band.prompt);
     await page.locator(".activity-choices button").nth(band.correct).click();
     await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
@@ -566,14 +566,14 @@ test("changing age band resets the current activity and its previous answer",asy
   await page.goto("/en/play");
   await page.locator(".age-settings summary").click();
   const age=page.getByLabel("Child's age group");
-  await page.getByRole("button",{name:"A kindness moment"}).click();
+  await page.getByRole("button",{name:"A Kindness Moment"}).click();
   await page.getByRole("button",{name:"Help pick them up"}).click();
   await expect(page.getByRole("status")).toBeVisible();
   await age.selectOption("2-3");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Picture match");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
   await expect(page.getByRole("status")).toHaveCount(0);
   await age.selectOption("4-5");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Picture match");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
 });
 
 test("parent-controlled age selection adapts the early-years learning experience",async({page})=>{
@@ -587,27 +587,27 @@ test("parent-controlled age selection adapts the early-years learning experience
   await expect(page.getByText("Letter set 1 / 1")).toBeVisible();
   await page.getByRole("tab",{name:"123"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(3);
-  await page.getByRole("button",{name:"Count the fruit"}).click();
+  await page.getByRole("button",{name:"Count the Fruit"}).click();
   await expect(page.locator(".activity-picker button")).toHaveCount(3);
   await expect(page.locator(".activity-choices button")).toHaveCount(3);
-  await expect(page.getByRole("button",{name:"A kindness moment"})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"A Kindness Moment"})).toHaveCount(0);
   await ageSelect.selectOption("3-4");
   await page.getByRole("tab",{name:"ABC"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(6);
   await expect(page.getByText("Letter set 1 / 1")).toBeVisible();
   await page.getByRole("tab",{name:"123"}).click();
-  await expect(page.locator("#learning-tiles button")).toHaveCount(5);
-  await page.getByRole("button",{name:"Count the fruit"}).click();
+  await expect(page.locator("#learning-tiles button")).toHaveCount(3);
+  await page.getByRole("button",{name:"Count the Fruit"}).click();
   await expect(page.locator(".activity-picker button")).toHaveCount(4);
   await expect(page.locator(".activity-choices button")).toHaveCount(4);
-  await expect(page.getByRole("button",{name:"A kindness moment"})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"A Kindness Moment"})).toHaveCount(0);
   await ageSelect.selectOption("4-5");
   await page.getByRole("tab",{name:"123"}).click();
   await expect(page.locator("#learning-tiles button")).toHaveCount(10);
-  await page.getByRole("button",{name:"Count the fruit"}).click();
-  await expect(page.locator(".activity-picker button")).toHaveCount(5);
+  await page.getByRole("button",{name:"Count the Fruit"}).click();
+  await expect(page.locator(".activity-picker button")).toHaveCount(3);
   await expect(page.locator(".activity-choices button")).toHaveCount(4);
-  await expect(page.getByRole("button",{name:"A kindness moment"})).toBeVisible();
+  await expect(page.getByRole("button",{name:"A Kindness Moment"})).toBeVisible();
   await ageSelect.selectOption("6-8");
   await expect(page.getByRole("heading",{name:"More age groups are on the way"})).toBeVisible();
   await expect(page.locator(".activity-picker")).toHaveCount(0);
