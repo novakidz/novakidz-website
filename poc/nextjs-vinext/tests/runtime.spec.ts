@@ -628,3 +628,23 @@ test("age selection is session-only and does not create a child profile",async({
   await expect(page.getByLabel("Child's age group")).toHaveValue("4-5");
   await expect(page.getByText(/not saved to a child profile/)).toBeVisible();
 });
+
+
+test("muted interface text meets WCAG AA contrast on canvas and notice surfaces", async ({ page }) => {
+  await page.goto("/en/platform");
+  const ratios = await page.evaluate(() => {
+    const foreground = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+    const rgb = (hex: string) => {
+      const value = hex.replace("#", "");
+      return [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16) / 255);
+    };
+    const luminance = (hex: string) => rgb(hex).map((channel) =>
+      channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    ).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+    return ["#fbf7f0", "#f4ead9", "#f6eee3"].map((background) => {
+      const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+      return (values[0] + 0.05) / (values[1] + 0.05);
+    });
+  });
+  for (const ratio of ratios) expect(ratio).toBeGreaterThanOrEqual(4.5);
+});

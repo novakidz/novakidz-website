@@ -1,4 +1,4 @@
-:root { color-scheme: light; --ink:#26364a; --muted:#687486; --line:#e8e1d8; --surface:#fffdf9; --canvas:#fbf7f0; --accent:#398c83; --coral:#ef8b70; --sunshine:#f2c76b; --lavender:#a99bcf; --radius-card:24px; }
+:root { color-scheme: light; --ink:#26364a; --muted:#5f6b7b; --line:#e8e1d8; --surface:#fffdf9; --canvas:#fbf7f0; --accent:#398c83; --coral:#ef8b70; --sunshine:#f2c76b; --lavender:#a99bcf; --radius-card:24px; }
 * { box-sizing:border-box; }
 html,body { margin:0; min-height:100%; }
 body { background:var(--canvas); color:var(--ink); font-family:ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif; }
