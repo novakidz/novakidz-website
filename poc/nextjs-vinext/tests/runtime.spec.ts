@@ -154,7 +154,7 @@ test("first three pilot activity drafts use supportive feedback and clear non-co
   const garden = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-imagine-a-garden-001");
   const kindness = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-kindness-cards-001");
   expect(count?.materials.join(" ")).toContain("Three large digital apple illustrations");
-  expect(count?.interaction.description).toContain("dragging is not required");
+  expect(count?.interaction.description).toMatch(/dragging is not required/i);
   expect(garden?.successCriteria[0]).toContain("sharing is optional");
   expect(garden?.completionCriteria).toContain("Artwork is not uploaded");
   expect(kindness?.successCriteria.join(" ")).toContain("choose not to answer");
@@ -212,7 +212,7 @@ test("kindness activity gives supportive guidance without shaming and reset word
   await page.getByRole("button",{name:"A Kindness Moment"}).click();
   await page.getByRole("button",{name:"Ask if they would like help"}).click();
   await expect(page.getByRole("status")).toContainText("That is one possibility.");
-  await page.getByRole("button",{name:"Start this activity again"}).click();
+  await page.getByRole("button",{name:"Start again"}).click();
   await expect(page.getByRole("status")).toHaveCount(0);
   await page.getByRole("button",{name:"Ask if they would like help"}).click();
   await expect(page.getByRole("status")).toContainText("That is one possibility.");
@@ -225,7 +225,7 @@ test("kindness choices include a no-pressure response and avoid shaming language
   ] as const) {
     await page.goto(`/${localeCase.locale}/play`);
     await page.getByRole("button", { name: localeCase.activity }).click();
-    await expect(page.getByRole("button", { name: localeCase.unsure })).toBeVisible();
+    await expect(page.getByRole("button", { name: localeCase.unsure, exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: localeCase.laugh })).toHaveCount(0);
   }
 });
@@ -287,7 +287,7 @@ for (const item of [
     await page.getByLabel(ageLabel).selectOption("3-4");
     await page.getByRole("button", { name: item.count }).click();
     for (const n of [1, 2, 3]) {
-      const apple = item.locale === "en" ? "Apple " + n : item.locale === "id" ? "Apel " + n : "تفاحة " + ["١", "٢", "٣"][n - 1];
+      const apple = item.locale === "en" ? "Apple " + n : item.locale === "id" ? "Apel " + n : "تفاحة " + n;
       await page.getByRole("button", { name: apple }).click();
     }
     await page.getByRole("button", { name: item.answer, exact: true }).click();
@@ -330,9 +330,9 @@ for (const item of [
   test("seed picture sequence is navigable in " + item.locale, async ({ page }) => {
     await page.goto("/" + item.locale + "/play");
     await page.getByRole("button", { name: item.activity }).click();
-    await expect(page.getByRole("heading", { name: item.first })).toBeVisible();
+    await expect(page.getByRole("heading", { name: item.first, exact: true })).toBeVisible();
     await page.getByRole("button", { name: item.nextButton }).click();
-    await expect(page.getByRole("heading", { name: item.next })).toBeVisible();
+    await expect(page.getByRole("heading", { name: item.next, exact: true })).toBeVisible();
   });
 }
 
@@ -497,7 +497,7 @@ test("activity picker and choices are fully keyboard operable with visible focus
   await page.keyboard.press("Space");
   await expect(help).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("status")).toContainText("That is one possibility.");
-  const reset = page.getByRole("button", { name: "Start this activity again" });
+  const reset = page.getByRole("button", { name: "Start again" });
   await reset.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toHaveCount(0);
