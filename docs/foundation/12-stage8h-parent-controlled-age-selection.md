@@ -222,3 +222,52 @@ An assistant-operated desktop browser smoke review was completed against the iso
 **Result:** Desktop browser smoke review passed for the inspected flows at 1280 × 800. This is not the owner's own PC review, does not cover other desktop browsers or viewport sizes, and does not establish keyboard/screen-reader accessibility or WCAG conformance. Owner PC review remains pending if cross-device confirmation is desired. Formal accessibility, educator and safeguarding reviews remain open.
 
 No application code was changed and no deployment was performed for this review.
+
+
+## Assistant-operated desktop review — expanded — 7 December 2026
+
+A broader desktop smoke review was completed against the current isolated Preview 8 application.
+
+**Environment**
+- Browser: Google Chrome 158.0.8127.107
+- Desktop environment: Ubuntu Linux
+- Display: 1280 × 800; Chrome maximised
+- Browser zoom checked: 100%, 110%, 175% and 200%
+- Preview URL: https://preview-8.novakidz55.workers.dev
+- Preview 8 Worker version: `a9a00d3f-b0aa-412c-bdda-dd39ff56726b`
+- Application code baseline: `56c1f585ed50eea2d7846c2d895ce87c175d2aeb`
+- Documentation-only branch head at time of review: `13c90192274529b4a98a9426f308f5a0d3508cee`
+
+**Desktop navigation and page checks**
+- Overview loaded; navigation to Play, Parents and Admin completed without a visible navigation error.
+- Play hero, Learning Room, grown-up settings and age selector displayed without obvious clipping.
+- Parents page displayed the grown-up continuation prompt. Activating it revealed the prototype grown-up content; the page explicitly states this is not identity verification and that no sign-in, family records, consent records or progress data are connected.
+- Admin page displayed the Create / Review / Localise / Publish workflow and explicitly states the route is public and has no staff authentication or administrative capabilities.
+- At 100% zoom, the Learning Room used a five-column learning-tile layout for the tested age 4–5 state. At higher zoom, the tile grid reflowed to fewer columns; no obvious horizontal overflow was observed in the inspected views.
+- At 175% and 200% zoom, Arabic activity content remained right-aligned and readable within the page width. This was a visual reflow smoke check, not a formal WCAG reflow test.
+
+**Age-band and activity checks**
+- Ages 2–3: selector changed correctly; only The Little Sound Hunt was exposed in the activity area.
+- Ages 3–4: Count the Fruit and A Kindness Moment were exposed. Three apple controls could be selected; the 3/3 progress state revealed the 2/3/4 answer choices, and selecting 3 produced supportive feedback.
+- Ages 4–5: Imagine a Garden, From Seed to Plant and A Kindness Moment were exposed. Garden choices supported multiple selections and updated the summary; seed sequence advanced to the next picture; kindness response selection produced a gentle, non-coercive follow-up.
+- Ages 6–8 and 9–12: both displayed the unavailable-content notice rather than exposing the 2–5 activities.
+- No obvious clipping or horizontal overflow was observed in the inspected age-band and activity screens.
+
+**Localization and keyboard smoke checks**
+- Indonesian learning language displayed localized learning tiles and activity copy. Garden choices and the seed sequence fit the desktop layout in the inspected state.
+- Arabic learning language displayed the activity content right-to-left. Garden choices and kindness prompts/actions aligned from the right; no obvious truncation or clipping was seen in the inspected states.
+- Keyboard Tab navigation visibly focused the kindness response and action controls. Pressing Enter activated the focused action and revealed its response.
+- This does not test screen-reader announcements, full keyboard coverage across the site, contrast with measurement tools, or all focus sequences.
+
+**Result**
+- Assistant-operated desktop smoke review: **passed for the inspected flows** at the stated environment and version.
+- No blocking desktop visual or pointer-interaction defect was identified in the inspected scope.
+- Owner's own PC confirmation remains pending; the owner has said they will check as soon as possible.
+- This is not a cross-browser audit, a physical-device test on the owner's computer, a screen-reader audit, WCAG 2.2 AA certification, safeguarding approval or educator certification.
+- No application code was changed and no deployment was performed for this review.
+
+**Outstanding**
+1. Owner to confirm on their own PC and report any differences, browser/device details and reproduction steps.
+2. Complete formal assistive-technology/accessibility review.
+3. Complete formal safeguarding/content review.
+4. File the educator's written activity-by-activity approval record when available.
