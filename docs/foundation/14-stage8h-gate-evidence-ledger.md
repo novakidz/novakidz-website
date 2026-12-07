@@ -510,3 +510,19 @@ Detailed evidence and limitations are in `docs/foundation/12-stage8h-parent-cont
 The latest documentation-only validation run #47795100785 completed successfully. The production Worker build passed and the Chromium browser suite reported **80 passed, 0 failed**. This run did not change or redeploy application code. Preview 8 remains on Worker version `a9a00d3f-b0aa-412c-bdda-dd39ff56726b`.
 
 Formal accessibility/assistive-technology and safeguarding reviews remain open. Educator approval is owner-reported; the written activity-by-activity evidence remains to be filed. PR #14 remains open, draft and unmerged; production remains untouched.
+
+
+## Contrast correction and latest verification — 7 December 2026
+
+Code review found that the shared muted-text colour (#687486) did not meet the 4.5:1 WCAG AA normal-text contrast target on some pale surfaces, including the principle-note and prototype-notice backgrounds. The shared token is now #5f6b7b. A regression test calculates its contrast ratio against the canvas, principle-note and prototype-notice surface colours and asserts a minimum 4.5:1.
+
+Latest application/code commit: `d8e415fc2964dc5d1b9e6466649bf49621361436`.
+- Stage 8 workflow #47805472615: successful; production Worker build passed; **81 passed, 0 failed**.
+- Isolated runtime workflow #47805481927: successful; **81 passed, 0 failed**.
+- Preview 8 redeployed successfully; Worker version `2ae65d28-b72b-4014-a93e-e7ed2b9e1ac3`.
+- Preview URL: https://preview-8.novakidz55.workers.dev
+- Production deployment: not performed.
+
+The assistant completed a targeted desktop visual recheck of the Overview page after this CSS-only correction at 1280 × 800. The earlier expanded desktop review remains evidence for the prior Worker version; owner PC confirmation remains pending.
+
+The automated contrast regression is supporting evidence only, not a complete WCAG 2.2 AA audit. Formal assistive-technology/accessibility and safeguarding reviews remain open. Educator approval remains owner-reported pending written activity-by-activity evidence. PR #14 remains open, draft and unmerged; production remains untouched.

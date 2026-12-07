@@ -271,3 +271,17 @@ A broader desktop smoke review was completed against the current isolated Previe
 2. Complete formal assistive-technology/accessibility review.
 3. Complete formal safeguarding/content review.
 4. File the educator's written activity-by-activity approval record when available.
+
+
+## Desktop targeted retest after contrast adjustment — 7 December 2026
+
+A small visual-accessibility correction darkened the shared muted-text token from #687486 to #5f6b7b. Code review had found that the previous muted colour fell below the 4.5:1 normal-text contrast target on some pale notice and canvas surfaces. The updated token clears 4.5:1 against the tested canvas, principle-note and prototype-notice colours.
+
+After the new Preview 8 deployment, the assistant reloaded the Overview page at 1280 × 800 and inspected the page hero, environment cards, child-environment notice and footer. The page rendered normally; the slightly darker secondary text remained visually consistent with the design and no new clipping or layout change was observed.
+
+- New Preview 8 Worker version: `2ae65d28-b72b-4014-a93e-e7ed2b9e1ac3`
+- Code commit: `d8e415fc2964dc5d1b9e6466649bf49621361436`
+- Stage 8 workflow #47805472615: successful; **81 passed, 0 failed**.
+- Isolated runtime workflow #47805481927: successful; **81 passed, 0 failed**.
+
+The broad desktop smoke review above was performed on the previous Worker version; this was a targeted post-change check, not a repeat of every desktop flow. Owner's own PC confirmation remains pending. Formal accessibility/assistive-technology and safeguarding reviews remain open.
