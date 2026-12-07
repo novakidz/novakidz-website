@@ -156,7 +156,7 @@ test("first three pilot activity drafts use supportive feedback and clear non-co
   expect(count?.materials.join(" ")).toContain("Three large digital apple illustrations");
   expect(count?.interaction.description).toMatch(/dragging is not required/i);
   expect(garden?.successCriteria[0]).toContain("sharing is optional");
-  expect(garden?.completionCriteria).toContain("Artwork is not uploaded");
+  expect(garden?.completionCriteria).toContain("not saved, uploaded or shared");
   expect(kindness?.successCriteria.join(" ")).toContain("choose not to answer");
   expect(kindness?.completionCriteria).toContain("not responsible for fixing");
   for (const activity of [count, garden, kindness]) {
@@ -225,7 +225,10 @@ test("kindness choices include a no-pressure response and avoid shaming language
   ] as const) {
     await page.goto(`/${localeCase.locale}/play`);
     await page.getByRole("button", { name: localeCase.activity }).click();
-    await expect(page.getByRole("button", { name: localeCase.unsure, exact: true })).toBeVisible();
+    const unsureChoice = localeCase.locale === "ar"
+      ? page.getByRole("group", { name: /كيف قد يشعر الصديق/ }).getByRole("button", { name: localeCase.unsure, exact: true })
+      : page.getByRole("button", { name: localeCase.unsure, exact: true });
+    await expect(unsureChoice).toBeVisible();
     await expect(page.getByRole("button", { name: localeCase.laugh })).toHaveCount(0);
   }
 });
