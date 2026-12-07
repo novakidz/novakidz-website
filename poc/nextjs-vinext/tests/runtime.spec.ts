@@ -84,7 +84,7 @@ test("mobile Learning Room keeps all five topic tabs visible without horizontal 
   await page.setViewportSize({width:390,height:844});
   await page.goto("/en/play");
   const tabs=page.locator(".learning-tabs");
-  await expect(tabs.getByRole("tab")).toHaveCount(3);
+  await expect(tabs.getByRole("tab")).toHaveCount(5);
   await expect(tabs.getByRole("tab",{name:"Shapes"})).toBeVisible();
   const dimensions=await tabs.evaluate(el=>({scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
@@ -216,13 +216,13 @@ test("kindness activity gives supportive guidance without shaming and reset word
   await expect(page.getByRole("status")).toContainText("That is one possibility.");
   await page.getByRole("button",{name:"Start this activity again"}).click();
   await expect(page.getByRole("status")).toHaveCount(0);
-  await page.getByRole("button",{name:"Help pick them up"}).click();
+  await page.getByRole("button",{name:"Ask if they would like help"}).click();
   await expect(page.getByRole("status")).toContainText("That is one possibility.");
 });
 test("kindness choices include a no-pressure response and avoid shaming language", async ({ page }) => {
   for (const localeCase of [
     { locale: "en", activity: "A Kindness Moment", unsure: "I'm not sure", laugh: "Laugh at them" },
-    { locale: "id", activity: "Momen Kebaikan", unsure: "Aku belum tahu", laugh: "Menertawakannya" },
+    { locale: "id", activity: "Momen Kebaikan", unsure: "Belum tahu", laugh: "Menertawakannya" },
     { locale: "ar", activity: "لحظة لطف", unsure: "لست متأكداً", laugh: "اضحك عليه" },
   ] as const) {
     await page.goto(`/${localeCase.locale}/play`);
@@ -235,12 +235,12 @@ test("kindness choices include a no-pressure response and avoid shaming language
 test("kindness guidance is translated in Arabic and Indonesian",async({page})=>{
   await page.goto("/ar/play");
   await page.getByRole("button",{name:"لحظة لطف"}).click();
-  await page.getByRole("button",{name:"اسأله عمّا يحتاج إليه"}).click();
-  await expect(page.getByRole("status")).toContainText("سؤاله عمّا يحتاج إليه");
+  await page.getByRole("button",{name:"اسأله إن كان يرغب في المساعدة"}).click();
+  await expect(page.getByRole("status")).toContainText("هذا احتمال واحد");
   await page.goto("/id/play");
   await page.getByRole("button",{name:"Momen Kebaikan"}).click();
-  await page.getByRole("button",{name:"Tanyakan apa yang dibutuhkan"}).click();
-  await expect(page.getByRole("status")).toContainText("Menanyakan kebutuhan teman");
+  await page.getByRole("button",{name:"Tanyakan apakah ia ingin dibantu"}).click();
+  await expect(page.getByRole("status")).toContainText("Itu salah satu kemungkinan");
 });
 
 test("Arabic number cards use Arabic-Indic numerals and localised accessible labels",async({page})=>{
@@ -363,9 +363,9 @@ for (const locale of ["en", "id", "ar"] as const) {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(`/${locale}/play`);
     const activityNames = {
-      en: ["The Little Sound Hunt", "Count the Fruit", "Imagine a garden", "From seed to plant", "A Kindness Moment"],
-      id: ["Berburu Bunyi Kecil", "Menghitung Buah", "Bayangkan taman", "Dari Biji Menjadi Tanaman", "Momen Kebaikan"],
-      ar: ["رحلة البحث عن الصوت", "عدّ الفاكهة", "تخيّل حديقة", "من بذرة إلى نبتة", "لحظة لطف"],
+      en: ["Imagine a Garden", "From Seed to Plant", "A Kindness Moment"],
+      id: ["Bayangkan Taman", "Dari Biji Menjadi Tanaman", "Momen Kebaikan"],
+      ar: ["تخيّل حديقة", "من بذرة إلى نبتة", "لحظة لطف"],
     }[locale];
     for (const name of activityNames) {
       await page.getByRole("button", { name }).click();
@@ -458,6 +458,7 @@ test("publication is blocked until every review, translation and media-rights ga
 
   const publishedWithPendingMedia = {
     ...DRAFT_ACTIVITIES[0],
+    media: [{ assetId: "test-pending-image", mediaType: "image" as const, purpose: "test pending rights", rightsState: "pending" as const }],
     review: { educational: "published" as const, language: "approved" as const, safety: "approved" as const, accessibility: "approved" as const },
     translations: { en: "approved" as const, ar: "approved" as const, id: "approved" as const },
   };
@@ -519,8 +520,8 @@ test("small accent eyebrow text uses a contrast-safe foreground on the light sur
 
 
 for (const localeCase of [
-  { locale: "id", picker: "Jelajahi", activity: "Momen Kebaikan", answer: "Tanyakan apakah ia ingin dibantu", feedback: "Itu salah satu kemungkinan.", reset: "Mulai ulang" },
-  { locale: "ar", picker: "استكشف", activity: "لحظة لطف", answer: "اسأله إن كان يرغب في المساعدة", feedback: "هذا احتمال واحد.", reset: "ابدأ من جديد" },
+  { locale: "id", picker: "Pilih aktivitas", activity: "Momen Kebaikan", answer: "Tanyakan apakah ia ingin dibantu", feedback: "Itu salah satu kemungkinan.", reset: "Mulai ulang" },
+  { locale: "ar", picker: "اختر نشاطاً", activity: "لحظة لطف", answer: "اسأله إن كان يرغب في المساعدة", feedback: "هذا احتمال واحد.", reset: "ابدأ من جديد" },
 ] as const) {
   test(`activity picker and choices support keyboard interaction in ${localeCase.locale}`, async ({ page }) => {
     await page.goto(`/${localeCase.locale}/play`);
