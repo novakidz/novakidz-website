@@ -275,21 +275,25 @@ test("Arabic learning topic tabs follow RTL arrow direction",async({page})=>{
 });
 
 
-for (const localeCase of [
-  { locale: "en", count: "Count the Fruit", correct: "Lovely exploring!", hint: "Let's count the apples together, one by one." },
-  { locale: "id", count: "Menghitung Buah", correct: "Asyik sekali menjelajah!", hint: "Ayo hitung apel bersama, satu per satu." },
-  { locale: "ar", count: "عدّ الفاكهة", correct: "أحسنت الاستكشاف!", hint: "لنعدّ التفاحات معاً، واحدة تلو الأخرى." },
+for (const item of [
+  { locale: "en", count: "Count the Fruit", answer: "3", done: "We counted three apples together!" },
+  { locale: "id", count: "Menghitung Buah", answer: "3", done: "Kita menghitung tiga apel bersama!" },
+  { locale: "ar", count: "عدّ الفاكهة", answer: "٣", done: "لقد عددنا ثلاث تفاحات معاً!" },
 ] as const) {
-  test(`counting activity gives supportive feedback in ${localeCase.locale}`, async ({ page }) => {
-    await page.goto(`/${localeCase.locale}/play`);
-    await page.getByRole("button", { name: localeCase.count }).click();
-    await page.locator(".activity-choices button").nth(2).click();
-    await expect(page.getByRole("status")).toHaveText(localeCase.correct);
-    await page.locator(".activity-choices button").nth(0).click();
-    await expect(page.getByRole("status")).toHaveText(localeCase.hint);
+  test("one-to-one counting flow in " + item.locale, async ({ page }) => {
+    await page.goto("/" + item.locale + "/play");
+    await page.locator(".age-settings > summary").click();
+    const ageLabel = item.locale === "en" ? "Child's age group" : item.locale === "id" ? "Kelompok usia anak" : "الفئة العمرية للطفل";
+    await page.getByLabel(ageLabel).selectOption("3-4");
+    await page.getByRole("button", { name: item.count }).click();
+    for (const n of [1, 2, 3]) {
+      const apple = item.locale === "en" ? "Apple " + n : item.locale === "id" ? "Apel " + n : "تفاحة " + ["١", "٢", "٣"][n - 1];
+      await page.getByRole("button", { name: apple }).click();
+    }
+    await page.getByRole("button", { name: item.answer, exact: true }).click();
+    await expect(page.getByRole("status").last()).toContainText(item.done);
   });
 }
-
 
 for (const locale of ["en", "id", "ar"] as const) {
   test(`activity explorer fits a narrow mobile viewport in ${locale}`, async ({ page }) => {
@@ -318,18 +322,19 @@ for (const locale of ["en", "id", "ar"] as const) {
 }
 
 
-for (const videoCase of [
-  { locale: "en", activity: "From seed to plant", description: "A seed, a sprout and a grown plant." },
-  { locale: "id", activity: "Dari Biji Menjadi Tanaman", description: "Biji, tunas, dan tanaman dewasa." },
-  { locale: "ar", activity: "من بذرة إلى نبتة", description: "بذرة وبرعم ونبتة مكتملة النمو." },
+for (const item of [
+  { locale: "en", activity: "From Seed to Plant", first: "A seed", next: "A root begins", nextButton: "Next picture" },
+  { locale: "id", activity: "Dari Biji Menjadi Tanaman", first: "Sebuah biji", next: "Akar mulai tumbuh", nextButton: "Gambar berikutnya" },
+  { locale: "ar", activity: "من بذرة إلى نبتة", first: "بذرة", next: "يبدأ الجذر", nextButton: "الصورة التالية" },
 ] as const) {
-  test(`seed-to-plant visual has an accessible description in ${videoCase.locale}`, async ({ page }) => {
-    await page.goto(`/${videoCase.locale}/play`);
-    await page.getByRole("button", { name: videoCase.activity }).click();
-    await expect(page.getByRole("heading", { name: videoCase.description })).toBeVisible();
+  test("seed picture sequence is navigable in " + item.locale, async ({ page }) => {
+    await page.goto("/" + item.locale + "/play");
+    await page.getByRole("button", { name: item.activity }).click();
+    await expect(page.getByRole("heading", { name: item.first })).toBeVisible();
+    await page.getByRole("button", { name: item.nextButton }).click();
+    await expect(page.getByRole("heading", { name: item.next })).toBeVisible();
   });
 }
-
 
 for (const locale of ["en", "id", "ar"] as const) {
   test(`Learning Room reflows at 320px without horizontal overflow in ${locale}`, async ({ page }) => {
@@ -430,7 +435,7 @@ for (const viewportWidth of [360, 390, 430] as const) {
       }
       await page.getByRole("tab").last().click();
       await expect(page.locator("#learning-tiles button").first()).toBeVisible();
-      await page.getByRole("button").filter({ hasText: /Picture match|Cocokkan gambar|مطابقة الصور/ }).first().click();
+      await page.getByRole("button", { name: locale === "en" ? "From Seed to Plant" : locale === "id" ? "Dari Biji Menjadi Tanaman" : "من بذرة إلى نبتة" }).click();
       await expect(page.locator(".activity-stage h3")).toBeVisible();
       const stage = await page.locator(".activity-stage").evaluate((element) => {
         const rect = element.getBoundingClientRect();
@@ -518,7 +523,7 @@ test("small accent eyebrow text uses a contrast-safe foreground on the light sur
 
 
 for (const localeCase of [
-  { locale: "id", picker: "Pilih aktivitas", activity: "Momen Kebaikan", answer: "Tanyakan apakah ia ingin dibantu", feedback: "Itu salah satu kemungkinan.", reset: "Mulai ulang" },
+  { locale: "id", picker: "Pilih aktivitas", activity: "Momen Kebaikan", answer: "Tanyakan apakah ia ingin dibantu", feedback: "Itu salah satu kemungkinan.", reset: "Mulai lagi" },
   { locale: "ar", picker: "اختر نشاطاً", activity: "لحظة لطف", answer: "اسأله إن كان يرغب في المساعدة", feedback: "هذا احتمال واحد.", reset: "ابدأ من جديد" },
 ] as const) {
   test(`activity picker and choices support keyboard interaction in ${localeCase.locale}`, async ({ page }) => {
@@ -566,7 +571,7 @@ test("changing age band resets the current activity and its previous answer",asy
   await page.locator(".age-settings summary").click();
   const age=page.getByLabel("Child's age group");
   await page.getByRole("button",{name:"A Kindness Moment"}).click();
-  await page.getByRole("button",{name:"Help pick them up"}).click();
+  await page.getByRole("button",{name:"Ask if they would like help"}).click();
   await expect(page.getByRole("status")).toBeVisible();
   await age.selectOption("2-3");
   await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
