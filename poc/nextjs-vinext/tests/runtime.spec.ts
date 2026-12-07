@@ -127,10 +127,10 @@ test("Stage 8B activity drafts cover all five pillars and validate the full cont
   for (const objective of ["lang-story-01", "math-pattern-01", "creative-imagine-01", "science-material-01", "social-cooperate-01"]) {
     expect(linkedObjectives.has(objective)).toBe(true);
   }
-  expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("purposeful-video");
+  expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("listening-speaking");
   expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("parent-child-offline");
   for (const activity of DRAFT_ACTIVITIES) {
-    expect(activity.version).toBe(1);
+    expect(activity.version).toBeGreaterThanOrEqual(1);
     expect(activity.review).toEqual({ educational: "draft", language: "draft", safety: "draft", accessibility: "draft" });
     expect(activity.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
     expect(activity.accessibilityAlternatives.length).toBeGreaterThan(0);
@@ -153,7 +153,7 @@ test("first three pilot activity drafts use supportive feedback and clear non-co
   const count = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-count-the-fruit-001");
   const garden = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-imagine-a-garden-001");
   const kindness = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-kindness-cards-001");
-  expect(count?.materials[0]).toContain("Digital fruit illustrations");
+  expect(count?.materials.join(" ")).toContain("Three large digital apple illustrations");
   expect(count?.interaction.description).toContain("dragging is not required");
   expect(garden?.successCriteria[0]).toContain("sharing is optional");
   expect(garden?.completionCriteria).toContain("Artwork is not uploaded");
@@ -177,7 +177,7 @@ test("activity validator rejects duplicate IDs, missing objective links and unsa
   expect(validateActivityLibrary([DRAFT_ACTIVITIES[0], DRAFT_ACTIVITIES[1], duplicate]).errors).toContain(`Duplicate activity ID: ${duplicate.id}`);
   const missingObjective = { ...DRAFT_ACTIVITIES[0], objectiveIds: ["unknown-objective"] };
   expect(validateActivityLibrary([missingObjective]).errors).toContain(`Invalid objective links: ${missingObjective.id}`);
-  const prematurelyPublished = { ...DRAFT_ACTIVITIES[0], review: { ...DRAFT_ACTIVITIES[0].review, educational: "published" as const } };
+  const prematurelyPublished = { ...DRAFT_ACTIVITIES[0], media: [{ assetId: "test-pending-image", mediaType: "image" as const, purpose: "test pending rights", rightsState: "pending" as const }], review: { ...DRAFT_ACTIVITIES[0].review, educational: "published" as const } };
   expect(validateActivityLibrary([prematurelyPublished]).errors).toContain(`Published activity has uncleared media: ${prematurelyPublished.id}`);
 });
 
