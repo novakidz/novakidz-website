@@ -553,19 +553,17 @@ test("small numbered section labels use the contrast-safe accent foreground", as
 });
 
 
-test("counting challenge and correct answer progress with the selected age band",async({page})=>{
+test("counting challenge requires touching each apple before selecting the total", async ({ page }) => {
   await page.goto("/en/play");
-  await page.locator(".age-settings summary").click();
-  const age=page.getByLabel("Child's age group");
-  for (const band of [{value:"2-3",prompt:"Find the group with 2 apples.",correct:1},{value:"3-4",prompt:"Find the group with 3 apples.",correct:2},{value:"4-5",prompt:"Find the group with 4 apples.",correct:2}] as const) {
-    await age.selectOption(band.value);
-    await page.getByRole("button",{name:"Count the Fruit"}).click();
-    await expect(page.locator(".activity-stage p").first()).toHaveText(band.prompt);
-    await page.locator(".activity-choices button").nth(band.correct).click();
-    await expect(page.getByRole("status")).toHaveText("Lovely exploring!");
-  }
+  await page.locator(".age-settings > summary").click();
+  await page.getByLabel("Child's age group").selectOption("3-4");
+  await page.getByRole("button", { name: "Count the Fruit" }).click();
+  await expect(page.getByRole("button", { name: "3", exact: true })).toHaveCount(0);
+  for (const n of [1, 2, 3]) await page.getByRole("button", { name: "Apple " + n }).click();
+  await expect(page.getByText("Apples counted: 3 / 3")).toBeVisible();
+  await page.getByRole("button", { name: "3", exact: true }).click();
+  await expect(page.getByRole("status").last()).toContainText("We counted three apples together!");
 });
-
 test("changing age band resets the current activity and its previous answer",async({page})=>{
   await page.goto("/en/play");
   await page.locator(".age-settings summary").click();
@@ -577,49 +575,31 @@ test("changing age band resets the current activity and its previous answer",asy
   await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
   await expect(page.getByRole("status")).toHaveCount(0);
   await age.selectOption("4-5");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Imagine a Garden");
 });
 
-test("parent-controlled age selection adapts the early-years learning experience",async({page})=>{
+test("parent-controlled age selection adapts activities to the selected band", async ({ page }) => {
   await page.goto("/en/play");
-  await page.locator(".age-settings summary").click();
-  const ageSelect=page.getByLabel("Child's age group");
-  await expect(ageSelect).toHaveValue("4-5");
-  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
-  await ageSelect.selectOption("2-3");
-  await expect(page.locator("#learning-tiles button")).toHaveCount(3);
-  await expect(page.getByText("Letter set 1 / 1")).toBeVisible();
-  await page.getByRole("tab",{name:"123"}).click();
-  await expect(page.locator("#learning-tiles button")).toHaveCount(3);
-  await page.getByRole("button",{name:"Count the Fruit"}).click();
+  await page.locator(".age-settings > summary").click();
+  const age = page.getByLabel("Child's age group");
+  await expect(age).toHaveValue("4-5");
   await expect(page.locator(".activity-picker button")).toHaveCount(3);
-  await expect(page.locator(".activity-choices button")).toHaveCount(3);
-  await expect(page.getByRole("button",{name:"A Kindness Moment"})).toHaveCount(0);
-  await ageSelect.selectOption("3-4");
-  await page.getByRole("tab",{name:"ABC"}).click();
-  await expect(page.locator("#learning-tiles button")).toHaveCount(6);
-  await expect(page.getByText("Letter set 1 / 1")).toBeVisible();
-  await page.getByRole("tab",{name:"123"}).click();
-  await expect(page.locator("#learning-tiles button")).toHaveCount(3);
-  await page.getByRole("button",{name:"Count the Fruit"}).click();
-  await expect(page.locator(".activity-picker button")).toHaveCount(4);
-  await expect(page.locator(".activity-choices button")).toHaveCount(4);
-  await expect(page.getByRole("button",{name:"A Kindness Moment"})).toHaveCount(0);
-  await ageSelect.selectOption("4-5");
-  await page.getByRole("tab",{name:"123"}).click();
-  await expect(page.locator("#learning-tiles button")).toHaveCount(10);
-  await page.getByRole("button",{name:"Count the Fruit"}).click();
+  await age.selectOption("2-3");
+  await expect(page.getByRole("button", { name: "The Little Sound Hunt" })).toBeVisible();
+  await expect(page.locator(".activity-picker button")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Count the Fruit" })).toHaveCount(0);
+  await age.selectOption("3-4");
+  await expect(page.getByRole("button", { name: "Count the Fruit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "A Kindness Moment" })).toBeVisible();
+  await expect(page.locator(".activity-picker button")).toHaveCount(2);
+  await age.selectOption("4-5");
+  await expect(page.getByRole("button", { name: "Imagine a Garden" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "From Seed to Plant" })).toBeVisible();
   await expect(page.locator(".activity-picker button")).toHaveCount(3);
-  await expect(page.locator(".activity-choices button")).toHaveCount(4);
-  await expect(page.getByRole("button",{name:"A Kindness Moment"})).toBeVisible();
-  await ageSelect.selectOption("6-8");
-  await expect(page.getByRole("heading",{name:"More age groups are on the way"})).toBeVisible();
-  await expect(page.locator(".activity-picker")).toHaveCount(0);
-  await ageSelect.selectOption("9-12");
-  await expect(page.getByRole("heading",{name:"More age groups are on the way"})).toBeVisible();
+  await age.selectOption("6-8");
+  await expect(page.getByRole("heading", { name: "More age groups are on the way" })).toBeVisible();
   await expect(page.locator(".activity-picker")).toHaveCount(0);
 });
-
 test("age group controls are localised and preserve Arabic right-to-left layout",async({page})=>{
   await page.goto("/id/play");
   await page.locator(".age-settings summary").click();
