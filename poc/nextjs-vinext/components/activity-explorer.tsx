@@ -45,6 +45,7 @@ const copy = {
       answers: ["2", "3", "4"],
       done: "We counted three apples together!",
       again: "Let's touch each apple once and count together again.",
+      retryAction: "Count the apples again",
       helper: "A grown-up can point to each apple or count aloud with you."
     },
     garden: {
@@ -135,6 +136,7 @@ const copy = {
       answers: ["2", "3", "4"],
       done: "Kita menghitung tiga apel bersama!",
       again: "Ayo sentuh setiap apel satu kali dan berhitung bersama lagi.",
+      retryAction: "Ayo hitung apel lagi",
       helper: "Orang dewasa dapat menunjuk setiap apel atau berhitung bersama dengan suara."
     },
     garden: {
@@ -225,6 +227,7 @@ const copy = {
       answers: ["٢", "٣", "٤"],
       done: "لقد عددنا ثلاث تفاحات معاً!",
       again: "لنلمس كل تفاحة مرة واحدة ونعدّ معاً من جديد.",
+      retryAction: "أعد عدّ التفاحات",
       helper: "يمكن لشخص بالغ الإشارة إلى كل تفاحة أو العدّ معك بصوت مسموع."
     },
     garden: {
@@ -413,7 +416,16 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                     </button>
                   ))}
                 </div>
-                {countAnswer && <p role="status">{countAnswer === "3" ? t.count.done : t.count.again}</p>}
+                {countAnswer && (
+                  <>
+                    <p role="status">{countAnswer === "3" ? t.count.done : t.count.again}</p>
+                    {countAnswer !== "3" && (
+                      <button className="activity-reset" type="button" onClick={() => { setCountedApples([]); setCountAnswer(null); }}>
+                        {t.count.retryAction}
+                      </button>
+                    )}
+                  </>
+                )}
               </>
             )}
           </>
