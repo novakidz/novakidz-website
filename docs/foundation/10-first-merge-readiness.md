@@ -194,7 +194,7 @@ This update supersedes earlier Stage 8H validation details above where they conf
 This addendum supersedes earlier engineering-head and workflow snapshots above.
 
 - Application commit tested: `25f3de6cc8d374f066d822be0240600a85b83f04`.
-- Current PR #14 head at the time of this addendum: `7342c74a3c0cb914771ddbddfdf01c2e91f8cde6`; this head contains documentation-only follow-ups after the application commit tested above; PR remains open, draft, unmerged and based on `main`.
+- PR #14's current head contains documentation-only follow-ups after the application commit tested above; no application code changed in those follow-ups; PR remains open, draft, unmerged and based on `main`.
 - Stage 8 workflow run #109 (run ID `48162791425`) succeeded on the application commit, including production Worker build, isolated Preview 8 deployment and full browser-test step.
 - Isolated vinext PR validation (run ID `48162801713`) succeeded on the same application commit, including production Worker build and browser tests. The subsequent three commits changed documentation only; application code was not modified.
 - Cloudflare Pages project settings were read directly: production branch `main`; preview deployments enabled for all branches; build command `exit 0`; destination `.`. The canonical Pages production deployment is separate from the Stage 8 branch.
