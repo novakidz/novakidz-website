@@ -704,3 +704,39 @@ body {
   html { scroll-behavior:auto; }
   .learning-tile,.activity-picker button,.environment-card,.activity-choices button { transition:none!important; }
 }
+
+/* Stage 8H — Nova Kidz brand alignment: shared identity, calmer learning UI. */
+:root{--ink:#0b3a7a;--muted:#4d6392;--line:#c5d9f2;--surface:#fff;--canvas:#eaf7ff;--accent:#00a6f4;--coral:#f5303f;--sunshine:#ffc400;--lavender:#7a4fd0;--nova-ink:#0b3a7a;--nova-muted:#4d6392;--nova-line:#c5d9f2;--nova-focus:#007fc2}
+body{color:var(--ink);background:radial-gradient(ellipse at 4% 0%,#dff3ff 0,transparent 34rem),radial-gradient(ellipse at 96% 10%,#fff0f7 0,transparent 30rem),linear-gradient(180deg,#edf9ff 0%,#fff8fc 100%);font-family:"Nunito","Avenir Next",Avenir,"Trebuchet MS",system-ui,sans-serif}
+:where(a,button,select,summary,input,textarea,[tabindex]):focus-visible{outline:3px solid #ffc400;outline-offset:3px;box-shadow:0 0 0 2px #0b3a7a22}
+.platform-header{border-bottom-color:#cfe3f5}.brand{color:#0b3a7a;font-weight:850;letter-spacing:-.035em}
+.brand-mark{display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#00a6f4,#0879c5);border:2px solid #fff;border-radius:15px 15px 15px 6px;box-shadow:0 4px 0 #0b3a7a20,0 0 0 2px #c9eaff;font-size:23px;line-height:1}
+.platform-nav{border-color:#cfe3f5;background:#ffffffd9}.platform-nav a[aria-current="page"]{background:#e2f5ff;color:#075b99;box-shadow:inset 0 0 0 1px #b8e5fb}
+.language-nav a[aria-current="page"]{background:#0b3a7a;color:#fff}
+.platform-hero{border-color:#cfe5f5;background:linear-gradient(118deg,#e2f5ff 0%,#f2edff 56%,#fff0f6 100%);box-shadow:0 16px 42px #0b3a7a12}
+.platform-hero::after{border-color:#ffffffc9;background:radial-gradient(circle at 38% 40%,#ffffffc7 0 5%,#ffffff00 67%)}
+.platform-hero .eyebrow,.eyebrow{color:#087db9}.platform-hero h1{color:#0b3a7a}.platform-hero .intro{color:#4d6392}
+.environment-card{border-color:#cfe3f5;background:#fff;box-shadow:0 8px 24px #0b3a7a0d}.environment-card::before{background:#00a6f4}.environment-card:nth-child(2)::before{background:#f5303f}.environment-card:nth-child(3)::before{background:#7a4fd0}
+.environment-card h2{color:#0b3a7a}.environment-card p{color:#4d6392}.environment-card .text-link{background:#e2f5ff;color:#075b99}
+.environment-status{color:#4d6392;background:#f2f8ff;border-color:#d8e8f7}
+.principle-note{border:1px solid #f0dfb0;background:linear-gradient(110deg,#fff9e8,#fff2f6)}.principle-note strong{color:#0b3a7a}
+.learning-room{border-color:#cfe3f5;background:linear-gradient(145deg,#fff 0%,#f5fbff 100%);box-shadow:0 16px 40px #0b3a7a0d}
+.learning-room-heading h2,.activity-heading h2{color:#0b3a7a}.learning-room-intro,.activity-heading p:not(.eyebrow){color:#4d6392}
+.learning-language-control,.learning-language-control select{color:#4d6392}.learning-language-control select,.age-settings-panel select{border-color:#c5d9f2;background:#fff}
+.learning-tabs button{border-color:#c5d9f2;background:#fff;color:#4d6392}.learning-tabs button[aria-selected="true"]{border-color:#087fc2;background:#087fc2;color:#fff;box-shadow:0 4px 12px #087fc233}
+.learning-selection{border-color:#f0dfb0;background:linear-gradient(100deg,#fff8e4,#edf8ff);color:#4d6392}.learning-selection strong{color:#0b3a7a}
+.learning-tile{border-color:#d5e5f4;background:#fff;box-shadow:0 4px 14px #0b3a7a0c}.learning-tile:nth-child(4n+1) .learning-symbol{color:#087fc2}.learning-tile:nth-child(4n+2) .learning-symbol{color:#7a4fd0}.learning-tile:nth-child(4n+3) .learning-symbol{color:#e33d58}
+.learning-tile.is-selected{border-color:#00a6f4;background:linear-gradient(145deg,#e7f7ff,#f5f0ff);box-shadow:0 0 0 3px #cceeff,0 10px 24px #0b3a7a12}
+.learning-tile-label{color:#0b3a7a}.learning-tile-detail{color:#4d6392}
+.activity-explorer{border-color:#d6e7f5;background:linear-gradient(145deg,#fff 0%,#f5faff 100%)}
+.activity-picker button{border-color:#d3e4f3;background:#fff;color:#0b3a7a;box-shadow:0 5px 16px #0b3a7a0d}
+.activity-picker button:nth-child(3n+1)::before{background:#e2f5ff}.activity-picker button:nth-child(3n+2)::before{background:#fff0f2}.activity-picker button:nth-child(3n+3)::before{background:#f1ecff}
+.activity-picker button[aria-pressed="true"]{border-color:#087fc2;background:#e8f7ff;color:#075b99;box-shadow:0 0 0 2px #c5eaff,0 8px 20px #0b3a7a14}
+.activity-stage{border:1px solid #d9e8f5;background:linear-gradient(145deg,#fff 0%,#f9fcff 100%)}.activity-stage h3,.activity-stage h4{color:#0b3a7a}.activity-stage p{color:#4d6392}
+.activity-choices button,.activity-reset{border-color:#c5d9f2;background:#fff;color:#0b3a7a;box-shadow:0 3px 10px #0b3a7a0b}
+.activity-choices button[aria-pressed="true"]{border-color:#087fc2;background:#087fc2;color:#fff}.activity-reset{border-color:#087fc2;background:#087fc2;color:#fff}
+.activity-note{border-inline-start-color:#ffc400;background:#fff9e8}.count-apple{border-color:#c5d9f2;background:#fff}.garden-preview{border-color:#f0dfb0;background:#fff9e8}.seed-sequence{border-color:#d8e8f7;background:#f3faff}
+.platform-footer{border-top-color:#cfe3f5;color:#627da5}
+@media(hover:hover) and (pointer:fine){.platform-nav a:hover,.language-nav a:hover{background:#e8f6ff;color:#075b99}.learning-tile:hover{border-color:#9bd8f6}.activity-picker button:hover{border-color:#8bcff0}.environment-card .text-link:hover{background:#cceeff}}
+@media(max-width:760px){.platform-nav{border-color:#cfe3f5;background:#fff}.platform-hero{box-shadow:0 10px 28px #0b3a7a10}}
+@media(prefers-reduced-motion:reduce){.platform-nav a,.language-nav a,.learning-tile,.activity-picker button,.environment-card .text-link{transition:none!important}}
