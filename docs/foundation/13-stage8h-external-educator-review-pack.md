@@ -264,3 +264,24 @@ No score average overrides a safety or developmental blocker. “Approved” is 
 ### Review status at the time this section was added
 
 No completed educator verdicts are recorded by this section. The educator's supplied framework is accepted as the review lens; it is not evidence that the five activities have passed. The existing requirements for verified reviewer credentials, exact-version review, written decisions, remediation/retest and separate accessibility, safeguarding, language and rights gates remain in force.
+
+
+
+## 17. Current deployed review target — 8 December 2026
+
+This section supersedes the earlier deployed-target section where values differ. Use this exact Preview 8 deployment for any further controlled review; do not rely on an older screenshot, Worker version or branch-only assumption.
+
+- Review URL: https://preview-8.novakidz55.workers.dev/en/platform
+- PR/branch head: `b71562018f3e2fbe3a7830d39d46016767e87f6b`.
+- Preview 8 Worker version: `1ccbe502-7905-4836-9580-00c5d4de3ad3`.
+- Stage 8 workflow: #47865470130 — successful.
+- Production Worker build and isolated Preview 8 deployment: successful.
+- Chromium browser suite: **81 passed, 0 failed**.
+- Isolated PR validation workflow #47865491114: successful.
+- Cloudflare Pages check for the PR head: successful.
+
+The automated age-selection check confirms that the selected age band is session-local, is not saved as a child profile, and returns to the default after a fresh page load. This is a technical privacy boundary, not age assurance, identity verification or parental consent.
+
+Record this Worker version and the actual review date in every reviewer record. If Preview 8 is redeployed before or during review, verify which version the reviewer actually used and reconcile the evidence accordingly.
+
+All five activities remain drafts. This deployment and its green automated suite do not close educator, accessibility, safeguarding, localization, media-rights or owner-release gates. PR #14 remains draft/open/unmerged; production remains untouched.
