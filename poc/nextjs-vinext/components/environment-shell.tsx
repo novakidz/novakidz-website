@@ -11,7 +11,7 @@ export function EnvironmentShell({ audience, title, description, children, local
     <LocaleDocumentSync locale={locale} />
     <main className="platform-shell">
       <header className="platform-header">
-        <Link className="brand" href={`/${locale}/platform`} aria-label={copy.brandLabel}><span className="brand-mark" aria-hidden="true">N</span><span>{copy.brandLabel}</span></Link>
+        <Link className="brand" href={`/${locale}/platform`} aria-label={copy.brandLabel}><span className="brand-mark" aria-hidden="true">★</span><span>{copy.brandLabel}</span></Link>
         <div className="header-tools">
           <nav className="platform-nav" aria-label={copy.nav.platform}>
             {(Object.keys(copy.nav) as Environment[]).map((key) => <Link key={key} href={`/${locale}/${key}`} aria-current={key === environment ? "page" : undefined}>{copy.nav[key]}</Link>)}
