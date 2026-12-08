@@ -13,6 +13,17 @@ Define a safe, maintainable foundation for a global, family-centred early-learni
 2. [Database model and data dictionary](02-database-model.md)
 3. [Roles, permissions, privacy and security](03-security-and-permissions.md)
 4. [Learning content model and adaptive learning](04-learning-system.md)
+5. [Hosting compatibility proof of concept](05-hosting-compatibility-proof-of-concept.md)
+6. [Stage 8 educational content foundation](06-stage8-educational-content-foundation.md)
+7. [Stage 8D content review package](07-stage8d-content-review-package.md)
+8. [Blueprint alignment audit 1.0](08-blueprint-alignment-audit-1.0.md)
+9. [UI/UX audit 1.0](09-ui-ux-audit-1.0.md)
+10. [First merge readiness](10-first-merge-readiness.md)
+11. [Stage 8G child-facing supportive feedback](11-stage8g-child-facing-supportive-feedback.md)
+12. [Stage 8H parent-controlled age selection](12-stage8h-parent-controlled-age-selection.md)
+13. [External educator review pack](13-stage8h-external-educator-review-pack.md)
+14. [Human review gate evidence ledger](14-stage8h-gate-evidence-ledger.md)
+15. [Launch-first MVP scope and release plan](15-launch-first-mvp-scope.md)
 
 ## Proposed product environments
 
@@ -59,3 +70,8 @@ This is an implementation blueprint, not a legal opinion, final migration, SQL m
 - [Indonesia PP 17/2025](https://peraturan.bpk.go.id/Details/316698/pp-no-17-tahun-2025)
 - [Indonesia Permenkomdigi 9/2026](https://peraturan.bpk.go.id/Details/346040/permenkomdigi-no-9-tahun-2026)
 - [FTC COPPA Rule amendments (2025)](https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm)
+
+
+## Launch-first execution direction — 7 December 2026
+
+A narrow first-release scope is proposed in document 15. It prioritises the existing public site plus a controlled learning beta, while deferring accounts, persistent child data, payments and a full admin CMS. This is a delivery prioritisation proposal, not approval to deploy. The human review and production release gates remain mandatory.
