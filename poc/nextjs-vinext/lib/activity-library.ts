@@ -21,7 +21,24 @@ export type ActivityMedia = {
   rightsState: MediaRightsState;
 };
 
+export type OfflineExtensionReviewState = "draft" | "in-review" | "approved" | "published";
+export type OfflineExtension = {
+  version: number;
+  status: OfflineExtensionReviewState;
+  estimatedMinutes: number;
+  preparation: string;
+  materials: string[];
+  noMaterialAlternative: string;
+  steps: string[];
+  safetyNotes: string[];
+  inclusiveAlternatives: string[];
+  reflectionPrompts: string[];
+  translations: Record<LearningLocale, TranslationState>;
+  review: { educational: ActivityReviewState; language: ActivityReviewState; safety: ActivityReviewState; accessibility: ActivityReviewState };
+};
+
 export type LearningActivity = {
+  offlineExtension?: OfflineExtension;
   id: string;
   version: number;
   kind: ActivityKind;
@@ -69,6 +86,18 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     retryPolicy: "Offer one calm repeat, a quiet picture-naming alternative or stopping; no score or penalty.",
     completionCriteria: "The child may listen, look, point, gesture, explore with a grown-up or stop at any time.",
     accessibilityAlternatives: ["Offer a quiet picture-naming pathway, clearly separate from the listening objective.", "Allow pointing, gaze, gesture or caregiver-assisted selection.", "Keep sound optional, predictable and adult-controlled."],
+    offlineExtension: {
+      version: 1, status: "draft", estimatedMinutes: 3,
+      preparation: "Choose a familiar, comfortable room or another familiar place where a grown-up can stay with the child. Keep sounds gentle and predictable.",
+      materials: [],
+      noMaterialAlternative: "No materials are needed. The grown-up can name a familiar sound source or use a picture instead.",
+      steps: ["Pause together and listen for one comfortable everyday sound, or let the grown-up name a familiar sound source.", "Invite the child to look, point, gesture, name or simply listen.", "If the child wishes, find a safe, visible source of the sound together while staying with the grown-up."],
+      safetyNotes: ["A grown-up stays with the child throughout.", "Do not use sudden, loud or startling sounds; stop if the child is uncomfortable.", "Do not approach roads, machinery, unfamiliar animals or other sound sources that may be unsafe.", "No recording or microphone use is needed."],
+      inclusiveAlternatives: ["Use a picture or name the source instead of listening; this is a vocabulary alternative, not a listening assessment.", "Accept gaze, pointing, gesture, speech or quiet observation.", "The child may remain seated, pause or stop."],
+      reflectionPrompts: ["What did you notice?", "Would you like to look for another sound, or finish here?"],
+      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
+    },
     media: [],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
@@ -90,6 +119,18 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     retryPolicy: "Invite shared counting again without marking a response as failure or using a score.",
     completionCriteria: "The child may count, watch, point, gesture or stop; no timed completion is expected.",
     accessibilityAlternatives: ["Use large, clearly separated pictures and visible focus.", "Allow caregiver-assisted pointing, gaze or spoken counting.", "Do not require dragging or precise movement."],
+    offlineExtension: {
+      version: 1, status: "draft", estimatedMinutes: 4,
+      preparation: "A grown-up may choose a few large, familiar, age-safe household objects. Check every object first and keep it within reach.",
+      materials: ["Optional large, non-breakable household objects selected by a grown-up; no food is required."],
+      noMaterialAlternative: "Count large objects in a picture, point to visible objects in the room, or count together using fingers with adult support.",
+      steps: ["Choose up to three large, safe objects or use objects visible in a picture.", "Point to each object once while counting slowly together.", "Ask how many objects were counted, or simply enjoy counting together."],
+      safetyNotes: ["A grown-up selects and supervises all objects.", "Do not use small parts, coins, beads, food pieces or anything that could be a choking hazard.", "Do not ask the child to taste or handle food."],
+      inclusiveAlternatives: ["The child may watch, use gaze, point, gesture or count aloud.", "A grown-up can move or point to objects for a child who prefers not to touch them.", "Use a picture-based or spoken counting alternative."],
+      reflectionPrompts: ["Which object did we count first?", "Would you like to count them another way?"],
+      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
+    },
     media: [],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
@@ -111,6 +152,18 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     retryPolicy: "No retry requirement; the child may change, add to or leave the creation freely.",
     completionCriteria: "The child may explore, create, share, finish or leave at any time. Choices are held only in the current page state and are not saved, uploaded or shared.",
     accessibilityAlternatives: ["Use large selectable elements instead of precision drawing.", "Allow pointing, gaze, speech or caregiver-assisted selection.", "Provide an offline paper alternative with adult-selected, age-appropriate materials."],
+    offlineExtension: {
+      version: 1, status: "draft", estimatedMinutes: 5,
+      preparation: "Invite the child to imagine a garden together. Paper and drawing are optional; no physical gardening materials are needed.",
+      materials: ["Optional paper and age-appropriate drawing materials selected and supervised by a grown-up."],
+      noMaterialAlternative: "Imagine or describe a garden together, or point to features in a suitable picture.",
+      steps: ["Ask what the child might like to see in an imagined garden.", "Invite the child to draw, describe, gesture, point or simply imagine any idea.", "Follow the child's ideas without correcting or requiring a finished picture.", "Offer to add another idea or finish whenever the child is ready."],
+      safetyNotes: ["Drawing materials are optional and must be selected and supervised by a grown-up.", "Do not require handling seeds, soil, fertiliser, tools, unknown plants or small loose craft parts."],
+      inclusiveAlternatives: ["Offer conversation, pointing, gaze or caregiver-assisted drawing instead of independent drawing.", "The child may observe, imagine silently, pause or stop.", "Use large, easy-to-handle materials only if the grown-up has checked them."],
+      reflectionPrompts: ["What would you like in your garden?", "Would you like to tell me about one idea?"],
+      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
+    },
     media: [],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
@@ -132,6 +185,18 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     retryPolicy: "Move between pictures only by choice; no timed sequence or score.",
     completionCriteria: "The child may look, point, notice a change or stop. A grown-up prepares and supervises any real-world observation.",
     accessibilityAlternatives: ["Provide text descriptions for each picture and caregiver narration.", "Use clear high-contrast illustrations and simple controls.", "Do not require handling seeds, soil, tools or small objects."],
+    offlineExtension: {
+      version: 1, status: "draft", estimatedMinutes: 4,
+      preparation: "Choose a picture of a plant or an established plant that a grown-up can show safely. The child does not need to handle it.",
+      materials: ["Optional picture of a plant or an established plant observed with a grown-up."],
+      noMaterialAlternative: "Talk about the four pictures already shown in the digital activity, or imagine how a plant might change.",
+      steps: ["Look together at a picture or an established plant.", "Invite the child to notice a visible feature such as a leaf, stem or colour.", "Compare what is visible now with one of the growth pictures.", "Let the child point, describe, ask a question or finish."],
+      safetyNotes: ["A grown-up selects the plant and supervises the observation.", "Do not handle loose seeds, small parts, soil additives, fertiliser, tools or unknown plants.", "Do not taste any plant or plant part."],
+      inclusiveAlternatives: ["Use a clear picture and spoken description instead of touching or approaching a plant.", "Accept looking, pointing, gesture or caregiver narration.", "The child may remain seated and stop at any time."],
+      reflectionPrompts: ["What looks different?", "What part of the plant did you notice?"],
+      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
+    },
     media: [],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
@@ -153,6 +218,18 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
     retryPolicy: "Keep the conversation optional and non-judgemental; never request personal disclosure.",
     completionCriteria: "End whenever the child or caregiver is ready. The child is not responsible for fixing another person's feelings or intervening.",
     accessibilityAlternatives: ["Accept speech, gesture, pointing, listening or silence.", "The grown-up can read or describe the scenario without an image.", "Offer a pause or stop at any time."],
+    offlineExtension: {
+      version: 1, status: "draft", estimatedMinutes: 4,
+      preparation: "A grown-up may revisit the simple blocks scenario or choose a neutral everyday example. Keep the conversation brief and optional.",
+      materials: [],
+      noMaterialAlternative: "No materials are needed. The grown-up can describe the scenario or simply talk about different ways people may feel.",
+      steps: ["The grown-up describes the blocks scenario in a calm, neutral way.", "Invite the child to consider one or more possible feelings, or to listen without answering.", "Offer possible responses such as asking whether help is wanted, giving space or asking a trusted grown-up.", "Thank the child for exploring the idea together and finish whenever either person is ready."],
+      safetyNotes: ["Do not ask the child to disclose a personal experience or identify a real person.", "The child is not responsible for fixing another person's feelings or intervening.", "Accept silence, uncertainty, a different interpretation or stopping."],
+      inclusiveAlternatives: ["Use pictures, gesture, pointing, speech or listening.", "The grown-up may model more than one possible feeling without presenting one correct answer.", "Skip the reflection or end the activity whenever the child wishes."],
+      reflectionPrompts: ["What are some ways someone might feel?", "Who could help if someone needs support?"],
+      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
+    },
     media: [],
     translations: { en: "draft", ar: "not-started", id: "not-started" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
@@ -299,6 +376,22 @@ export function validateActivityLibrary(activities: readonly LearningActivity[] 
     if (feedbackKeys !== "encouragement,invitation,scaffold" || Object.values(activity.feedback).some((message) => !message.trim())) errors.push(`Invalid supportive feedback contract: ${activity.id}`);
     if (activity.childInstructions.length === 0 || activity.successCriteria.length === 0) errors.push(`Missing instructions or success criteria: ${activity.id}`);
     if (activity.accessibilityAlternatives.length === 0) errors.push(`Missing accessibility alternatives: ${activity.id}`);
+    if (activity.offlineExtension) {
+      const extension = activity.offlineExtension;
+      if (!Number.isInteger(extension.version) || extension.version < 1) errors.push(`Invalid offline extension version: ${activity.id}`);
+      if (extension.estimatedMinutes < 1 || extension.estimatedMinutes > 20) errors.push(`Offline extension duration outside child-friendly bounds: ${activity.id}`);
+      if (!extension.preparation.trim() || !extension.noMaterialAlternative.trim()) errors.push(`Missing offline preparation or no-material alternative: ${activity.id}`);
+      if (extension.steps.length < 2 || extension.steps.some((step) => !step.trim())) errors.push(`Incomplete offline steps: ${activity.id}`);
+      if (extension.safetyNotes.length === 0 || extension.safetyNotes.some((note) => !note.trim())) errors.push(`Missing offline safety notes: ${activity.id}`);
+      if (extension.inclusiveAlternatives.length === 0 || extension.inclusiveAlternatives.some((alternative) => !alternative.trim())) errors.push(`Missing offline inclusion alternatives: ${activity.id}`);
+      if (extension.reflectionPrompts.some((prompt) => !prompt.trim())) errors.push(`Invalid offline reflection prompt: ${activity.id}`);
+      if (extension.status === "published" && (Object.values(extension.review).some((state) => state !== "approved" && state !== "published") || Object.values(extension.translations).some((state) => state !== "approved"))) {
+        errors.push(`Published offline extension has incomplete review or translations: ${activity.id}`);
+      }
+      if (Object.values(extension.translations).some((state) => state === "approved") && extension.review.language !== "approved" && extension.review.language !== "published") {
+        errors.push(`Approved offline translation without language review: ${activity.id}`);
+      }
+    }
     const isPublished = Object.values(activity.review).some((state) => state === "published");
     if (isPublished && Object.values(activity.review).some((state) => state !== "approved" && state !== "published")) {
       errors.push(`Published activity has incomplete review: ${activity.id}`);
