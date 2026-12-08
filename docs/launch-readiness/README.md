@@ -427,3 +427,30 @@ This was a source-level pass over known files, not a complete Git tree enumerati
 - **Rights cleared:** none of these items is marked cleared by this inspection. This means evidence has not yet been collected; it does not mean the assets are necessarily unlicensed.
 - **Still required:** enumerate the complete repository tree and all static/build output assets; inspect every route and dependency asset; obtain source/licence/assignment evidence; confirm font family files and licences; check YouTube content rights and child suitability; record third-party data flows; replace anything whose rights or suitability cannot be verified.
 - **Release rule:** keep the asset-rights gate open until every asset actually shipped in the selected release has an evidence-backed decision.
+
+## 14. Initial dependency and licence metadata inventory — 9 December 2026
+
+### Scope
+
+The Stage 8 application has its own package manifest and lockfile at `poc/nextjs-vinext/package.json` and `poc/nextjs-vinext/package-lock.json`. The root README states that the separate static homepage has no package manifest or build step. This section records a lockfile metadata inspection only; it is not a software-composition analysis, legal licence opinion, vulnerability scan or confirmation of the final deployed dependency set.
+
+### Lockfile observations
+
+- Lockfile format: npm lockfile version 3.
+- Package records inspected: 341 non-root package entries.
+- Every inspected package record includes a `license` metadata field.
+- Licence metadata counts by exact declared expression: MIT (206); Apache-2.0 (61); LGPL-3.0-or-later (30); MPL-2.0 (15); ISC (6); BSD-3-Clause (4); MIT OR Apache-2.0 (2); Apache-2.0 AND LGPL-3.0-or-later AND MIT (3); Apache-2.0 AND LGPL-3.0-or-later (9); CC0-1.0 (1); CC-BY-4.0 (1); BlueOak-1.0.0 (1); BSD-2-Clause (1); 0BSD (1).
+- The LGPL and compound licence entries are concentrated in `@img/sharp-*` / `sharp-libvips` platform packages, including nested copies. Their presence in the lockfile does not establish that each platform package is installed in or shipped with the production Worker. The actual dependency graph, build output and distribution obligations must be reviewed.
+- The lockfile records package versions, registry tarball URLs, integrity hashes and declared licence expressions. It does not include the full text of each licence or prove that upstream metadata is accurate.
+- No `.github/dependabot.yml` or root `SECURITY.md` was found at those exact paths in this repository ref. This does not rule out other security workflows or hosting-provider controls.
+
+### Required follow-up
+
+- [ ] Generate a software bill of materials (SBOM) from the exact release commit and production build, including direct/transitive dependencies and platform-specific optional packages.
+- [ ] Review the LGPL and compound licence packages with counsel or a qualified open-source compliance reviewer; determine whether they are build-only, optional, dynamically linked or distributed.
+- [ ] Preserve full licence texts and required notices for all dependencies actually shipped.
+- [ ] Run a current vulnerability scan against the exact lockfile and deployed dependency graph; triage severity, exploitability and available fixes.
+- [ ] Confirm automated dependency update and security advisory ownership; decide whether to add Dependabot or an equivalent monitored process.
+- [ ] Record tool, database/update date, exact commit, findings, exceptions, remediation and reviewer sign-off.
+
+**Disposition:** preliminary lockfile metadata inventory completed; dependency licence compliance and vulnerability status remain unverified. Do not describe dependencies as fully audited or security-cleared.
