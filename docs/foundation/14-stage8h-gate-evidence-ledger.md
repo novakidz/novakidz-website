@@ -575,10 +575,10 @@ This addendum supersedes earlier branch-head, workflow and preview-version snaps
 
 - Repository: `novakidz/novakidz-website`.
 - Branch: `stage8/educational-content-foundation`.
-- PR #14 head: `25f3de6cc8d374f066d822be0240600a85b83f04`.
-- PR #14 remains open, draft, based on `main`, and unmerged.
-- Stage 8 educational-content workflow run #109 (run ID `48162791425`): completed successfully on the exact PR head. Dependency installation, production Worker build, Preview 8 deployment, Chromium installation and the complete browser-test step all succeeded.
-- Isolated vinext PR validation (run ID `48162801713`): completed successfully on the exact PR head. Dependency installation, production Worker build, Chromium installation and browser tests all succeeded.
+- Application commit tested: `25f3de6cc8d374f066d822be0240600a85b83f04`.
+- Current PR #14 head after three documentation-only follow-up commits: `15abe535abf6a4e93b7477240754dce0b391b167`. PR #14 remains open, draft, based on `main`, and unmerged.
+- Stage 8 educational-content workflow run #109 (run ID `48162791425`): completed successfully on the application commit before the documentation-only follow-ups. Dependency installation, production Worker build, Preview 8 deployment, Chromium installation and the complete browser-test step all succeeded.
+- Isolated vinext PR validation (run ID `48162801713`): completed successfully on the same application commit. Dependency installation, production Worker build, Chromium installation and browser tests all succeeded.
 - The PR validation workflow is build/test-only and contains no deployment step. The Stage 8 push workflow deploys only to the separately named `preview-8` Worker; it does not target production.
 - Review threads: none returned at this checkpoint. Formal review submissions: none returned. This is not evidence that human review gates have passed.
 
