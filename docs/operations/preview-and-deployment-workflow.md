@@ -90,7 +90,7 @@ The following live Cloudflare control-plane state was checked for the connected 
 - Latest checked deployment routes 100% to Worker version 40 (`2fecaaa6-fddf-4e66-882b-fc865cc59b55`).
 - workers.dev subdomain and preview deployments are enabled.
 - The Stage 8 GitHub Actions workflow names only `preview-8` before deploying. The PR validation workflow builds and tests but does not deploy.
-- The Stage 8 workflow currently deploys the successful build to the isolated Worker before running the browser tests. A failing browser suite therefore does not automatically roll back the preview deployment. This is acceptable for a review-only isolated Worker but must not be mistaken for a promotion/production release process.
+- The Stage 8 workflow now runs the complete Chromium browser suite before deploying to the isolated Worker. Preview deployment steps are guarded by `success()`, so a failed build, Chromium installation or browser test prevents a new Preview 8 deployment. This is a preview promotion safeguard, not a production release process.
 
 ### Controls and limitations
 
