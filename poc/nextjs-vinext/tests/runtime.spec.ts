@@ -521,7 +521,7 @@ test("small accent eyebrow text uses a contrast-safe foreground on the light sur
   await page.goto("/en/play");
   const eyebrow = page.locator(".activity-heading .eyebrow");
   await expect(eyebrow).toBeVisible();
-  await expect(eyebrow).toHaveCSS("color", "rgb(40, 120, 111)");
+  await expect(eyebrow).toHaveCSS("color", "rgb(8, 125, 185)");
 });
 
 
