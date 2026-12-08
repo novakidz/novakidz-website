@@ -187,3 +187,20 @@ This update supersedes earlier Stage 8H validation details above where they conf
 - Owner iPhone retest of the latest Preview 8 build remains pending. Native Indonesian and Arabic review, accessibility/assistive-technology testing, safeguarding review, production-boundary confirmation and explicit owner approval remain open.
 
 **Decision: AMBER — latest isolated application code is technically validated and deployed, but merge and production release are not approved.** Keep PR #14 draft and unmerged. No production website, domain, DNS, database or production deployment was changed.
+
+
+## Verified Stage 8H update — 9 December 2026
+
+This addendum supersedes earlier engineering-head and workflow snapshots above.
+
+- Exact PR #14 head: `25f3de6cc8d374f066d822be0240600a85b83f04`; PR remains open, draft, unmerged and based on `main`.
+- Stage 8 workflow run #109 (run ID `48162791425`) succeeded on the exact head, including production Worker build, isolated Preview 8 deployment and full browser-test step.
+- Isolated vinext PR validation (run ID `48162801713`) succeeded on the exact head, including production Worker build and browser tests.
+- Cloudflare Pages project settings were read directly: production branch `main`; preview deployments enabled for all branches; build command `exit 0`; destination `.`. The canonical Pages production deployment is separate from the Stage 8 branch.
+- Pages preview deployment `e8aff046` completed successfully from the Stage 8 head, but it is not the application runtime preview because the Pages project build command is `exit 0`. The actual vinext product review environment is the isolated `preview-8` Worker.
+- Cloudflare control plane confirms `preview-8` version 40 (`2fecaaa6-fddf-4e66-882b-fc865cc59b55`) is deployed at 100% traffic.
+- The Workers.dev subdomain is enabled. Private-preview/Cloudflare Access restrictions were not verified; treat the URL as potentially public and use no real child/family data or secrets.
+- Direct live-route rendering and the owner's PC review remain unverified/pending. Automated Playwright tests passed against the locally built Worker; they do not replace live visual inspection.
+- No merge, production deployment, domain/DNS change or activity publication was performed.
+
+**Decision remains AMBER.** The exact-head technical checks are green, but the educator evidence, safeguarding, formal accessibility, independent locale reviews, asset rights, privacy/legal review, production routing/architecture/rollback confirmation and owner release approval remain open. Keep PR #14 draft and unmerged.
