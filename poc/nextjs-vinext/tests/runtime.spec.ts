@@ -165,6 +165,50 @@ test("first three pilot activity drafts use supportive feedback and clear non-co
   }
 });
 
+
+test("Stage 9 offline extension drafts are complete, safe-labelled and remain unpublished", () => {
+  const pilotIds = [
+    "activity-sound-hunt-001",
+    "activity-count-the-fruit-001",
+    "activity-imagine-a-garden-001",
+    "activity-seed-to-plant-001",
+    "activity-kindness-cards-001",
+  ];
+  const pilots = pilotIds.map((id) => DRAFT_ACTIVITIES.find((activity) => activity.id === id));
+  expect(pilots.every(Boolean)).toBe(true);
+  for (const activity of pilots) {
+    expect(activity?.offlineExtension).toBeDefined();
+    const extension = activity!.offlineExtension!;
+    expect(extension.version).toBe(1);
+    expect(extension.status).toBe("draft");
+    expect(extension.estimatedMinutes).toBeGreaterThan(0);
+    expect(extension.preparation.trim().length).toBeGreaterThan(0);
+    expect(extension.noMaterialAlternative.trim().length).toBeGreaterThan(0);
+    expect(extension.steps.length).toBeGreaterThanOrEqual(2);
+    expect(extension.safetyNotes.length).toBeGreaterThan(0);
+    expect(extension.inclusiveAlternatives.length).toBeGreaterThan(0);
+    expect(extension.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
+    expect(extension.review).toEqual({ educational: "draft", language: "draft", safety: "draft", accessibility: "draft" });
+  }
+  expect(validateActivityLibrary()).toEqual({ valid: true, errors: [] });
+});
+
+test("offline extension validator rejects incomplete content and premature publication", () => {
+  const base = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-count-the-fruit-001");
+  if (!base?.offlineExtension) throw new Error("Count the Fruit offline extension is missing");
+  const incomplete = { ...base, offlineExtension: { ...base.offlineExtension, safetyNotes: [] } };
+  expect(validateActivityLibrary([incomplete]).errors).toContain("Missing offline safety notes: activity-count-the-fruit-001");
+  const premature = {
+    ...base,
+    offlineExtension: {
+      ...base.offlineExtension,
+      status: "published" as const,
+      review: { ...base.offlineExtension.review, educational: "published" as const },
+    },
+  };
+  expect(validateActivityLibrary([premature]).errors).toContain("Published offline extension has incomplete review or translations: activity-count-the-fruit-001");
+});
+
 test("activity validator rejects objective links outside the activity age bands", () => {
   const countActivity = DRAFT_ACTIVITIES.find((activity) => activity.id === "activity-count-the-fruit-001");
   if (!countActivity) throw new Error("Count the Fruit draft is missing");
