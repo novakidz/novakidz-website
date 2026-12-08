@@ -169,17 +169,25 @@ test("Arabic activity groups retain RTL semantics and translated feedback", asyn
 });
 
 
-test("unavailable age groups are not described as reviewed or approved", async ({ page }) => {
+test("unavailable age groups are not described as reviewed or approved in all interface locales", async ({ page }) => {
   await page.goto("/en/play");
   await page.locator(".age-settings > summary").click();
   await page.getByLabel("Child's age group").selectOption("6-8");
-  const notice = page.getByRole("status");
-  await expect(notice).toContainText("Activities for this age group are not available yet.");
-  await expect(notice).not.toContainText("Reviewed activities");
+  const englishNotice = page.getByRole("status");
+  await expect(englishNotice).toContainText("Activities for this age group are not available yet.");
+  await expect(englishNotice).not.toContainText("Reviewed activities");
 
-  await page.getByLabel("Learning language").selectOption("id");
-  await expect(notice).toContainText("Aktivitas untuk kelompok usia ini belum tersedia.");
+  await page.goto("/id/play");
+  await page.locator(".age-settings > summary").click();
+  await page.getByLabel("Kelompok usia anak").selectOption("6-8");
+  const indonesianNotice = page.getByRole("status");
+  await expect(indonesianNotice).toContainText("Aktivitas untuk kelompok usia ini belum tersedia.");
+  await expect(indonesianNotice).not.toContainText("Aktivitas yang telah ditinjau");
 
-  await page.getByLabel("Learning language").selectOption("ar");
-  await expect(notice).toContainText("لا تتوفر أنشطة لهذه الفئة العمرية بعد.");
+  await page.goto("/ar/play");
+  await page.locator(".age-settings > summary").click();
+  await page.getByLabel("الفئة العمرية للطفل").selectOption("6-8");
+  const arabicNotice = page.getByRole("status");
+  await expect(arabicNotice).toContainText("لا تتوفر أنشطة لهذه الفئة العمرية بعد.");
+  await expect(arabicNotice).not.toContainText("أنشطة تمت مراجعتها");
 });
