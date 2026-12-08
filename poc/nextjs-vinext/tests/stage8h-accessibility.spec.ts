@@ -167,3 +167,19 @@ test("Arabic activity groups retain RTL semantics and translated feedback", asyn
   await expect(page.getByRole("status")).toContainText("في حديقتك");
   await expect(page.getByRole("status")).toContainText("زهرة");
 });
+
+
+test("unavailable age groups are not described as reviewed or approved", async ({ page }) => {
+  await page.goto("/en/play");
+  await page.locator(".age-settings > summary").click();
+  await page.getByLabel("Child's age group").selectOption("6-8");
+  const notice = page.getByRole("status");
+  await expect(notice).toContainText("Activities for this age group are not available yet.");
+  await expect(notice).not.toContainText("Reviewed activities");
+
+  await page.getByLabel("Learning language").selectOption("id");
+  await expect(notice).toContainText("Aktivitas untuk kelompok usia ini belum tersedia.");
+
+  await page.getByLabel("Learning language").selectOption("ar");
+  await expect(notice).toContainText("لا تتوفر أنشطة لهذه الفئة العمرية بعد.");
+});
