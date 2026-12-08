@@ -66,3 +66,36 @@ The future NovaKidz application should be built and tested as a separate project
 - [ ] User approves the exact settings change.
 - [ ] Settings changed and both production and preview URLs tested.
 
+
+
+## Verified Stage 8H environment update — 9 December 2026
+
+The following live Cloudflare control-plane state was checked for the connected NovaKidz account. This supersedes the earlier statement above that Pages settings had not yet been verified.
+
+### Existing public Pages project
+
+- Project: `novakidz`; Pages subdomain: `novakidz.pages.dev`.
+- GitHub source: `novakidz/novakidz-website`.
+- Production branch: `main`.
+- Preview deployments: enabled for all branches.
+- Production deployments: enabled for the production branch.
+- Pages build command: `exit 0`; destination directory: repository root (`.`).
+- Canonical production deployment is a separate `main` deployment. The Pages preview generated from the Stage 8 branch is not the intended running vinext application preview; do not use it as a substitute for Preview 8.
+
+### Isolated application Worker
+
+- Dedicated Worker name: `preview-8`.
+- Review base URL: https://preview-8.novakidz55.workers.dev
+- Application routes: `/en/platform` and `/en/play`.
+- Latest checked deployment routes 100% to Worker version 40 (`2fecaaa6-fddf-4e66-882b-fc865cc59b55`).
+- workers.dev subdomain and preview deployments are enabled.
+- The Stage 8 GitHub Actions workflow names only `preview-8` before deploying. The PR validation workflow builds and tests but does not deploy.
+- The Stage 8 workflow currently deploys the successful build to the isolated Worker before running the browser tests. A failing browser suite therefore does not automatically roll back the preview deployment. This is acceptable for a review-only isolated Worker but must not be mistaken for a promotion/production release process.
+
+### Controls and limitations
+
+- No Pages settings, DNS records, custom domains, production routes or production deployments were changed during this verification.
+- The Worker control-plane deployment and version are verified. A direct live-route visual check and owner-PC review remain outstanding.
+- Cloudflare Access/private-preview policy was not verified. Treat the preview URL as potentially accessible to anyone who has it; do not enter real child/family data, credentials or secrets.
+- Do not narrow Pages preview branch settings or change production deployment controls as part of Stage 8H without a separately approved change. No such change is needed for the current isolated preview.
+
