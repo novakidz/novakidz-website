@@ -1,0 +1,249 @@
+# NovaKidz — Launch Readiness Pack
+
+**Status:** Working pack; not evidence of completed independent reviews  
+**Product stage:** Stage 8 preview  
+**Prepared:** 8 December 2026  
+**Scope:** Five currently exposed draft activities; English, Indonesian and Arabic/RTL; no production release authorisation.
+
+## 1. Current technical baseline
+
+- Latest Stage 8 CI workflow: run 48174163189 — passed.
+- Production Worker bundle build and local Worker/browser tests — passed.
+- Isolated Preview 8 Worker deployment — completed.
+- Cloudflare deployment confirms Preview 8 version 42 is active at 100%.
+- Preview routes:
+  - Platform: https://preview-8.novakidz55.workers.dev/en/platform
+  - Learning Room: https://preview-8.novakidz55.workers.dev/en/play
+
+This establishes a successful preview build and deployment, not production readiness, independent child-safety approval, WCAG conformance, legal compliance or educator endorsement.
+
+## 2. Five-activity educator review
+
+Review each activity separately. Reviewers should have relevant early-childhood education, child development, speech/language, special education or curriculum expertise appropriate to the activity. Record qualifications and conflicts of interest.
+
+| Activity | Age | Main learning intent | Specific review focus |
+|---|---:|---|---|
+| The Little Sound Hunt | 2–3 | Attend to a familiar sound and connect it with a picture | Adult co-play, gentle predictable sound, no requirement to speak, distinction between listening and picture-naming alternative |
+| Count the Fruit | 3–4 | One-to-one correspondence when counting three pictured apples | Age-appropriate number concept, clear item spacing, no precision dragging, non-punitive feedback |
+| Imagine a Garden | 4–5 | Open-ended creative expression | Genuine openness, no single expected answer, child agency, optional offline drawing/materials |
+| From Seed to Plant | 4–5 | Notice visible changes in a still-picture plant-growth sequence | Scientific accuracy, avoid overstating causal understanding, no handling of loose seeds or small parts |
+| A Kindness Moment | 3–5 | Consider possible feelings and caring responses | Multiple valid interpretations, no forced disclosure, no responsibility placed on child to solve others' feelings, safe trusted-adult framing |
+
+### Reviewer record — duplicate for each activity
+
+- Activity title / ID / version:
+- Reviewer name and role:
+- Relevant qualifications and experience:
+- Date and review environment/device:
+- Learning objective: Is it clear, developmentally appropriate and observable?
+- Age fit: Too easy, appropriate, too difficult, or mixed?
+- Instructions: Understandable to a child with adult support?
+- Adult role: Clear, realistic and appropriately bounded?
+- Feedback: Encouraging, non-shaming and non-competitive?
+- Inclusion: Can children participate through speech, gesture, gaze, pointing, assisted selection or observation where appropriate?
+- Risks or unintended interpretations:
+- Required changes (severity, exact wording/element, owner):
+- Recommendation: Approve / approve after changes / reject for this release.
+- Reviewer signature and date:
+
+**Release rule:** no activity is approved based solely on this template. Keep all activities unpublished until an appropriately qualified reviewer has completed and signed the record and all critical findings are closed.
+
+## 3. Child safeguarding review
+
+A suitably qualified child-safeguarding reviewer must complete and sign this assessment. The checklist is a starting point, not a substitute for a jurisdiction-specific safeguarding policy.
+
+### Product and interaction risks
+- [ ] Adult involvement and supervision expectations are clear at entry and within each activity.
+- [ ] No activity asks a child to disclose secrets, contact strangers, share personal information, or keep an interaction from a caregiver.
+- [ ] No manipulative streaks, countdowns, rewards for prolonged use, public rankings or pressure to continue.
+- [ ] Every activity can be paused or exited without penalty.
+- [ ] Social-emotional prompts do not make children responsible for fixing another person's feelings or intervening in unsafe situations.
+- [ ] Offline materials and actions are age-appropriate, checked by an adult and free from choking, sharp, toxic, hot or other foreseeable hazards.
+- [ ] Audio, motion, flashing, animation and sensory effects are gentle, predictable, controllable and avoidable.
+- [ ] No child-generated content is uploaded, publicly shared or stored unless separately assessed and explicitly approved.
+- [ ] No direct messaging, stranger contact, user-generated public profiles or unmoderated community features are present in this release.
+- [ ] Escalation route exists for a safeguarding concern, harmful content report or suspected incident.
+
+### Governance and operations
+- [ ] Named safeguarding lead and deputy are appointed.
+- [ ] Written safeguarding policy, staff/contractor code of conduct and incident response procedure are approved.
+- [ ] Staff/contractor access is least-privilege and appropriate background checks are considered where lawful and relevant.
+- [ ] Clear process exists for receiving, recording, escalating and responding to concerns.
+- [ ] Emergency contacts and referral pathways are verified for each launch jurisdiction.
+- [ ] Reviewer records residual risks and signs a release recommendation.
+
+**Reviewer / credentials / date / version assessed:**  
+**Findings and remediation references:**  
+**Residual risk decision:**  
+**Signed recommendation:** Approve / approve with conditions / do not approve.
+
+## 4. Accessibility verification plan
+
+Automated browser checks are useful but do not establish WCAG conformance. Test the actual preview with representative assistive technologies and devices.
+
+### Manual test matrix
+- [ ] Keyboard-only: all controls reachable, logical order, visible focus, no keyboard trap.
+- [ ] Screen reader: meaningful page titles, headings, control names, instructions, status and feedback announcements.
+- [ ] Zoom and reflow: 200% and 400% where applicable; no loss of content or functionality at narrow widths.
+- [ ] Contrast: text, controls, focus indicators and meaningful graphics meet the chosen WCAG 2.2 AA criteria.
+- [ ] Touch: targets are comfortably operable; no interaction depends on fine motor precision.
+- [ ] Motion and sensory: reduced-motion preferences respected; no unexpected sound, flashing or autoplay.
+- [ ] Cognitive accessibility: plain language, consistent navigation, short instructions, predictable feedback and adequate response time.
+- [ ] Arabic: right-to-left reading order, punctuation, mixed numerals and alignment verified in real content.
+- [ ] Language changes: correct document language and pronunciation behavior for English, Indonesian and Arabic.
+- [ ] Alternatives: images have appropriate text alternatives; decorative images are ignored by assistive tech; non-text cues have text equivalents.
+- [ ] Error and completion states are understandable without relying on colour alone.
+
+### Suggested test coverage
+Record exact OS, browser, device, assistive technology and version. Include at minimum:
+- Desktop: Windows + Chrome/Edge + NVDA; macOS + Safari + VoiceOver.
+- Mobile: iOS Safari + VoiceOver; Android Chrome + TalkBack.
+- Tablet/small viewport: touch, orientation and reflow.
+- Languages: en, id, ar across platform and learning-room routes.
+
+For each defect record: page/route, locale, device/AT, reproduction steps, expected result, actual result, severity, owner, fix commit and retest result.
+
+**Accessibility reviewer / experience / date / scope / findings / sign-off:**  
+Do not describe the product as WCAG-certified unless a competent assessment supports that claim.
+
+## 5. Language and RTL review
+
+English, Indonesian and Arabic are distinct review streams. Machine translation or a fluent general reviewer alone is not enough for child-facing educational language.
+
+For every exposed activity and shared interface string:
+- [ ] Meaning and learning objective preserved, not merely literal wording.
+- [ ] Vocabulary natural for the target age and local context.
+- [ ] Adult guidance is clear and culturally appropriate.
+- [ ] Instructions remain short, warm and non-coercive.
+- [ ] No unintended shame, stereotypes, religious/cultural assumptions or ambiguous safety directions.
+- [ ] Numerals, punctuation, pluralisation and age labels are correct.
+- [ ] Arabic text is reviewed by a native/qualified Arabic editor; RTL layout, mixed-direction text, punctuation and controls tested.
+- [ ] Indonesian is reviewed by a native/qualified Indonesian editor; register is suitable for caregivers and young children.
+- [ ] UI truncation, wrapping, buttons, cards and reading order checked on phone and desktop.
+
+### Language sign-off record
+Locale / reviewer / native or professional qualification / activities and strings covered / date / issues / corrections commit / retest / approval.
+
+**Do not mark a locale approved until every exposed child-facing string and activity has been reviewed.** Current source catalogue marks Arabic and Indonesian translations as not started; this is a real release blocker, not a cosmetic task.
+
+## 6. Media provenance and rights register
+
+The five Stage 8 exposed activities currently have no activity-level media entries in the catalogue. This is not proof that the entire website contains no third-party assets. Audit every image, icon, font, illustration, sound, video, template and other bundled asset in the full product.
+
+Create one row per asset:
+
+| Field | Required evidence |
+|---|---|
+| Asset ID / file path | Stable identifier and exact repository path |
+| Product use | Route, activity, screen and purpose |
+| Creator / rights holder | Name or organisation |
+| Source | Original file, commissioned work or exact source URL |
+| Licence / contract | Licence name and copy, or signed assignment/permission |
+| Scope | Commercial use, modification, web/app, territories, duration |
+| Attribution | Exact required wording and placement |
+| Restrictions | Model releases, trademarks, editorial-only, AI terms, sublicensing |
+| Verification | Reviewer, date, evidence location |
+| Decision | Cleared / replace / pending |
+
+- [ ] Inventory assets from source, public and admin routes, dependencies and build output.
+- [ ] Confirm fonts, icons and illustration packs have appropriate commercial/product licences.
+- [ ] Confirm commissioned work includes written rights and any required model/guardian releases.
+- [ ] Remove or replace any asset whose provenance or rights cannot be verified.
+- [ ] Preserve licence copies and source evidence in a controlled project location.
+
+**Release rule:** no unresolved rights status for assets shipped in the release.
+
+## 7. Privacy and child-data review
+
+This is a technical and legal review gate, not a statement that the current prototype is legally compliant.
+
+### Current implementation boundary to verify
+The prior scoped source review found no app-level analytics, browser storage, cookies, external data requests or child audio capture in the reviewed components. That scan did not cover every dependency, hosting configuration, network log, DNS/CDN service, operational access path or legal obligation. Revalidate against the exact release commit.
+
+### Review checklist
+- [ ] Define the launch countries and age range before legal review.
+- [ ] Map every data element, source, purpose, recipient, storage location, retention period and deletion path.
+- [ ] Confirm whether hosting, CDN, security logs, error monitoring, fonts, embeds or third-party scripts receive IP addresses, device data or identifiers.
+- [ ] Confirm whether any child or caregiver data is collected directly or indirectly.
+- [ ] Minimise collection; do not add accounts, profiling, behavioural advertising or analytics without a new privacy and child-safety assessment.
+- [ ] Review caregiver consent, age assurance (if applicable), transparency and parental rights requirements for each jurisdiction.
+- [ ] Review cross-border transfers, processors, contracts, security controls, retention and incident/breach obligations.
+- [ ] Provide clear privacy notices for caregivers in supported languages.
+- [ ] Verify data subject request and deletion workflows where applicable.
+- [ ] Complete a DPIA or equivalent child-focused privacy risk assessment if required or prudent.
+- [ ] Obtain written legal review from counsel qualified in the actual launch jurisdictions.
+
+**Required decision:** list each intended launch jurisdiction and obtain a written go/no-go from qualified counsel. Do not infer compliance from the absence of user accounts.
+
+## 8. Production operations and release controls
+
+- [ ] Confirm production account, domain, DNS, routing and environment separation.
+- [ ] Confirm secrets and credentials are not exposed to client bundles or preview environments.
+- [ ] Define monitoring, alert ownership, log access and retention.
+- [ ] Document incident severity, response contacts and escalation.
+- [ ] Test rollback procedure and identify last known-good release.
+- [ ] Confirm backups/recovery for any production data introduced later.
+- [ ] Confirm security/dependency scanning and patch ownership.
+- [ ] Confirm support/contact channel for caregivers and educators.
+- [ ] Verify legal pages, privacy notice, terms and contact details.
+- [ ] Run final regression tests against the exact release candidate.
+- [ ] Record release commit, Worker version, test evidence and signed approvals.
+
+**Release remains blocked until the owner explicitly approves production deployment and activity publication.** PR #14 must remain unmerged until separately authorised.
+
+## 9. Stage 9 — planning proposal only
+
+Stage 9 should strengthen NovaKidz's core promise: learning that continues beyond the screen. The next stage should not default to adding more screen time or engagement mechanics.
+
+### Proposed priorities
+**P0 — Release foundation**
+- Close Stage 8 review gates and establish a repeatable content approval process.
+- Add a caregiver-facing explanation of learning intent, adult role and offline extension.
+- Establish quality metrics that measure learning opportunities and safe use, not minutes watched or daily streaks.
+
+**P1 — Parent and educator support**
+- Curated offline activity cards linked to each learning objective.
+- Simple caregiver guidance: what to notice, how to support, when to stop.
+- Educator review workspace and versioned content approval records (internal-only until privacy and access design is approved).
+
+**P2 — Learning pathways**
+- Age-appropriate, flexible pathways across language, maths, creativity, science and social-emotional learning.
+- Optional, non-punitive recommendations that do not create child profiles by default.
+- Accessibility and multilingual parity built into acceptance criteria.
+
+**P3 — Expansion candidates (research first)**
+- Parent/educator resource library.
+- Printable/offline mission packs.
+- Carefully bounded real-world discovery activities.
+- Any profiles, messaging, creator content, community features, recommendation engines or data-driven personalisation require separate privacy, safeguarding, moderation and security design before consideration.
+
+### Stage 9 success measures
+- Educator-rated developmental appropriateness and clarity.
+- Caregiver understanding of the offline extension.
+- Accessibility defects and language parity.
+- Activity completion by choice without pressure mechanics.
+- Content review lead time and percentage of assets with verified rights.
+- Safety incidents and time to resolution.
+- Avoid optimising for raw screen time, compulsive return frequency or child data collection.
+
+### Stage 9 approval gate
+Before implementation, approve: user problem, scope, measurable outcomes, research evidence, UX flows, acceptance criteria, safeguarding assessment, privacy/data map, accessibility plan, language plan, technical architecture, dependencies, effort estimate and explicit exclusions.
+
+---
+
+## 10. Decision log
+
+| Decision | Status |
+|---|---|
+| Stage 8 CI and preview deployment | Verified passed |
+| Preview 8 version 42 active at 100% | Verified |
+| Owner visual review | Owner reports preview looks okay; detailed device review not yet documented |
+| Independent educator approval | Pending |
+| Safeguarding sign-off | Pending |
+| Accessibility sign-off | Pending |
+| Independent language approvals | Pending |
+| Media rights register | Pending |
+| Jurisdiction-specific privacy/legal approval | Pending |
+| Stage 9 plan | Draft proposal in this document |
+| Production deployment / activity publication | Not authorised |
+| PR #14 merge | Not authorised |
