@@ -124,7 +124,7 @@ For every exposed activity and shared interface string:
 ### Language sign-off record
 Locale / reviewer / native or professional qualification / activities and strings covered / date / issues / corrections commit / retest / approval.
 
-**Do not mark a locale approved until every exposed child-facing string and activity has been reviewed.** Current source catalogue marks Arabic and Indonesian translations as not started; this is a real release blocker, not a cosmetic task.
+**Do not mark a locale approved until every exposed child-facing string and activity has been reviewed.** The Activity Explorer already contains draft English, Indonesian and Arabic strings for the five activities. However, the activity catalogue metadata still marks Indonesian and Arabic translations as “not-started”, and all review states remain draft. Reconcile the metadata with the implemented copy, then complete independent native/qualified review and sign-off. Existing strings are not evidence of linguistic approval.
 
 ## 6. Media provenance and rights register
 
