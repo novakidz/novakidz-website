@@ -7,10 +7,12 @@
 
 ## 1. Current technical baseline
 
-- Latest Stage 8 CI workflow: run #116 (ID `48177492988`) on commit `9e7ad28` — passed.
+- Latest Stage 8 CI workflow: run #117 (ID `48178133176`) on commit `92d96e8` — passed.
+- The earlier corrected age-copy test was also covered by run #116 (ID `48177492988`) — passed.
 - Production Worker bundle build and local Worker/browser tests — passed.
 - Isolated Preview 8 Worker deployment — completed.
-- Cloudflare deployment confirms Preview 8 version 43 (`f7b86f7e-e5c9-49bd-a2a4-1aec1d288b59`) is active at 100%; deployment `0327f5e3-c440-4db2-a743-fc1f4b3cbfe2` completed.
+- Cloudflare deployment confirms Preview 8 version 44 (`b244cf7a-df72-4562-9b5e-edb2401561d1`) is active at 100%; deployment `16977e39-e074-406d-a860-32792a3ca53e` completed.
+- Preview 8 version 44 includes the cross-locale regression test for parent-facing prompt and age-selector disclaimers.
 - Preview routes:
   - Platform: https://preview-8.novakidz55.workers.dev/en/platform
   - Learning Room: https://preview-8.novakidz55.workers.dev/en/play
@@ -312,7 +314,10 @@ The Learning Room age-unavailable message previously described unavailable age b
 - Initial regression test commit: `ac0580920426e31f5a7495fc796cdc2c1759692f`
 - The initial regression test failed because it changed the learning-language selector but expected the route-localised Learning Room shell to change language. The test was corrected to visit `/en/play`, `/id/play` and `/ar/play` independently.
 - Corrected test commit: `9e7ad28e02bb69f11d882fa994bc451209aff889`.
-- Stage 8 workflow run #116 (`48177492988`) completed successfully: production Worker build, browser tests and isolated Preview 8 deployment all passed. Preview 8 version 43 is active at 100%.
+- Stage 8 workflow run #116 (`48177492988`) completed successfully: production Worker build, browser tests and isolated Preview 8 deployment all passed. Preview 8 version 43 was active at 100% until the subsequent version 44 deployment.
+- Added a further regression test to verify, in English, Indonesian and Arabic, that the age-selector note and parent-space prompt explicitly state they are not identity verification.
+- Stage 8 workflow run #117 (`48178133176`) completed successfully: production Worker build, all browser tests and isolated Preview 8 deployment passed. Preview 8 version 44 is active at 100%.
+- A live browser-rendered check of the Arabic Learning Room at a 390 × 844 mobile viewport confirmed `lang="ar"`, `dir="rtl"`, the Learning Room and Activity Explorer are present, and the age-setting disclaimer is rendered. This is a targeted runtime check, not a full manual device/accessibility review.
 
 ### What source inspection confirms — and does not confirm
 - The Activity Explorer contains visible English, Indonesian and Arabic strings for the five guided activities, and Playwright tests cover selected Indonesian/Arabic labels, document language/direction and an Arabic RTL interaction.
@@ -323,6 +328,7 @@ The Learning Room age-unavailable message previously described unavailable age b
 - The Learning Room age setting is client-side preview state; it is not a child profile, persistent age record or access-control mechanism.
 
 ### Verification status
-- The corrected commit passed the Stage 8 build and browser-test workflow and deployed only to Preview 8 version 43.
-- The browser tests validate the corrected locale-specific age-unavailable messages on the three route locales. A manual visual check of the newly deployed preview on representative devices is still outstanding.
+- The corrected age-copy commit passed the Stage 8 build and browser-test workflow and deployed only to Preview 8 version 43.
+- The subsequent parent-prompt disclaimer test passed in workflow #117 and deployed only to Preview 8 version 44.
+- A targeted live browser-rendered mobile check confirmed the Arabic Learning Room's document language/direction and core learning content. Full manual visual review on representative devices and qualified assistive-technology review remain outstanding.
 - Production remains out of scope.
