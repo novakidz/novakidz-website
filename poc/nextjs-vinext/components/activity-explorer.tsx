@@ -359,7 +359,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
       {availableActivities.length > 0 && (
         <div className="activity-picker" role="group" aria-label={t.choose}>
           {availableActivities.map((item) => (
-            <button key={item} type="button" aria-pressed={visibleActivity === item} onClick={() => chooseActivity(item)}>
+            <button key={item} type="button" data-activity={item} aria-pressed={visibleActivity === item} onClick={() => chooseActivity(item)}>
               {t.activities[item]}
             </button>
           ))}
