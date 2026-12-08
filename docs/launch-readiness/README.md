@@ -7,10 +7,10 @@
 
 ## 1. Current technical baseline
 
-- Latest Stage 8 CI workflow: run 48174163189 — passed.
+- Latest Stage 8 CI workflow: run #116 (ID `48177492988`) on commit `9e7ad28` — passed.
 - Production Worker bundle build and local Worker/browser tests — passed.
 - Isolated Preview 8 Worker deployment — completed.
-- Cloudflare deployment confirms Preview 8 version 42 is active at 100%.
+- Cloudflare deployment confirms Preview 8 version 43 (`f7b86f7e-e5c9-49bd-a2a4-1aec1d288b59`) is active at 100%; deployment `0327f5e3-c440-4db2-a743-fc1f4b3cbfe2` completed.
 - Preview routes:
   - Platform: https://preview-8.novakidz55.workers.dev/en/platform
   - Learning Room: https://preview-8.novakidz55.workers.dev/en/play
@@ -309,8 +309,10 @@ Before implementation, approve: user problem, scope, measurable outcomes, resear
 The Learning Room age-unavailable message previously described unavailable age bands as having no **reviewed** activities, which could imply that activities for the currently supported ages had already been reviewed. That wording was not supported: all five exposed activity records remain draft. The message has now been corrected in English, Indonesian and Arabic to state only that activities for those age bands are not available yet. A Playwright regression test has been added for all three locales.
 
 - Component change commit: `d69e4d30335fafb21ab77408303b0b94872c38ad`
-- Regression test commit: `ac0580920426e31f5a7495fc796cdc2c1759692f`
-- CI result for these commits: not yet visible in the workflow-run lookup at the time this note was prepared. Do not treat the change as test-passed until CI reports success.
+- Initial regression test commit: `ac0580920426e31f5a7495fc796cdc2c1759692f`
+- The initial regression test failed because it changed the learning-language selector but expected the route-localised Learning Room shell to change language. The test was corrected to visit `/en/play`, `/id/play` and `/ar/play` independently.
+- Corrected test commit: `9e7ad28e02bb69f11d882fa994bc451209aff889`.
+- Stage 8 workflow run #116 (`48177492988`) completed successfully: production Worker build, browser tests and isolated Preview 8 deployment all passed. Preview 8 version 43 is active at 100%.
 
 ### What source inspection confirms — and does not confirm
 - The Activity Explorer contains visible English, Indonesian and Arabic strings for the five guided activities, and Playwright tests cover selected Indonesian/Arabic labels, document language/direction and an Arabic RTL interaction.
@@ -320,7 +322,7 @@ The Learning Room age-unavailable message previously described unavailable age b
 - The “Grown-up settings” age selector and the parent-space `details` prompt are ordinary interface controls. Their own copy says they are not identity verification. They are not authentication, consent capture or a reliable parental-access barrier. Do not describe them as parental verification or a secure gate.
 - The Learning Room age setting is client-side preview state; it is not a child profile, persistent age record or access-control mechanism.
 
-### Next technical verification
-- Confirm the new commits trigger the intended Stage 8 workflow and record the final run ID and result.
-- If CI does not trigger automatically, inspect workflow branch/path filters before manually dispatching anything.
-- After a successful run, rebuild and deploy only to the isolated Preview 8 environment, then verify the three locale messages. Production remains out of scope.
+### Verification status
+- The corrected commit passed the Stage 8 build and browser-test workflow and deployed only to Preview 8 version 43.
+- The browser tests validate the corrected locale-specific age-unavailable messages on the three route locales. A manual visual check of the newly deployed preview on representative devices is still outstanding.
+- Production remains out of scope.
