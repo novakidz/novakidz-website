@@ -29,7 +29,7 @@ const interfaceCopy: Record<Locale, {
     ageSettingsNote: "This preview setting is not identity verification and is not saved to a child profile.",
     ageBands: { "2-3": "Ages 2–3", "3-4": "Ages 3–4", "4-5": "Ages 4–5", "6-8": "Ages 6–8", "9-12": "Ages 9–12" },
     ageUnavailableTitle: "More age groups are on the way",
-    ageUnavailable: "Reviewed activities for this age group are not available yet. The current learning experience is designed for ages 2–5. Choose an age group from 2–5 to explore the available activities.",
+    ageUnavailable: "Activities for this age group are not available yet. The current learning experience is designed for ages 2–5. Choose an age group from 2–5 to explore the available activities.",
   },
   ar: {
     title: "غرفة التعلّم", intro: "خطوات صغيرة واكتشافات كبيرة. اختر موضوعاً لاستكشافه.",
@@ -39,7 +39,7 @@ const interfaceCopy: Record<Locale, {
     ageSettingsNote: "هذا إعداد تجريبي، وليس تحققاً من هوية الوالدين، ولا يُحفظ في ملف للطفل.",
     ageBands: { "2-3": "من ٢ إلى ٣ سنوات", "3-4": "من ٣ إلى ٤ سنوات", "4-5": "من ٤ إلى ٥ سنوات", "6-8": "من ٦ إلى ٨ سنوات", "9-12": "من ٩ إلى ١٢ سنة" },
     ageUnavailableTitle: "المزيد من الفئات العمرية قادم",
-    ageUnavailable: "لا تتوفر أنشطة مراجعة لهذه الفئة العمرية بعد. تجربة التعلّم الحالية مصممة للأطفال من عمر سنتين إلى خمس سنوات. اختر فئة من عمر سنتين إلى خمس سنوات لاستكشاف الأنشطة المتاحة.",
+    ageUnavailable: "لا تتوفر أنشطة لهذه الفئة العمرية بعد. تجربة التعلّم الحالية مصممة للأطفال من عمر سنتين إلى خمس سنوات. اختر فئة من عمر سنتين إلى خمس سنوات لاستكشاف الأنشطة المتاحة.",
   },
   id: {
     title: "Ruang Belajar", intro: "Langkah kecil, penemuan besar. Pilih sesuatu untuk dijelajahi.",
@@ -49,7 +49,7 @@ const interfaceCopy: Record<Locale, {
     ageSettingsNote: "Pengaturan pratinjau ini bukan verifikasi identitas orang tua dan tidak disimpan ke profil anak.",
     ageBands: { "2-3": "Usia 2–3 tahun", "3-4": "Usia 3–4 tahun", "4-5": "Usia 4–5 tahun", "6-8": "Usia 6–8 tahun", "9-12": "Usia 9–12 tahun" },
     ageUnavailableTitle: "Kelompok usia lainnya sedang disiapkan",
-    ageUnavailable: "Aktivitas yang telah ditinjau untuk kelompok usia ini belum tersedia. Pengalaman belajar saat ini dirancang untuk anak usia 2–5 tahun. Pilih kelompok usia 2–5 tahun untuk menjelajahi aktivitas yang tersedia.",
+    ageUnavailable: "Aktivitas untuk kelompok usia ini belum tersedia. Pengalaman belajar saat ini dirancang untuk anak usia 2–5 tahun. Pilih kelompok usia 2–5 tahun untuk menjelajahi aktivitas yang tersedia.",
   },
 };
 
