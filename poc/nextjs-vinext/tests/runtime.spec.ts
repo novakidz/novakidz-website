@@ -652,7 +652,7 @@ test("muted interface text meets WCAG AA contrast on canvas and notice surfaces"
 
 test("parent and admin previews clearly distinguish proposed features from available functionality in all locales", async ({ page }) => {
   const cases = [
-    { locale: "en", parent: "A preview of possible parent features. Family accounts, profiles, progress and controls are not available yet.", parentCard: "Planned: Family profiles", admin: "A preview of a proposed staff workflow. No content-management or publishing tools are available yet.", adminCard: "Proposed step: Create" },
+    { locale: "en", parent: "A preview of possible parent features. Family accounts, profiles, progress and controls are not available yet.", parentCard: "Planned: Family profiles", admin: "A preview of a proposed staff workflow. No content-management or publishing tools are available yet.", adminCard: "Proposed: Create" },
     { locale: "id", parent: "Pratinjau fitur orang tua yang mungkin dikembangkan. Akun keluarga, profil, perkembangan, dan kontrol belum tersedia.", parentCard: "Profil keluarga (fitur rencana)", admin: "Pratinjau alur kerja staf yang diusulkan. Alat pengelolaan konten dan penerbitan belum tersedia.", adminCard: "Buat (langkah usulan)" },
     { locale: "ar", parent: "معاينة لميزات أسرية محتملة. حسابات الأسرة والملفات والتقدم والضوابط غير متاحة حالياً.", parentCard: "ملفات الأسرة (ميزة مقترحة)", admin: "معاينة لمسار عمل مقترح للموظفين. أدوات إدارة المحتوى والنشر غير متاحة حالياً.", adminCard: "إنشاء (خطوة مقترحة)" },
   ] as const;
