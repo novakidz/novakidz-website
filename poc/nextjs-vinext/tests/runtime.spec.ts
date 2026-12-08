@@ -55,7 +55,7 @@ test("Learning Room tabs and content are localised in all three interface langua
   await expect(page.getByRole("heading",{name:"Ruang Belajar"})).toBeVisible();
 });
 test("Parents navigation opens the Parents page from the Play environment",async({page})=>{await page.goto("/en/play");await page.getByRole("link",{name:"Parents"}).click();await expect(page).toHaveURL(/\/en\/parents$/);await expect(page.getByRole("heading",{name:"A clearer view of their learning journey."})).toBeVisible();});
-test("parent environment asks for grown-up confirmation before showing family sections",async({page})=>{await page.goto("/parents");await expect(page).toHaveURL(/\/en\/parents$/);await expect(page.getByRole("heading",{name:"A clearer view of their learning journey."})).toBeVisible();const gate=page.locator("details.grown-up-gate");await expect(gate.locator("summary")).toContainText("A grown-up space");await expect(page.getByRole("heading",{name:"Family profiles"})).toHaveCount(0);await gate.locator("summary").click();await expect(page.getByRole("heading",{name:"Family profiles"})).toBeVisible();await expect(page.getByText(/No sign-in, family records/)).toBeVisible();await page.goto("/admin");await expect(page.getByRole("heading",{name:"Quality learning starts behind the scenes."})).toBeVisible();await expect(page.getByText(/no staff authentication/)).toBeVisible();});
+test("parent environment asks for grown-up confirmation before showing family sections",async({page})=>{await page.goto("/parents");await expect(page).toHaveURL(/\/en\/parents$/);await expect(page.getByRole("heading",{name:"A clearer view of their learning journey."})).toBeVisible();const gate=page.locator("details.grown-up-gate");await expect(gate.locator("summary")).toContainText("A grown-up space");await expect(page.getByRole("heading",{name:"Family profiles"})).toHaveCount(0);await gate.locator("summary").click();await expect(page.getByRole("heading",{name:"Planned: Family profiles"})).toBeVisible();await expect(page.getByText(/No sign-in, family records/)).toBeVisible();await page.goto("/admin");await expect(page.getByRole("heading",{name:"Quality learning starts behind the scenes."})).toBeVisible();await expect(page.getByText(/no staff authentication/)).toBeVisible();});
 for(const locale of ["en","ar","id"] as const){test(`locale ${locale} renders platform with correct language direction`,async({page})=>{await page.goto(`/${locale}/platform`);const frame=page.locator(".locale-frame");await expect(frame).toHaveAttribute("lang",locale);await expect(frame).toHaveAttribute("dir",locale==="ar"?"rtl":"ltr");await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator("html")).toHaveAttribute("dir",locale==="ar"?"rtl":"ltr");await expect(page.getByRole("navigation").last().getByRole("link")).toHaveCount(3);await expect(page.getByRole("heading",{level:1})).toBeVisible();});}
 test("Arabic interface is RTL and links remain localised",async({page})=>{await page.goto("/ar/play");await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");await expect(page.getByRole("link",{name:"الأهل"})).toHaveAttribute("href","/ar/parents");await expect(page.getByRole("heading",{name:"ماذا نكتشف اليوم؟"})).toBeVisible();});
 test("language switch preserves the current environment",async({page})=>{await page.goto("/id/parents");await page.getByRole("navigation",{name:"Bahasa"}).getByRole("link",{name:"AR"}).click();await expect(page).toHaveURL(/\/ar\/parents$/);await expect(page.locator(".locale-frame")).toHaveAttribute("dir","rtl");});
@@ -648,4 +648,24 @@ test("muted interface text meets WCAG AA contrast on canvas and notice surfaces"
     });
   });
   for (const ratio of ratios) expect(ratio).toBeGreaterThanOrEqual(4.5);
+});
+
+test("parent and admin previews clearly distinguish proposed features from available functionality in all locales", async ({ page }) => {
+  const cases = [
+    { locale: "en", parent: "A preview of possible parent features. Family accounts, profiles, progress and controls are not available yet.", parentCard: "Planned: Family profiles", admin: "A preview of a proposed staff workflow. No content-management or publishing tools are available yet.", adminCard: "Proposed step: Create" },
+    { locale: "id", parent: "Pratinjau fitur orang tua yang mungkin dikembangkan. Akun keluarga, profil, perkembangan, dan kontrol belum tersedia.", parentCard: "Profil keluarga (fitur rencana)", admin: "Pratinjau alur kerja staf yang diusulkan. Alat pengelolaan konten dan penerbitan belum tersedia.", adminCard: "Buat (langkah usulan)" },
+    { locale: "ar", parent: "معاينة لميزات أسرية محتملة. حسابات الأسرة والملفات والتقدم والضوابط غير متاحة حالياً.", parentCard: "ملفات الأسرة (ميزة مقترحة)", admin: "معاينة لمسار عمل مقترح للموظفين. أدوات إدارة المحتوى والنشر غير متاحة حالياً.", adminCard: "إنشاء (خطوة مقترحة)" },
+  ] as const;
+
+  for (const item of cases) {
+    await page.goto(`/${item.locale}/parents`);
+    await expect(page.locator(".platform-hero .intro")).toHaveText(item.parent);
+    await page.locator("details.grown-up-gate > summary").click();
+    await expect(page.getByRole("heading", { name: item.parentCard })).toBeVisible();
+
+    await page.goto(`/${item.locale}/admin`);
+    await expect(page.locator(".platform-hero .intro")).toHaveText(item.admin);
+    await expect(page.getByRole("heading", { name: item.adminCard })).toBeVisible();
+    await expect(page.locator(".prototype-notice")).toContainText(item.locale === "en" ? "no staff authentication" : item.locale === "id" ? "belum memiliki autentikasi staf" : "لا يتضمن مصادقة للموظفين");
+  }
 });
