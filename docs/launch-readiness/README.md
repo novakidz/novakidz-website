@@ -335,3 +335,52 @@ The Learning Room age-unavailable message previously described unavailable age b
 - The subsequent parent-prompt disclaimer test passed in workflow #117 and deployed only to Preview 8 version 44.
 - A targeted live browser-rendered mobile check confirmed the Arabic Learning Room's document language/direction and core learning content. Full manual visual review on representative devices and qualified assistive-technology review remain outstanding.
 - Production remains out of scope.
+
+
+## 12. Reviewer mobilisation plan — 9 December 2026
+
+This section converts the outstanding independent reviews into assignable work. It does not record approvals or imply that reviewers have been appointed.
+
+### Minimum reviewer roles
+
+| Workstream | Required reviewer profile | Required output |
+|---|---|---|
+| Educational content | Early-childhood educator/curriculum specialist with experience in ages 2–5 | Five completed activity records, one per activity, with qualifications and signed release recommendation |
+| Child safeguarding | Practitioner with child-protection/safeguarding assessment experience | Signed product-level safeguarding assessment, residual-risk register and escalation recommendations |
+| Accessibility | Accessibility specialist experienced with WCAG 2.2 AA and assistive technology | Device/AT test matrix, reproducible defect log, retest evidence and scoped conformance recommendation |
+| English | Professional editor experienced in early-childhood learning content | Approved English activity and interface copy register |
+| Indonesian | Native or professionally qualified Indonesian editor with child-facing content experience | Approved Indonesian activity and interface copy register |
+| Arabic | Native or professionally qualified Arabic editor with child-facing content and RTL experience | Approved Arabic activity and interface copy register, including RTL/device findings |
+| Asset rights | Project owner or qualified rights/licensing reviewer | Complete asset inventory with documentary evidence and a cleared/replaced/pending decision for every shipped asset |
+| Indonesia legal | Indonesian-qualified counsel with digital/child privacy expertise | Written product/feature classification, obligations map and launch go/no-go |
+| Sri Lanka legal | Sri Lankan-qualified counsel with data protection/child protection expertise | Written commencement-date analysis, obligations map and launch go/no-go |
+
+### Review packet contents
+
+Provide every reviewer with:
+- The exact preview URL and release candidate identifier being assessed.
+- The five activity descriptions and the relevant route/locale.
+- The scope and exclusions of the review; do not ask reviewers to certify areas outside their expertise.
+- The matching blank record/checklist from Sections 2–7.
+- A clear method to report critical, major and minor findings.
+- A request to identify qualifications, conflicts of interest, date, devices/tools used and the exact version assessed.
+
+### Evidence and closure rules
+
+1. Create one evidence record per reviewer and per required activity/locale where applicable.
+2. Link each finding to a route, activity, locale, version and reproducible step.
+3. Assign an owner and severity to every finding; do not close a finding without retest evidence.
+4. Keep critical safeguarding, privacy, legal, accessibility and rights findings as release blockers until resolved and independently verified.
+5. Record conditional approvals with explicit conditions, owners and deadlines; a conditional approval is not a clean sign-off.
+6. Re-run the relevant regression suite against the final release candidate after changes.
+7. The owner makes the final release decision only after all required evidence is present. No reviewer template, CI result or preview deployment substitutes for that decision.
+
+### Suggested review sequence
+
+- **First:** owner checks Preview 8 v44 on desktop and mobile and records visible defects; this establishes the review baseline, not approval.
+- **In parallel:** assign educator, safeguarding, language and legal reviewers using the role profiles above.
+- **Next:** complete the full repository, public-site, dependency and production-build asset/font inventory; provide the register to the rights reviewer.
+- **Then:** accessibility specialist tests the corrected candidate on representative desktop/mobile assistive technology and all three locales.
+- **Finally:** resolve findings, retest, collect written legal go/no-go decisions for Indonesia and Sri Lanka, and present the complete evidence pack for the owner's explicit release decision.
+
+No reviewer identities or approvals are entered here because none have been independently confirmed.
