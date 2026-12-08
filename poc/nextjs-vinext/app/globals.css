@@ -511,3 +511,196 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
   .learning-tile-label { font-size:13px; }
   .activity-explorer { padding:18px 12px; }
 }
+
+
+/* Stage 8I — cohesive product-wide UI/UX finish */
+:root {
+  --nova-ink:#203b38;
+  --nova-muted:#62746d;
+  --nova-line:#e2e9df;
+  --nova-focus:#246f64;
+}
+html { scroll-behavior:smooth; }
+body {
+  color:var(--nova-ink);
+  background:
+    radial-gradient(ellipse at 4% 2%,#e9f5ed 0,transparent 28rem),
+    radial-gradient(ellipse at 96% 12%,#fff0e6 0,transparent 26rem),
+    #fbfaf5;
+}
+:where(a,button,select,summary,input,textarea,[tabindex]):focus-visible {
+  outline:3px solid #287d70;
+  outline-offset:3px;
+}
+.platform-shell { width:min(1180px,calc(100% - 48px)); padding-top:22px; }
+.platform-header {
+  position:relative;
+  z-index:2;
+  padding:8px 0 18px;
+  border-bottom-color:#e5e9df;
+}
+.brand { gap:12px; font-size:21px; }
+.brand-mark { width:40px; height:40px; border-radius:15px 15px 15px 6px; font-size:17px; }
+.platform-nav { padding:4px; border:1px solid #e8ece4; border-radius:999px; background:#fffdf9d9; }
+.platform-nav a { padding:10px 15px; font-weight:650; }
+.platform-nav a[aria-current="page"] {
+  background:#e4f2e9;
+  color:#245e53;
+  box-shadow:0 2px 7px #284d3c10;
+}
+.language-nav { gap:3px; }
+.language-nav a { min-width:38px; text-align:center; font-size:12px; font-weight:800; }
+.language-nav a[aria-current="page"] { background:#263f3a; color:#fff; }
+.platform-hero {
+  margin:28px 0 20px;
+  padding:clamp(36px,5.5vw,66px);
+  border-color:#e5e8dc;
+  box-shadow:0 16px 44px #40533b0c;
+}
+.platform-hero .eyebrow { margin-bottom:16px; }
+.platform-hero h1 { max-width:14ch; font-size:clamp(42px,6vw,68px); line-height:1.02; }
+.platform-hero .intro { max-width:56ch; font-size:18px; line-height:1.65; }
+.platform-content { padding-top:8px; }
+.environment-grid { gap:18px; }
+.environment-card {
+  display:flex;
+  flex-direction:column;
+  min-height:245px;
+  padding:28px;
+}
+.environment-card p { line-height:1.7; }
+.environment-card-footer { margin-top:auto; padding-top:22px; }
+.environment-status { min-height:30px; }
+.environment-card .text-link {
+  min-height:42px;
+  padding:11px 16px;
+  border-radius:999px;
+  font-size:14px;
+}
+.principle-note { padding:24px 28px; box-shadow:0 8px 22px #594a3008; }
+.preview-disclaimer { max-width:78ch; }
+.platform-footer { margin-top:42px; padding:22px 0 10px; }
+.learning-room {
+  padding:clamp(24px,4vw,40px);
+  box-shadow:0 18px 48px #40533b0d;
+}
+.learning-room-heading { align-items:center; }
+.learning-room-heading h2 { font-size:clamp(30px,4vw,40px); }
+.learning-room-intro { max-width:52ch; font-size:16px; }
+.learning-language-control { min-width:210px; }
+.learning-language-control select,.age-settings-panel select {
+  min-height:50px;
+  border-color:#dce7dd;
+  box-shadow:0 2px 7px #334d3d08;
+}
+.age-settings { margin:22px 0 26px; }
+.age-settings summary { min-height:58px; padding-inline:20px; }
+.learning-tabs { margin:22px 0 16px; }
+.learning-tabs button {
+  flex:1 1 0;
+  min-height:54px;
+  padding-inline:12px;
+  border:1px solid #e8ebe2;
+  border-radius:16px;
+  font-weight:750;
+}
+.learning-tabs button[aria-selected="true"] { border-color:#347e72; }
+.learning-selection {
+  min-height:48px;
+  margin:12px 0 18px;
+  padding:10px 16px;
+  border:1px solid #eee9d9;
+  border-radius:15px;
+  background:linear-gradient(100deg,#fff8e7,#f4f8ef);
+  color:#596d62;
+}
+.learning-tiles { gap:16px; }
+.learning-tile {
+  min-height:166px;
+  padding:16px 10px;
+  border-radius:24px;
+}
+.learning-tile-label { font-size:15px; font-weight:800; }
+.learning-tile-detail { font-size:12px; }
+.learning-tile.is-selected {
+  border-color:#347e72;
+  box-shadow:0 0 0 3px #d5eadc,0 12px 26px #344d3d12;
+}
+.activity-explorer { margin-top:30px; padding:clamp(24px,3.5vw,36px); }
+.activity-heading { max-width:70ch; }
+.activity-heading h2 { font-size:clamp(28px,3.5vw,36px); }
+.activity-heading p:not(.eyebrow) { font-size:15px; }
+.activity-picker { gap:14px; margin:22px 0; }
+.activity-picker button {
+  min-height:132px;
+  padding:18px;
+  border-radius:22px;
+  font-size:15px;
+  font-weight:800;
+}
+.activity-picker button::before { width:50px; height:50px; border-radius:17px; font-size:30px; }
+.activity-picker button[aria-pressed="true"] { border-width:2px; }
+.activity-stage { padding:clamp(22px,3vw,34px); }
+.activity-stage h3 { margin-bottom:12px; }
+.activity-stage h4 { margin:24px 0 10px; }
+.activity-stage p { max-width:72ch; }
+.activity-choices { gap:12px; margin:20px 0; }
+.activity-choices button { min-height:58px; padding:12px 18px; font-weight:750; }
+.activity-reset { min-height:50px; padding-inline:20px; font-weight:750; }
+.count-apples { gap:16px; }
+.count-apple { min-width:100px; min-height:100px; }
+.count-apple span { font-size:42px; }
+.garden-preview { padding:20px 22px; }
+.seed-sequence { min-height:250px; padding:28px; }
+.seed-illustration { width:124px; height:124px; font-size:78px; }
+@media (hover:hover) and (pointer:fine) {
+  .platform-nav a:hover,.language-nav a:hover { background:#edf4ed; color:#245e53; }
+  .learning-tile:hover { transform:translateY(-3px); box-shadow:0 12px 26px #344d3d14; }
+  .activity-picker button:hover { transform:translateY(-4px); }
+  .environment-card .text-link:hover { background:#dcefe4; }
+}
+@media (max-width:760px) {
+  .platform-shell { width:min(100% - 28px,680px); padding-top:14px; }
+  .platform-header { gap:14px; padding-bottom:14px; }
+  .header-tools { gap:8px; }
+  .platform-nav { width:100%; justify-content:space-between; border-radius:16px; }
+  .platform-nav a { flex:1 1 auto; text-align:center; padding:10px 8px; }
+  .language-nav { width:auto; }
+  .platform-hero { margin:18px 0 14px; padding:28px 22px; }
+  .platform-hero h1 { max-width:16ch; font-size:clamp(34px,9vw,48px); }
+  .platform-hero .intro { font-size:16px; }
+  .environment-grid { gap:12px; }
+  .environment-card { min-height:0; padding:22px; }
+  .learning-room { padding:22px 18px; }
+  .learning-room-heading { align-items:stretch; }
+  .learning-tabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+  .learning-tabs button { min-height:48px; padding:8px 4px; font-size:12px; }
+  .learning-tiles { gap:10px; }
+  .learning-tile { min-height:128px; border-radius:18px; }
+  .activity-explorer { margin-top:22px; padding:22px 18px; }
+  .activity-picker { gap:10px; }
+  .activity-picker button { min-height:112px; padding:13px; border-radius:18px; }
+}
+@media (max-width:420px) {
+  .platform-shell { width:calc(100% - 22px); }
+  .brand { font-size:19px; }
+  .brand-mark { width:36px; height:36px; }
+  .platform-nav a { font-size:12px; }
+  .platform-hero { padding:24px 18px; }
+  .learning-room { padding:18px 12px; }
+  .learning-tabs { gap:5px; }
+  .learning-tabs button { min-height:46px; font-size:11px; }
+  .learning-tile { min-height:116px; padding:10px 6px; }
+  .learning-symbol { width:50px; height:50px; }
+  .learning-tile-label { font-size:12px; }
+  .activity-explorer { padding:18px 12px; }
+  .activity-picker { gap:8px; }
+  .activity-picker button { min-height:104px; padding:11px; font-size:12px; }
+  .activity-picker button::before { width:40px; height:40px; font-size:25px; }
+  .activity-choices { gap:8px; }
+  .activity-choices button { padding:10px 8px; font-size:13px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .learning-tile,.activity-picker button,.environment-card,.activity-choices button { transition:none!important; }
+}
