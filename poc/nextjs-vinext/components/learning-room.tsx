@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Locale } from "../lib/i18n";
 import { ActivityExplorer } from "./activity-explorer";
+import { ContinueBeyondScreen } from "./continue-beyond-screen";
 
 type Topic = "abc" | "numbers" | "colours" | "animals" | "shapes";
 type LearningLocale = "en" | "ar" | "id";
@@ -198,6 +199,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
             ))}
           </div>
           <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
+          <ContinueBeyondScreen locale={locale} ageBand={ageBand === "2-3" || ageBand === "3-4" || ageBand === "4-5" ? ageBand : "4-5"} />
         </>
       ) : (
         <div className="age-unavailable" role="status">
