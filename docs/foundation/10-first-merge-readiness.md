@@ -193,9 +193,10 @@ This update supersedes earlier Stage 8H validation details above where they conf
 
 This addendum supersedes earlier engineering-head and workflow snapshots above.
 
-- Exact PR #14 head: `25f3de6cc8d374f066d822be0240600a85b83f04`; PR remains open, draft, unmerged and based on `main`.
-- Stage 8 workflow run #109 (run ID `48162791425`) succeeded on the exact head, including production Worker build, isolated Preview 8 deployment and full browser-test step.
-- Isolated vinext PR validation (run ID `48162801713`) succeeded on the exact head, including production Worker build and browser tests.
+- Application commit tested: `25f3de6cc8d374f066d822be0240600a85b83f04`.
+- Current PR #14 head after three documentation-only follow-up commits: `15abe535abf6a4e93b7477240754dce0b391b167`; PR remains open, draft, unmerged and based on `main`.
+- Stage 8 workflow run #109 (run ID `48162791425`) succeeded on the application commit, including production Worker build, isolated Preview 8 deployment and full browser-test step.
+- Isolated vinext PR validation (run ID `48162801713`) succeeded on the same application commit, including production Worker build and browser tests. The subsequent three commits changed documentation only; application code was not modified.
 - Cloudflare Pages project settings were read directly: production branch `main`; preview deployments enabled for all branches; build command `exit 0`; destination `.`. The canonical Pages production deployment is separate from the Stage 8 branch.
 - Pages preview deployment `e8aff046` completed successfully from the Stage 8 head, but it is not the application runtime preview because the Pages project build command is `exit 0`. The actual vinext product review environment is the isolated `preview-8` Worker.
 - Cloudflare control plane confirms `preview-8` version 40 (`2fecaaa6-fddf-4e66-882b-fc865cc59b55`) is deployed at 100% traffic.
