@@ -161,7 +161,11 @@ This is a technical and legal review gate, not a statement that the current prot
 The prior scoped source review found no app-level analytics, browser storage, cookies, external data requests or child audio capture in the reviewed components. That scan did not cover every dependency, hosting configuration, network log, DNS/CDN service, operational access path or legal obligation. Revalidate against the exact release commit.
 
 ### Review checklist
-- [ ] Define the launch countries and age range before legal review.
+- [ ] Confirmed initial legal-review markets: Indonesia and Sri Lanka. Global expansion is a country-by-country rollout, not a blanket worldwide clearance.
+- [ ] Map the exact age ranges, intended users, caregiver role, operator entities and service flows in each market before counsel review.
+- [ ] Indonesia: assess PP No. 17/2025 and its implementing Permenkomdigi No. 9/2026, both in force. The framework includes child-facing product/feature risk classification and self-assessment, parental/guardian consent requirements, a child-focused personal-data impact assessment, high-privacy defaults, age-range suitability and user-verification/design obligations. Counsel must determine the precise classification, age bands, filing/reporting steps and consent flow applicable to NovaKidz.
+- [ ] Sri Lanka: assess the PDPA No. 9 of 2022 together with the Personal Data Protection (Amendment) Act No. 22 of 2025 and current commencement Gazettes. The PDPA defines a child as a person below 16. Gazette No. 2498/16 appoints 1 January 2027 for section 2, section 3, Part I and Part III to commence; this is not commencement of the entire Act. Counsel must map the provisions actually in force on the intended launch date, including territorial scope, processing grounds, controller/processor duties, child-related consent and cross-border transfers.
+- [ ] Global expansion: before each additional country launch, identify the local child-protection, privacy, consent/age-assurance, consumer, accessibility, education, advertising and hosting rules; document a local legal go/no-go. Do not treat Indonesia/Sri Lanka review as global approval.
 - [ ] Map every data element, source, purpose, recipient, storage location, retention period and deletion path.
 - [ ] Confirm whether hosting, CDN, security logs, error monitoring, fonts, embeds or third-party scripts receive IP addresses, device data or identifiers.
 - [ ] Confirm whether any child or caregiver data is collected directly or indirectly.
@@ -174,6 +178,48 @@ The prior scoped source review found no app-level analytics, browser storage, co
 - [ ] Obtain written legal review from counsel qualified in the actual launch jurisdictions.
 
 **Required decision:** list each intended launch jurisdiction and obtain a written go/no-go from qualified counsel. Do not infer compliance from the absence of user accounts.
+
+## 7A. Initial-market legal baseline — Indonesia and Sri Lanka
+
+This section records a preliminary regulatory map for counsel. It is not a legal opinion, compliance determination or permission to launch. Re-check official texts and commencement notices immediately before release.
+
+### Indonesia
+
+- **PP No. 17 of 2025** on governance of electronic systems for child protection is in force.
+- **Permenkomdigi No. 9 of 2026** is in force from 6 March 2026 and implements PP 17/2025. Its scope includes minimum-age limits and age ranges, self-assessment of product suitability, child-protection design, child-user verification, risk assessment, risk profiles and supervision.
+- PP 17/2025 requires covered electronic-system providers to assess child-related risks and self-assess/report product, service and feature risk profiles. It also establishes obligations including parental/guardian consent, a Personal Data Protection Impact Assessment, high-privacy defaults and clear, non-misleading information.
+- The PP includes a consent distinction for children aged at least 17, involving the child's consent and notification to a parent/guardian; the detailed timing and legal effect must be checked against the implementing regulation and current official interpretation.
+- The risk framework expressly considers contact with strangers, harmful/inappropriate content, child consumer exploitation, personal-data security, addiction, psychological health and physiological health.
+- **NovaKidz actions before any Indonesia release:** obtain Indonesian counsel's written classification of the platform and each child-facing feature; confirm applicable minimum age/range and verification rules; complete the required child-focused impact/risk assessments and any filings; design and test a legally valid caregiver consent and refusal/withdrawal process if required; evidence privacy-high defaults; review hosting, PSE registration, processor contracts and cross-border data transfers.
+
+Official sources:
+- PP No. 17/2025 — https://jdih.komdigi.go.id/produk_hukum/view/id/965/t/peraturan%2Bpemerintah%2Bnomor%2B17%2Btahun%2B2025
+- Permenkomdigi No. 9/2026 — https://jdih.komdigi.go.id/index.php/produk_hukum/view/id/1007/t/peraturan%2Bmenteri%2Bkomunikasi%2Bdan%2Bdigital%2Bnomor%2B9%2Btahun%2B2026
+
+### Sri Lanka
+
+- The **Personal Data Protection Act, No. 9 of 2022** defines a child as a natural person below 16 years.
+- The **Personal Data Protection (Amendment) Act, No. 22 of 2025** changed the commencement mechanism. Read the principal Act together with the amendment and subsequent Gazette Orders.
+- **Gazette Extraordinary No. 2498/16 dated 22 July 2026** appoints **1 January 2027** for section 2, section 3, Part I (Processing of Personal Data) and Part III (Controllers and Processors) to come into operation. This is not commencement of the entire PDPA; the Data Protection Authority's current status page identifies other Parts as not yet commenced as at its latest update.
+- The principal Act's special-category-data schedule provides for parent/legal-guardian consent where the data subject is a child. Counsel must determine whether any NovaKidz processing falls within that category and assess all other applicable lawful bases, transparency and safeguards; do not assume that a single consent mechanism resolves every processing obligation.
+- **NovaKidz actions before any Sri Lanka release:** obtain Sri Lankan counsel's written analysis of the provisions in force on the actual launch date; confirm territorial/extraterritorial scope, controller/processor roles, lawful bases, child-specific safeguards, impact-assessment requirements, cross-border transfers, retention/deletion, breach response and regulator-facing obligations.
+
+Official sources:
+- Data Protection Authority — current implementation and commencement status: https://www.dpa.gov.lk/Background
+- Personal Data Protection Act No. 9/2022: https://documents.gov.lk/view/acts/2022/3/09-2022_E.pdf
+- Personal Data Protection (Amendment) Act No. 22/2025: https://www.dpa.gov.lk/acts/22-2025_E_251104_201549%20%281%29.pdf
+- Gazette Extraordinary No. 2498/16: https://documents.gov.lk/api/content-file-proxy?file=%2Fextra-gazette-content%2F2498-16_E_1785745588.pdf
+
+### Global-market rule
+
+- Establish one conservative global product baseline: no behavioural advertising to children, no manipulative engagement mechanics, no public child profiles or messaging, minimal/no child data by default, no precise child geolocation, clear caregiver information, accessible age-appropriate experiences and no collection that is unnecessary for the learning task.
+- Maintain a country-entry register. For every new market, record the relevant age definition, child-consent/age-assurance rules, lawful basis, child-design code, data localisation/cross-border transfer rules, hosting/registration requirements, advertising/consumer rules, accessibility requirements, local contact/complaint route and counsel's written release recommendation.
+- Do not launch in a new country until the register is complete, required technical controls are implemented and independently checked, and qualified local counsel provides a written go/no-go.
+- The current Grown-up settings control is a disclosure and local age selector only. It is not age assurance, verified parental consent, authentication or a legal access gate.
+
+**Current decision:** Indonesia and Sri Lanka are the two initial legal-review markets. The rest of the world remains a future country-by-country expansion programme. No jurisdiction is legally cleared for launch at this stage.
+
+---
 
 ## 8. Production operations and release controls
 
@@ -243,7 +289,7 @@ Before implementation, approve: user problem, scope, measurable outcomes, resear
 | Accessibility sign-off | Pending |
 | Independent language approvals | Pending |
 | Media rights register | Pending |
-| Jurisdiction-specific privacy/legal approval | Pending |
+| Indonesia and Sri Lanka legal mapping | Preliminary sources reviewed; qualified local counsel review and implementation pending |
 | Stage 9 plan | Draft proposal in this document |
 | Production deployment / activity publication | Not authorised |
 | PR #14 merge | Not authorised |
