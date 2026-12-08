@@ -96,6 +96,6 @@ The following live Cloudflare control-plane state was checked for the connected 
 
 - No Pages settings, DNS records, custom domains, production routes or production deployments were changed during this verification.
 - The Worker control-plane deployment and version are verified. A direct live-route visual check and owner-PC review remain outstanding.
-- Cloudflare Access/private-preview policy was not verified. Treat the preview URL as potentially accessible to anyone who has it; do not enter real child/family data, credentials or secrets.
+- The Cloudflare Access API explicitly reports `access.api.error.not_enabled` for this account. Cloudflare Access is not enabled, so there is no account-level Access application protecting this preview. Treat the workers.dev URL as publicly reachable; do not enter real child/family data, credentials or secrets.
 - Do not narrow Pages preview branch settings or change production deployment controls as part of Stage 8H without a separately approved change. No such change is needed for the current isolated preview.
 
