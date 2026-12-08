@@ -191,3 +191,32 @@ test("unavailable age groups are not described as reviewed or approved in all in
   await expect(arabicNotice).toContainText("لا تتوفر أنشطة لهذه الفئة العمرية بعد.");
   await expect(arabicNotice).not.toContainText("أنشطة تمت مراجعتها");
 });
+
+test("parent-facing prompts clearly state that they are not identity verification in every locale", async ({ page }) => {
+  const locales = [
+    {
+      route: "en",
+      ageNote: "This preview setting is not identity verification and is not saved to a child profile.",
+      parentNote: "This is a simple navigation prompt, not identity verification.",
+    },
+    {
+      route: "id",
+      ageNote: "Pengaturan pratinjau ini bukan verifikasi identitas orang tua dan tidak disimpan ke profil anak.",
+      parentNote: "Ini hanya pengingat navigasi, bukan verifikasi identitas.",
+    },
+    {
+      route: "ar",
+      ageNote: "هذا إعداد تجريبي، وليس تحققاً من هوية الوالدين، ولا يُحفظ في ملف للطفل.",
+      parentNote: "هذا تنبيه بسيط للتنقل، وليس تحققاً من الهوية.",
+    },
+  ] as const;
+
+  for (const locale of locales) {
+    await page.goto(`/${locale.route}/play`);
+    await page.locator(".age-settings > summary").click();
+    await expect(page.locator(".age-settings-panel p")).toHaveText(locale.ageNote);
+
+    await page.goto(`/${locale.route}/parents`);
+    await expect(page.locator(".grown-up-note")).toHaveText(locale.parentNote);
+  }
+});
