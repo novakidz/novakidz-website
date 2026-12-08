@@ -576,7 +576,7 @@ This addendum supersedes earlier branch-head, workflow and preview-version snaps
 - Repository: `novakidz/novakidz-website`.
 - Branch: `stage8/educational-content-foundation`.
 - Application commit tested: `25f3de6cc8d374f066d822be0240600a85b83f04`.
-- Current PR #14 head after three documentation-only follow-up commits: `15abe535abf6a4e93b7477240754dce0b391b167`. PR #14 remains open, draft, based on `main`, and unmerged.
+- Current PR #14 head at the time of this addendum: `07914b9c4e7ace7c825d31743224498cb027e23f`. This head contains documentation-only follow-ups after the application commit tested above. PR #14 remains open, draft, based on `main`, and unmerged.
 - Stage 8 educational-content workflow run #109 (run ID `48162791425`): completed successfully on the application commit before the documentation-only follow-ups. Dependency installation, production Worker build, Preview 8 deployment, Chromium installation and the complete browser-test step all succeeded.
 - Isolated vinext PR validation (run ID `48162801713`): completed successfully on the same application commit. Dependency installation, production Worker build, Chromium installation and browser tests all succeeded.
 - The PR validation workflow is build/test-only and contains no deployment step. The Stage 8 push workflow deploys only to the separately named `preview-8` Worker; it does not target production.
@@ -586,7 +586,7 @@ This addendum supersedes earlier branch-head, workflow and preview-version snaps
 
 - Cloudflare account project `novakidz` remains configured with `main` as its Pages production branch.
 - Canonical Pages production deployment remains on `main`, separate from the Stage 8 branch.
-- The Stage 8 branch generated Pages preview deployment `e8aff046` from the exact PR head; its build and deploy stages report success. However, the Pages project build command is `exit 0` and destination is the repository root. Do not treat this Pages deployment as the running Next.js/vinext application or as the canonical product preview.
+- The Stage 8 branch generated Pages preview deployment `e8aff046` from the application commit tested above; its build and deploy stages report success. However, the Pages project build command is `exit 0` and destination is the repository root. Do not treat this Pages deployment as the running Next.js/vinext application or as the canonical product preview.
 - The actual application review target is the dedicated Cloudflare Worker `preview-8`: https://preview-8.novakidz55.workers.dev
 - Cloudflare control-plane state confirms the workers.dev subdomain is enabled and the latest deployment routes 100% to Worker version 40, version ID `2fecaaa6-fddf-4e66-882b-fc865cc59b55`.
 - The supplied application routes are /en/platform and /en/play. Control-plane deployment evidence is verified; direct page rendering and owner-PC visual inspection were not independently verified in this check. Automated browser tests run against the locally built Worker, not against the live public URL.
