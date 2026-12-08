@@ -1,0 +1,62 @@
+name: NovaKidz dependency and SBOM review
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - security/dependency-governance
+    paths:
+      - "poc/nextjs-vinext/package.json"
+      - "poc/nextjs-vinext/package-lock.json"
+      - ".github/workflows/novakidz-security-supply-chain.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novakidz-security-supply-chain
+  cancel-in-progress: true
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Generate npm dependency audit
+        id: audit
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" -eq 0 ]; then
+            echo "Audit completed with no reported vulnerabilities." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::npm audit reported findings or could not complete; inspect the uploaded JSON report."
+            echo "npm audit exit code: $status. Review the report; this workflow does not auto-approve or auto-fix findings." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > npm-sbom.cdx.json
+      - name: Upload audit and SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: novakidz-dependency-review-${{ github.sha }}
+          path: |
+            poc/nextjs-vinext/npm-audit.json
+            poc/nextjs-vinext/npm-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
