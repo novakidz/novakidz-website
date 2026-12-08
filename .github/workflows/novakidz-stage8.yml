@@ -37,10 +37,15 @@ jobs:
       - name: Build production Worker bundle
         id: build
         run: npm run build:vinext
-      # Deploy the successfully built app to isolated Preview 8 immediately.
-      # Browser tests run afterwards; failures remain visible and fail the workflow.
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run local Worker and browser tests
+        run: npm run test:e2e
+        env:
+          CI: true
+      # Promote to the isolated review Worker only after the complete browser suite passes.
       - name: Set isolated Preview 8 Worker name
-        if: ${{ steps.build.outcome == 'success' }}
+        if: success()
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             node -e "const fs=require('node:fs'); const p='.cloudflare/output/v1/workers/default/worker.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.name='preview-8'; fs.writeFileSync(p, JSON.stringify(c));"
@@ -50,7 +55,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Deploy isolated Preview 8 Worker
-        if: ${{ steps.build.outcome == 'success' }}
+        if: success()
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             npx cf deploy --prebuilt --mode production
@@ -60,9 +65,3 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: de9ae5e9d173cd55f731cfecb3c27219
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
-      - name: Run local Worker and browser tests
-        run: npm run test:e2e
-        env:
-          CI: true
