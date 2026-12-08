@@ -425,3 +425,15 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 @media (prefers-reduced-motion:reduce) {
   .activity-picker button,.activity-choices button,.count-apple { transition:none; }
 }
+
+/* Activity artwork follows the activity identity in every age band and language. */
+.activity-picker button[data-activity="sound"]::before { content:"🐦"; }
+.activity-picker button[data-activity="count"]::before { content:"🍎"; }
+.activity-picker button[data-activity="garden"]::before { content:"🌼"; }
+.activity-picker button[data-activity="seed"]::before { content:"🌱"; }
+.activity-picker button[data-activity="kindness"]::before { content:"💛"; }
+.activity-picker button[data-activity="sound"] { background:linear-gradient(145deg,#fff,#eaf5ff); }
+.activity-picker button[data-activity="count"] { background:linear-gradient(145deg,#fff,#fff0e8); }
+.activity-picker button[data-activity="garden"] { background:linear-gradient(145deg,#fff,#f1f6df); }
+.activity-picker button[data-activity="seed"] { background:linear-gradient(145deg,#fff,#edf5e7); }
+.activity-picker button[data-activity="kindness"] { background:linear-gradient(145deg,#fff,#fff0f3); }
