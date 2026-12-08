@@ -454,3 +454,16 @@ The Stage 8 application has its own package manifest and lockfile at `poc/nextjs
 - [ ] Record tool, database/update date, exact commit, findings, exceptions, remediation and reviewer sign-off.
 
 **Disposition:** preliminary lockfile metadata inventory completed; dependency licence compliance and vulnerability status remain unverified. Do not describe dependencies as fully audited or security-cleared.
+
+
+## 15. Additional technical review records — 9 December 2026
+
+The following source-level reviews were added to this pack. They are working evidence and do not constitute independent approvals or launch clearance.
+
+- [Language and RTL source audit](LANGUAGE_RTL_SOURCE_AUDIT.md) — locale structure, translation coverage, Arabic copy correction, RTL and native-review requirements.
+- [Asset rights and third-party source inventory](ASSET_RIGHTS_SOURCE_INVENTORY.md) — complete tracked-tree enumeration for the inspected commit, visual asset list, Google Fonts and YouTube dependencies; rights clearance remains pending.
+- [Privacy and child-safety regulatory pre-review](PRIVACY_CHILD_SAFETY_REGULATORY_PRE_REVIEW.md) — Indonesia and Sri Lanka official-source map. Highlights the critical Indonesia minimum-age issue: current NovaKidz scope includes ages below three, while the current Indonesian implementing regulation specifies a minimum age of three. Qualified Indonesian counsel must decide the market-specific product response before launch.
+- [Technical privacy and data-flow source map](TECHNICAL_PRIVACY_DATA_FLOW_MAP.md) — distinguishes the static homepage's language localStorage and Google/YouTube requests from the Stage 8 app's in-memory interactions.
+- [Production operations and security pre-review](PRODUCTION_OPERATIONS_SECURITY_PRE_REVIEW.md) — environment separation, preview exposure, workflow safeguards, security scanning, SBOM, monitoring, incident response and rollback gaps.
+
+**Current boundary:** Stage 8 owner preview review is approved. Educator approval is owner-reported but supporting signed evidence remains to be attached. Child-safeguarding sign-off is deferred to final review. Accessibility and native language reviews remain pending. Asset rights, market legal clearance and production operations/security gates remain open. No production deployment, PR merge or activity publication is authorised.
