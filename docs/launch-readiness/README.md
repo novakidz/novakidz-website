@@ -384,3 +384,46 @@ Provide every reviewer with:
 - **Finally:** resolve findings, retest, collect written legal go/no-go decisions for Indonesia and Sri Lanka, and present the complete evidence pack for the owner's explicit release decision.
 
 No reviewer identities or approvals are entered here because none have been independently confirmed.
+
+
+## 13. Initial repository asset and external-service inventory — 9 December 2026
+
+### Scope and method
+
+A targeted source inspection was completed against the Stage 8 branch. It covered the root `index.html`, root `README.md`, `functions/api/latest-video.js`, `content/home.json`, the Stage 8 app layout/stylesheet and the Learning Room/activity components. The root HTML is the active static homepage according to the repository README; the vinext app is a separate Stage 8 product preview.
+
+This was a source-level pass over known files, not a complete Git tree enumeration, public-route crawl, binary-file metadata review, dependency licence audit or deployed build-output inventory. Files and assets not in the inspected paths remain unverified. The findings below are therefore a working register, not a rights clearance.
+
+### Assets identified in the active static website
+
+| Asset / source | Observed use | Provenance / rights status | Required action |
+|---|---|---|---|
+| `assets/nova-star-logo.svg` | Site identity/logo asset referenced by the root page | Repository file confirmed; creator, assignment and licence not evidenced in inspected files | Record creator/rights holder and written ownership or licence evidence |
+| `assets/nova-mascot.png` | Mascot image used in the root page | Repository file confirmed (PNG); creator, source file, assignment and licence not evidenced | Record creator and commercial web/app rights; verify any third-party/AI source terms |
+| `assets/og-card.svg` | Open Graph/social preview image referenced in page metadata | Repository file confirmed; vector contains embedded star artwork and text; creator/rights evidence not located | Confirm the artwork is internally authored or covered by written rights |
+| Inline JPEG data URI in root `index.html` | Hero/banner image; embedded directly in HTML rather than stored as a separate file | Image is present (approximately 175 KB decoded from base64); source, creator, releases and licence are unknown from source inspection | Extract a controlled evidence copy, identify the original creator/source and document rights or replace |
+| Google Fonts stylesheet | Root page requests Nunito and Noto Naskh Arabic from `fonts.googleapis.com` | External font delivery confirmed in HTML; exact loaded font files/versions and applicable licence/attribution obligations not captured in this pass | Confirm Google Fonts family licences and deployed font responses; assess third-party request/privacy implications |
+| Four fixed YouTube thumbnails | Root page references `i.ytimg.com` thumbnail JPGs for curated videos | Platform-hosted thumbnails; no separate permission/licence evidence in repository | Confirm the videos/channel are authorised for embedding and document platform terms and content suitability |
+| Dynamic latest-video thumbnail | `functions/api/latest-video.js` constructs a thumbnail URL from the latest public YouTube feed entry | External YouTube feed and thumbnail service confirmed; content is not a locally controlled static asset | Review the feed, thumbnail, title and video moderation/suitability process; record third-party dependency |
+| YouTube video embeds | Root page constructs player embeds using `www.youtube-nocookie.com/embed/` | External video delivery confirmed in source; exact current video set and privacy behavior need live testing | Review embed privacy behavior, consent/transparency and child-directed content suitability |
+
+### Stage 8 application observations
+
+- The inspected Learning Room, Activity Explorer and environment shell components contain no explicit image, audio or video source references.
+- The inspected Stage 8 stylesheet uses a system stack including `ui-rounded`, `Avenir Next`, `Avenir` and `Segoe UI`; it does not declare `@font-face` or import an external font. The actual font and Arabic glyph fallback remain dependent on the visitor's device.
+- The live Preview 8 CSS inspection recorded in Section 6 found no `url(...)`, `@font-face` or Google Fonts import in that deployed app CSS bundle. This does not describe the separate root static website, which does request Google Fonts.
+- The Stage 8 catalogue defines media metadata fields, but the five exposed activities have no activity-level media entries. This does not clear other product assets.
+
+### External service and privacy implications to carry into review
+
+- The root homepage requests Google Fonts directly from Google's font service.
+- The latest-video function fetches the public YouTube Atom feed server-side; the page then requests YouTube-hosted thumbnails and opens YouTube embeds.
+- These integrations are not evidence of behavioural analytics, but they are third-party network dependencies and must be included in the privacy/data-flow review. Confirm what request metadata is disclosed, whether any consent or notice is required, and whether a local/self-hosted alternative is appropriate for a child-facing service.
+- The inline hero image and repository image files should be tracked as first-party shipped assets even though the original source files/rights are not documented in the inspected source.
+
+### Current disposition
+
+- **Identified:** at least three named repository image/vector assets, one inline JPEG, one Google Fonts stylesheet, four fixed YouTube thumbnail URLs, dynamic YouTube feed/thumbnail behavior and YouTube video embeds.
+- **Rights cleared:** none of these items is marked cleared by this inspection. This means evidence has not yet been collected; it does not mean the assets are necessarily unlicensed.
+- **Still required:** enumerate the complete repository tree and all static/build output assets; inspect every route and dependency asset; obtain source/licence/assignment evidence; confirm font family files and licences; check YouTube content rights and child suitability; record third-party data flows; replace anything whose rights or suitability cannot be verified.
+- **Release rule:** keep the asset-rights gate open until every asset actually shipped in the selected release has an evidence-backed decision.
