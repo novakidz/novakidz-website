@@ -565,3 +565,42 @@ Evidence:
 - Owner merge/release approval: not requested.
 
 All five activities remain unpublished drafts. Preview 8 remains isolated and review-only. Do not merge, publish, begin Stage 9 or deploy production until the applicable gates are evidenced and the owner explicitly authorises the release decision.
+
+
+## Latest Stage 8H verification — 9 December 2026
+
+This addendum supersedes earlier branch-head, workflow and preview-version snapshots above where they conflict. Historical entries are retained as audit history.
+
+### Exact code and CI baseline
+
+- Repository: `novakidz/novakidz-website`.
+- Branch: `stage8/educational-content-foundation`.
+- PR #14 head: `25f3de6cc8d374f066d822be0240600a85b83f04`.
+- PR #14 remains open, draft, based on `main`, and unmerged.
+- Stage 8 educational-content workflow run #109 (run ID `48162791425`): completed successfully on the exact PR head. Dependency installation, production Worker build, Preview 8 deployment, Chromium installation and the complete browser-test step all succeeded.
+- Isolated vinext PR validation (run ID `48162801713`): completed successfully on the exact PR head. Dependency installation, production Worker build, Chromium installation and browser tests all succeeded.
+- The PR validation workflow is build/test-only and contains no deployment step. The Stage 8 push workflow deploys only to the separately named `preview-8` Worker; it does not target production.
+- Review threads: none returned at this checkpoint. Formal review submissions: none returned. This is not evidence that human review gates have passed.
+
+### Cloudflare deployment boundary
+
+- Cloudflare account project `novakidz` remains configured with `main` as its Pages production branch.
+- Canonical Pages production deployment remains on `main`, separate from the Stage 8 branch.
+- The Stage 8 branch generated Pages preview deployment `e8aff046` from the exact PR head; its build and deploy stages report success. However, the Pages project build command is `exit 0` and destination is the repository root. Do not treat this Pages deployment as the running Next.js/vinext application or as the canonical product preview.
+- The actual application review target is the dedicated Cloudflare Worker `preview-8`: https://preview-8.novakidz55.workers.dev
+- Cloudflare control-plane state confirms the workers.dev subdomain is enabled and the latest deployment routes 100% to Worker version 40, version ID `2fecaaa6-fddf-4e66-882b-fc865cc59b55`.
+- The supplied application routes are /en/platform and /en/play. Control-plane deployment evidence is verified; direct page rendering and owner-PC visual inspection were not independently verified in this check. Automated browser tests run against the locally built Worker, not against the live public URL.
+- No production Worker deployment, Pages production deployment, DNS/domain change, merge or activity publication was performed.
+- Preview access restriction/Cloudflare Access policy was not verified. Treat the workers.dev preview as potentially reachable by anyone with the URL; do not place real child/family information or credentials in it, and do not describe it as private until access controls are confirmed.
+
+### Human gates remain open
+
+- Owner's PC review: pending.
+- Written educator evidence: positive verbal feedback was previously owner-reported; the activity-by-activity written verdicts, reviewer qualifications and exact-version evidence are not filed.
+- Formal safeguarding review: pending.
+- Formal accessibility/assistive-technology review: pending. Automated browser checks and contrast assertions are supporting evidence, not WCAG conformance certification.
+- Independent English, Indonesian and Arabic/RTL contextual review evidence: pending.
+- Asset-by-asset provenance and usage-rights evidence: pending.
+- Privacy/legal review and production architecture/domain/routing/rollback confirmation: pending.
+
+**Decision: AMBER — exact-head automated validation is green and the isolated Worker deployment is confirmed, but Stage 8H is not ready for merge, publication or public launch.** Keep PR #14 draft and unmerged. Keep all five activities unpublished drafts. Do not begin Stage 9 or deploy production without the applicable evidence and explicit owner approval.
