@@ -576,7 +576,7 @@ This addendum supersedes earlier branch-head, workflow and preview-version snaps
 - Repository: `novakidz/novakidz-website`.
 - Branch: `stage8/educational-content-foundation`.
 - Application commit tested: `25f3de6cc8d374f066d822be0240600a85b83f04`.
-- Current PR #14 head at the time of this addendum: `07914b9c4e7ace7c825d31743224498cb027e23f`. This head contains documentation-only follow-ups after the application commit tested above. PR #14 remains open, draft, based on `main`, and unmerged.
+- PR #14's current head contains documentation-only follow-ups after the application commit tested above; no application code changed in those follow-ups. PR #14 remains open, draft, based on `main`, and unmerged.
 - Stage 8 educational-content workflow run #109 (run ID `48162791425`): completed successfully on the application commit before the documentation-only follow-ups. Dependency installation, production Worker build, Preview 8 deployment, Chromium installation and the complete browser-test step all succeeded.
 - Isolated vinext PR validation (run ID `48162801713`): completed successfully on the same application commit. Dependency installation, production Worker build, Chromium installation and browser tests all succeeded.
 - The PR validation workflow is build/test-only and contains no deployment step. The Stage 8 push workflow deploys only to the separately named `preview-8` Worker; it does not target production.
