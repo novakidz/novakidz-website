@@ -591,7 +591,7 @@ This addendum supersedes earlier branch-head, workflow and preview-version snaps
 - Cloudflare control-plane state confirms the workers.dev subdomain is enabled and the latest deployment routes 100% to Worker version 40, version ID `2fecaaa6-fddf-4e66-882b-fc865cc59b55`.
 - The supplied application routes are /en/platform and /en/play. Control-plane deployment evidence is verified; direct page rendering and owner-PC visual inspection were not independently verified in this check. Automated browser tests run against the locally built Worker, not against the live public URL.
 - No production Worker deployment, Pages production deployment, DNS/domain change, merge or activity publication was performed.
-- Preview access restriction/Cloudflare Access policy was not verified. Treat the workers.dev preview as potentially reachable by anyone with the URL; do not place real child/family information or credentials in it, and do not describe it as private until access controls are confirmed.
+- The Cloudflare Access API explicitly reports `access.api.error.not_enabled`; Access is not enabled for this account and no account-level Access application protects the preview. Treat the workers.dev preview as publicly reachable. Do not place real child/family information, credentials or secrets in it.
 
 ### Human gates remain open
 
