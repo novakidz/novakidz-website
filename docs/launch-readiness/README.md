@@ -247,3 +247,26 @@ Before implementation, approve: user problem, scope, measurable outcomes, resear
 | Stage 9 plan | Draft proposal in this document |
 | Production deployment / activity publication | Not authorised |
 | PR #14 merge | Not authorised |
+
+
+## 11. Additional source-level QA — 9 December 2026
+
+### Copy accuracy correction
+The Learning Room age-unavailable message previously described unavailable age bands as having no **reviewed** activities, which could imply that activities for the currently supported ages had already been reviewed. That wording was not supported: all five exposed activity records remain draft. The message has now been corrected in English, Indonesian and Arabic to state only that activities for those age bands are not available yet. A Playwright regression test has been added for all three locales.
+
+- Component change commit: `d69e4d30335fafb21ab77408303b0b94872c38ad`
+- Regression test commit: `ac0580920426e31f5a7495fc796cdc2c1759692f`
+- CI result for these commits: not yet visible in the workflow-run lookup at the time this note was prepared. Do not treat the change as test-passed until CI reports success.
+
+### What source inspection confirms — and does not confirm
+- The Activity Explorer contains visible English, Indonesian and Arabic strings for the five guided activities, and Playwright tests cover selected Indonesian/Arabic labels, document language/direction and an Arabic RTL interaction.
+- The activity-library records still mark `en: draft`, `id: not-started`, `ar: not-started` and all educational/language/safety/accessibility review states as `draft`. These records are not yet approved translations or reviewed curriculum.
+- The separate learning-objective catalogue is also English-only at the content-record level; its Indonesian and Arabic objective translations remain not started.
+- Existing tests cover selected keyboard-operated interactions, mobile target dimensions and locale behavior. They do not replace manual keyboard walkthroughs, screen-reader testing, contrast measurement, zoom/reflow review or qualified accessibility assessment.
+- The “Grown-up settings” age selector and the parent-space `details` prompt are ordinary interface controls. Their own copy says they are not identity verification. They are not authentication, consent capture or a reliable parental-access barrier. Do not describe them as parental verification or a secure gate.
+- The Learning Room age setting is client-side preview state; it is not a child profile, persistent age record or access-control mechanism.
+
+### Next technical verification
+- Confirm the new commits trigger the intended Stage 8 workflow and record the final run ID and result.
+- If CI does not trigger automatically, inspect workflow branch/path filters before manually dispatching anything.
+- After a successful run, rebuild and deploy only to the isolated Preview 8 environment, then verify the three locale messages. Production remains out of scope.
