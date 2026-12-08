@@ -138,6 +138,9 @@ A limited inspection of the current Stage 8 app files found:
 - The Learning Room, Activity Explorer and environment shell use text, Unicode/emoji symbols and CSS-drawn interface elements; no explicit image/media source references were found in those inspected components.
 - The app layout contains a static locale-synchronisation script. The inspected script does not interpolate user input.
 - The stylesheet references system font stacks including Nunito/Avenir, but the inspected app stylesheet and package manifest did not show a bundled font file or an external font import. Confirm the actual rendered font, language coverage (especially Arabic), and commercial licence before release; do not assume the named font is actually loaded.
+- The deployed Preview 8 CSS bundle was also inspected through the live runtime: it contains no `url(...)` asset references, no `@font-face` declarations and no Google Fonts imports. The CSS names Nunito/Avenir in its font stack, but those font files are not loaded by this bundle; browsers will use available fallback fonts. Treat the visual result and Arabic glyph coverage as device-dependent until checked on representative devices.
+- A live browser-rendered check of the Indonesian Learning Room at a 390 × 844 viewport confirmed the page loads with `lang="id"`, `dir="ltr"`, the Learning Room, Activity Explorer and localized age-setting disclaimer. A separate live check of the Arabic Learning Room confirmed `lang="ar"`, `dir="rtl"`, and the localized age-setting disclaimer.
+- These are targeted runtime inspections, not a full asset inventory or visual/accessibility certification.
 - This was not a full repository/public-site/dependency/build-output inventory. It does not clear any asset rights and does not replace the asset register below.
 
 Create one row per asset:
