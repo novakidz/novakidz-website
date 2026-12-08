@@ -130,6 +130,14 @@ Locale / reviewer / native or professional qualification / activities and string
 
 The five Stage 8 exposed activities currently have no activity-level media entries in the catalogue. This is not proof that the entire website contains no third-party assets. Audit every image, icon, font, illustration, sound, video, template and other bundled asset in the full product.
 
+### Preliminary source-level asset observations
+
+A limited inspection of the current Stage 8 app files found:
+- The Learning Room, Activity Explorer and environment shell use text, Unicode/emoji symbols and CSS-drawn interface elements; no explicit image/media source references were found in those inspected components.
+- The app layout contains a static locale-synchronisation script. The inspected script does not interpolate user input.
+- The stylesheet references system font stacks including Nunito/Avenir, but the inspected app stylesheet and package manifest did not show a bundled font file or an external font import. Confirm the actual rendered font, language coverage (especially Arabic), and commercial licence before release; do not assume the named font is actually loaded.
+- This was not a full repository/public-site/dependency/build-output inventory. It does not clear any asset rights and does not replace the asset register below.
+
 Create one row per asset:
 
 | Field | Required evidence |
