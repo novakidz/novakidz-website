@@ -526,3 +526,42 @@ Latest application/code commit: `d8e415fc2964dc5d1b9e6466649bf49621361436`.
 The assistant completed a targeted desktop visual recheck of the Overview page after this CSS-only correction at 1280 × 800. The earlier expanded desktop review remains evidence for the prior Worker version; owner PC confirmation remains pending.
 
 The automated contrast regression is supporting evidence only, not a complete WCAG 2.2 AA audit. Formal assistive-technology/accessibility and safeguarding reviews remain open. Educator approval remains owner-reported pending written activity-by-activity evidence. PR #14 remains open, draft and unmerged; production remains untouched.
+
+
+
+## Latest verification addendum — 8 December 2026
+
+This addendum supersedes earlier engineering-head, workflow, test-count and Preview 8 deployment values above where they differ. Earlier entries remain historical evidence.
+
+### Current verified engineering state
+
+- Repository/branch: `novakidz/novakidz-website` / `stage8/educational-content-foundation`.
+- PR #14 head: `b71562018f3e2fbe3a7830d39d46016767e87f6b`; PR remains open, draft and unmerged.
+- Stage 8 workflow #47865470130: successful.
+  - Production Worker bundle build: passed.
+  - Isolated Preview 8 Worker deployment: passed.
+  - Chromium browser suite: **81 passed, 0 failed**.
+- Isolated PR workflow #47865491114: successful.
+- Cloudflare Pages check for the PR head: successful.
+- Preview URL: https://preview-8.novakidz55.workers.dev/en/platform
+- Preview 8 Worker version: `1ccbe502-7905-4836-9580-00c5d4de3ad3`.
+- The current age-selection regression test verifies that the parent-selected age band works in the current page session, is not saved to a child profile, and returns to the default after a fresh page load.
+- The existing fruit retry interaction remains covered by the browser suite. No application behaviour was weakened to obtain this result.
+- Production deployment, merge and activity publication: not performed.
+
+Evidence:
+- Stage 8 workflow #47865470130: https://github.com/novakidz/novakidz-website/actions/runs/47865470130
+- Isolated PR workflow #47865491114: https://github.com/novakidz/novakidz-website/actions/runs/47865491114
+- PR #14: https://github.com/novakidz/novakidz-website/pull/14
+
+### Human-review and release gates — unchanged
+
+- Educator: owner reports positive approval and ongoing contact. Written activity-by-activity decisions, reviewer qualifications and exact-version evidence remain to be filed.
+- Owner PC review: deferred by owner; owner will complete it when available.
+- Accessibility: formal assistive-technology and representative-device review remains open. Automated checks are not WCAG certification.
+- Safeguarding: independent, documented review remains open.
+- English source, Indonesian and Arabic/RTL: independent language evidence remains open where required for release.
+- Media/third-party rights: asset-by-asset provenance and permission evidence remains open.
+- Owner merge/release approval: not requested.
+
+All five activities remain unpublished drafts. Preview 8 remains isolated and review-only. Do not merge, publish, begin Stage 9 or deploy production until the applicable gates are evidenced and the owner explicitly authorises the release decision.
