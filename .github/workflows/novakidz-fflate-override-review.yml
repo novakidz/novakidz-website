@@ -1,0 +1,88 @@
+name: NovaKidz fflate security override review
+
+on:
+  push:
+    branches:
+      - security/fflate-patch-override
+    paths:
+      - ".github/workflows/novakidz-fflate-override-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novakidz-fflate-override-review
+  cancel-in-progress: true
+
+jobs:
+  patch-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out isolated review branch
+        uses: actions/checkout@v4
+        with:
+          ref: security/fflate-patch-override
+          fetch-depth: 0
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Pin fflate to the first patched 0.7 release
+        run: |
+          npm pkg set 'overrides.fflate=0.7.5'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit npm-generated manifest and lockfile
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poc/nextjs-vinext/package.json poc/nextjs-vinext/package-lock.json
+          if git diff --cached --quiet; then
+            echo "No dependency changes were generated." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "fix(security): override fflate to patched 0.7.5"
+            git push origin HEAD:security/fflate-patch-override
+          fi
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify fflate version
+        run: |
+          npm ls fflate
+          node -e "const p=require('./node_modules/fflate/package.json'); if(p.version!=='0.7.5') process.exit(1); console.log('Verified fflate '+p.version)"
+      - name: Build production Worker bundle
+        run: npm run build:vinext
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run full browser regression suite
+        run: npm run test:e2e
+        env:
+          CI: true
+      - name: Generate npm audit report
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json
+          status=$?
+          echo "npm audit exit code: $status (findings are evaluated from the report)" >> "$GITHUB_STEP_SUMMARY"
+          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities ?? {},null,2))" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > npm-sbom.cdx.json
+      - name: Upload audit and SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: novakidz-fflate-override-review-${{ github.sha }}
+          path: |
+            poc/nextjs-vinext/npm-audit.json
+            poc/nextjs-vinext/npm-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
