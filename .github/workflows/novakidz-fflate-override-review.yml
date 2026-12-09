@@ -44,7 +44,7 @@ jobs:
         working-directory: .
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add poc/nextjs-vinext/package-lock.json
           if git diff --cached --quiet; then
             echo "Lockfile already matches manifest."
@@ -57,7 +57,20 @@ jobs:
       - name: Verify resolved archive dependency
         run: |
           npm ls fflate satori @vercel/og vinext @vinext/cloudflare
-          node -e "const p=require('fflate/package.json'); if(p.version!=='0.7.5') process.exit(1); console.log('fflate='+p.version)"
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          let dir = path.dirname(require.resolve('fflate'));
+          while (dir !== path.dirname(dir) && !fs.existsSync(path.join(dir, 'package.json'))) {
+            dir = path.dirname(dir);
+          }
+          const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+          if (pkg.version !== '0.7.5') {
+            console.error('Expected fflate 0.7.5, found ' + pkg.version);
+            process.exit(1);
+          }
+          console.log('fflate=' + pkg.version);
+          NODE
       - name: Build production Worker bundle
         run: npm run build:vinext
       - name: Install Chromium
