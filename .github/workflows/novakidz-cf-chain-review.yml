@@ -35,7 +35,13 @@ jobs:
           cache: npm
           cache-dependency-path: poc/nextjs-vinext/package-lock.json
       - name: Apply npm-compatible security fixes only
-        run: npm audit fix --package-lock-only --ignore-scripts --no-fund
+        shell: bash
+        run: |
+          set +e
+          npm audit fix --package-lock-only --ignore-scripts --no-fund
+          status=$?
+          echo "npm audit fix exit code: $status (remaining findings are evaluated after the patch)" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
       - name: Commit npm-generated lockfile
         working-directory: .
         env:
