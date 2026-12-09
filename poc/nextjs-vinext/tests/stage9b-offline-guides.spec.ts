@@ -17,7 +17,8 @@ for (const locale of ["en", "id", "ar"] as const) {
 test("Stage 9 guide can be closed without storing a child response", async ({ page }) => {
   await page.goto("/en/play");
   const section = page.getByRole("region", { name: "Continue beyond the screen" });
-  const button = section.getByRole("button", { name: "See the offline idea" }).first();
+  // Use a stable selector: the accessible label changes from "See the offline idea" to "Close guide".
+  const button = section.locator(".beyond-toggle").first();
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
   await button.click();
