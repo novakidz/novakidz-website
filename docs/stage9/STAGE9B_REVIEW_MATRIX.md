@@ -35,6 +35,14 @@ For each of EN, ID and AR:
 
 Automated Playwright coverage supplements, but does not replace, manual review.
 
+Verified in CI run [#48248998381](https://github.com/novakidz/novakidz-website/actions/runs/48248998381) on commit `2218f6dc0612cd45397b0c998f1e466f52b9d897`:
+
+- Keyboard-operable caregiver-guide disclosure: Enter opens and closes the guide and `aria-expanded` reflects the state.
+- Narrow viewport check at 320px: no horizontal page overflow on EN, ID and AR play routes.
+- Production Worker build and the complete Chromium Playwright regression suite passed.
+
+These are automated browser checks only; the manual checks below remain pending.
+
 - [ ] Complete all journeys with keyboard only; verify logical focus order and visible focus.
 - [ ] Confirm every disclosure control announces its expanded/collapsed state.
 - [ ] Confirm guide regions have useful accessible names and correct `lang` metadata.
