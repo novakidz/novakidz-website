@@ -761,3 +761,9 @@ body{color:var(--ink);background:radial-gradient(ellipse at 4% 0%,#dff3ff 0,tran
 .beyond-grownup{font-weight:700;color:var(--accent,#276c67)}
 .beyond-finish{margin-top:1rem;padding:.8rem;border-radius:.75rem;background:var(--surface-soft,#f6faf9);font-weight:600}
 .beyond-toggle:focus-visible{outline:3px solid var(--focus,#1b78a5);outline-offset:3px}
+
+.beyond-language-note{padding:.75rem .9rem;border-inline-start:3px solid var(--accent,#276c67);border-radius:.5rem;background:#fff8e8;color:#51452d;font-size:.92rem}
+.beyond-finish-button{min-height:44px;margin-top:.75rem;padding:.7rem 1.1rem;border:0;border-radius:999px;background:var(--ink,#0b3a7a);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.beyond-finish-button:hover{filter:brightness(1.08)}
+.beyond-finish-button:focus-visible{outline:3px solid var(--focus,#1b78a5);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.beyond-finish-button{transition:none!important}}
