@@ -54,9 +54,9 @@ const guides: Guide[] = [
 ];
 
 const ui = {
-  en: { eyebrow: "BEYOND THE SCREEN", title: "Continue beyond the screen", intro: "The screen introduces an idea. The next discovery can happen together, away from the screen.", open: "See the offline idea", close: "Close guide", time: "About", grown: "For grown-ups", prep: "Before you begin", materials: "What you may need", steps: "Try these steps", alternatives: "Make it accessible", safety: "Safety and supervision", reflect: "Optional reflection", no: "No special materials needed", finish: "You can pause or finish whenever you like." },
-  id: { eyebrow: "LEBIH DARI LAYAR", title: "Lanjutkan di luar layar", intro: "Layar memperkenalkan sebuah ide. Penemuan berikutnya bisa dilakukan bersama, jauh dari layar.", open: "Lihat kegiatan di luar layar", close: "Tutup panduan", time: "Sekitar", grown: "Untuk orang dewasa", prep: "Sebelum mulai", materials: "Yang mungkin diperlukan", steps: "Coba langkah berikut", alternatives: "Sesuaikan agar mudah diikuti", safety: "Keamanan dan pendampingan", reflect: "Refleksi opsional", no: "Tidak memerlukan bahan khusus", finish: "Anda dapat berhenti atau mengakhiri kapan saja." },
-  ar: { eyebrow: "ما بعد الشاشة", title: "لنواصل التعلّم بعيداً عن الشاشة", intro: "تقدّم الشاشة الفكرة، ويمكن أن يحدث الاكتشاف التالي معاً بعيداً عنها.", open: "اعرض النشاط خارج الشاشة", close: "أغلق الدليل", time: "حوالي", grown: "للكبار", prep: "قبل البدء", materials: "ما قد تحتاج إليه", steps: "جرّب هذه الخطوات", alternatives: "طرق بديلة للمشاركة", safety: "السلامة والإشراف", reflect: "تأمل اختياري", no: "لا حاجة إلى مواد خاصة", finish: "يمكنكم التوقف أو الانتهاء في أي وقت." }
+  en: { eyebrow: "BEYOND THE SCREEN", title: "Continue beyond the screen", intro: "The screen introduces an idea. The next discovery can happen together, away from the screen.", open: "See the offline idea", close: "Close guide", time: "About", grown: "For grown-ups", prep: "Before you begin", materials: "What you may need", steps: "Try these steps", alternatives: "Make it accessible", safety: "Safety and supervision", reflect: "Optional reflection", no: "No special materials needed", finish: "You can pause or finish whenever you like.", languageNote: "The activity instructions below are currently in English. Indonesian translation and review are pending.", finishButton: "Finish for now" },
+  id: { eyebrow: "LEBIH DARI LAYAR", title: "Lanjutkan di luar layar", intro: "Layar memperkenalkan sebuah ide. Penemuan berikutnya bisa dilakukan bersama, jauh dari layar.", open: "Lihat kegiatan di luar layar", close: "Tutup panduan", time: "Sekitar", grown: "Untuk orang dewasa", prep: "Sebelum mulai", materials: "Yang mungkin diperlukan", steps: "Coba langkah berikut", alternatives: "Sesuaikan agar mudah diikuti", safety: "Keamanan dan pendampingan", reflect: "Refleksi opsional", no: "Tidak memerlukan bahan khusus", finish: "Anda dapat berhenti atau mengakhiri kapan saja.", languageNote: "Petunjuk kegiatan di bawah ini saat ini tersedia dalam bahasa Inggris. Terjemahan dan peninjauan bahasa Indonesia masih berlangsung.", finishButton: "Selesaikan untuk sekarang" },
+  ar: { eyebrow: "ما بعد الشاشة", title: "لنواصل التعلّم بعيداً عن الشاشة", intro: "تقدّم الشاشة الفكرة، ويمكن أن يحدث الاكتشاف التالي معاً بعيداً عنها.", open: "اعرض النشاط خارج الشاشة", close: "أغلق الدليل", time: "حوالي", grown: "للكبار", prep: "قبل البدء", materials: "ما قد تحتاج إليه", steps: "جرّب هذه الخطوات", alternatives: "طرق بديلة للمشاركة", safety: "السلامة والإشراف", reflect: "تأمل اختياري", no: "لا حاجة إلى مواد خاصة", finish: "يمكنكم التوقف أو الانتهاء في أي وقت.", languageNote: "تعليمات النشاط أدناه متاحة حالياً باللغة الإنجليزية. ترجمة اللغة العربية ومراجعتها لا تزالان قيد الإنجاز.", finishButton: "إنهاء الآن" }
 };
 
 export function ContinueBeyondScreen({ locale, ageBand }: { locale: Locale; ageBand: AgeBand }) {
@@ -76,15 +76,15 @@ export function ContinueBeyondScreen({ locale, ageBand }: { locale: Locale; ageB
             <p>{guide.idea}</p>
             <button type="button" className="beyond-toggle" aria-expanded={opened === guide.id} onClick={() => setOpened(opened === guide.id ? null : guide.id)}>{opened === guide.id ? t.close : t.open}</button>
             {opened === guide.id && (
-              <div className="beyond-guide">
-                <p className="beyond-grownup">{t.grown}</p>
+              <div className="beyond-guide" lang="en" dir="ltr">
+                {locale !== "en" && <p className="beyond-language-note" role="note">{t.languageNote}</p>}\n                <p className="beyond-grownup">{t.grown}</p>
                 <h4>{t.prep}</h4><p>{guide.prep}</p>
                 <h4>{t.materials}</h4><p>{guide.materials || t.no}</p>
                 <h4>{t.steps}</h4><ol>{guide.steps.map((step) => <li key={step}>{step}</li>)}</ol>
                 <h4>{t.alternatives}</h4><ul>{guide.alternatives.map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4>{t.safety}</h4><ul>{guide.safety.map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4>{t.reflect}</h4><ul>{guide.reflection.map((item) => <li key={item}>{item}</li>)}</ul>
-                <p className="beyond-finish">{t.finish}</p>
+                <p className="beyond-finish">{t.finish}</p>\n                <button type="button" className="beyond-finish-button" onClick={() => setOpened(null)}>{t.finishButton}</button>
               </div>
             )}
           </article>
