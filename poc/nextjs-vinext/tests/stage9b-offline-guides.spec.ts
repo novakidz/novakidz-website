@@ -15,8 +15,8 @@ for (const locale of ["en", "id", "ar"] as const) {
     await expect(guide).toBeVisible();
     await expect(guide).toHaveAttribute("lang", locale);
     await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-    if (locale === "id") await expect(guide.getByText("Membayangkan Taman")).toBeVisible();
-    if (locale === "ar") await expect(guide.getByText("لنتخيّل حديقة")).toBeVisible();
+    if (locale === "id") await expect(section.getByRole("heading", { name: "Membayangkan Taman" })).toBeVisible();
+    if (locale === "ar") await expect(section.getByRole("heading", { name: "لنتخيّل حديقة" })).toBeVisible();
     await expect(section.locator("ol li")).toHaveCount(4);
     if (locale !== "en") {
       await expect(section.getByRole("note").filter({ hasText: /draft|draf|درافت|أولية|مراجعة/i })).toBeVisible();
@@ -49,5 +49,5 @@ test("caregiver guide follows the selected learning language", async ({ page }) 
   await section.getByRole("button", { name: "Lihat kegiatan di luar layar" }).first().click();
   const guide = section.getByRole("region", { name: /Untuk orang dewasa/i });
   await expect(guide).toHaveAttribute("lang", "id");
-  await expect(guide.getByText("Membayangkan Taman")).toBeVisible();
+  await expect(section.getByRole("heading", { name: "Membayangkan Taman" })).toBeVisible();
 });
