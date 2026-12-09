@@ -1,0 +1,101 @@
+name: NovaKidz Cloudflare cf dependency-chain review
+
+on:
+  push:
+    branches:
+      - security/cloudflare-cf-chain-patch
+    paths:
+      - ".github/workflows/novakidz-cf-chain-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novakidz-cf-chain-review
+  cancel-in-progress: true
+
+jobs:
+  patch-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out isolated review branch
+        uses: actions/checkout@v4
+        with:
+          ref: security/cloudflare-cf-chain-patch
+          fetch-depth: 0
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Apply npm-compatible security fixes only
+        shell: bash
+        run: |
+          set +e
+          npm audit fix --package-lock-only --ignore-scripts --no-fund
+          status=$?
+          echo "npm audit fix exit code: $status (remaining findings are evaluated after the patch)" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Commit npm-generated lockfile
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poc/nextjs-vinext/package-lock.json
+          if git diff --cached --quiet; then
+            echo "No semver-compatible lockfile remediation was generated." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "fix(security): update compatible Cloudflare dependency chain"
+            git push origin HEAD:security/cloudflare-cf-chain-patch
+          fi
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Report Cloudflare dependency tree
+        run: |
+          npm ls cf @cloudflare/runtime-types miniflare ws || true
+          node - <<'NODE'
+          for (const name of ["cf", "@cloudflare/runtime-types", "miniflare", "ws"]) {
+            try {
+              const p = require(name + "/package.json");
+              console.log(name + "=" + p.version);
+            } catch (e) {
+              console.log(name + "=not-resolvable-at-root");
+            }
+          }
+          NODE
+      - name: Build production Worker bundle
+        run: npm run build:vinext
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run full browser regression suite
+        run: npm run test:e2e
+        env:
+          CI: true
+      - name: Generate npm audit report
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json
+          status=$?
+          echo "npm audit exit code: $status" >> "$GITHUB_STEP_SUMMARY"
+          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities ?? {},null,2))" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > npm-sbom.cdx.json
+      - name: Upload audit and SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: novakidz-cf-chain-review-${{ github.sha }}
+          path: |
+            poc/nextjs-vinext/npm-audit.json
+            poc/nextjs-vinext/npm-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
