@@ -12,16 +12,11 @@ for (const locale of ["en", "id", "ar"] as const) {
     await expect(section.getByText(/Before you begin|Sebelum mulai|قبل البدء/i).first()).toBeVisible();
     await expect(section.getByText(/Safety and supervision|Keamanan dan pendampingan|السلامة والإشراف/i).first()).toBeVisible();
     const guide = section.getByRole("region", { name: /For grown-ups|Untuk orang dewasa|إرشادات للكبار/i });
+    await expect(guide).toBeVisible();
     await expect(guide).toHaveAttribute("lang", locale);
     await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
     if (locale === "id") await expect(guide.getByText("Membayangkan Taman")).toBeVisible();
     if (locale === "ar") await expect(guide.getByText("لنتخيّل حديقة")).toBeVisible();
-    const guide = section.getByRole("region", { name: /caregiver guide/i });
-    await expect(guide).toHaveAttribute("lang", locale);
-    await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-    if (locale === "id") await expect(guide.getByText("Berburu Suara Kecil")).toBeVisible();
-    if (locale === "ar") await expect(guide.getByText("رحلة البحث عن الأصوات الصغيرة")).toBeVisible();
-    await expect(section.getByRole("region", { name: /caregiver guide/i })).toBeVisible();
     await expect(section.locator("ol li")).toHaveCount(4);
     if (locale !== "en") {
       await expect(section.getByRole("note").filter({ hasText: /draft|draf|درافت|أولية|مراجعة/i })).toBeVisible();
