@@ -70,15 +70,15 @@ export function ContinueBeyondScreen({ locale, ageBand }: { locale: Locale; ageB
     <section className="beyond-screen" aria-labelledby="beyond-screen-title" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <p className="eyebrow">{t.eyebrow}</p>
       <h2 id="beyond-screen-title">{t.title}</h2>
-      <p className="beyond-intro">{t.intro}</p>\n      {locale !== "en" && <p className="beyond-language-note" role="note">{t.languageNote}</p>}
+      <p className="beyond-intro">{t.intro}</p>
+      {locale !== "en" && <p className="beyond-language-note" role="note">{t.languageNote}</p>}
       <div className="beyond-cards">
         {available.map((guide) => (
           <article className="beyond-card" key={guide.id}>
             <div className="beyond-card-heading"><div><h3>{translations?.[guide.id]?.title ?? guide.title}</h3><p>{guide.age} · {t.time} {guide.minutes} {t.minutes}</p></div><span aria-hidden="true">↗</span></div>
             <p>{translations?.[guide.id]?.idea ?? guide.idea}</p>
             <button type="button" className="beyond-toggle" aria-expanded={opened === guide.id} aria-controls={`beyond-guide-${guide.id}`} onClick={() => setOpened(opened === guide.id ? null : guide.id)}>{opened === guide.id ? t.close : t.open}</button>
-            {opened === guide.id && (
-              <div className="beyond-guide" id={`beyond-guide-${guide.id}`} role="region" aria-label={`${translations?.[guide.id]?.title ?? guide.title} — ${t.grown}`} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+            <div className="beyond-guide" id={`beyond-guide-${guide.id}`} hidden={opened !== guide.id} role="region" aria-label={`${translations?.[guide.id]?.title ?? guide.title} — ${t.grown}`} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
                 <p className="beyond-grownup">{t.grown}</p>
                 <h4>{t.prep}</h4><p>{translations?.[guide.id]?.prep ?? guide.prep}</p>
                 <h4>{t.materials}</h4><p>{translations?.[guide.id]?.materials ?? guide.materials}</p>
@@ -86,9 +86,9 @@ export function ContinueBeyondScreen({ locale, ageBand }: { locale: Locale; ageB
                 <h4>{t.alternatives}</h4><ul>{(translations?.[guide.id]?.alternatives ?? guide.alternatives).map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4>{t.safety}</h4><ul>{(translations?.[guide.id]?.safety ?? guide.safety).map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4>{t.reflect}</h4><ul>{(translations?.[guide.id]?.reflection ?? guide.reflection).map((item) => <li key={item}>{item}</li>)}</ul>
-                <p className="beyond-finish">{t.finish}</p>\n                <button type="button" className="beyond-finish-button" onClick={() => setOpened(null)}>{t.finishButton}</button>
-              </div>
-            )}
+                <p className="beyond-finish">{t.finish}</p>
+                <button type="button" className="beyond-finish-button" onClick={() => setOpened(null)}>{t.finishButton}</button>
+            </div>
           </article>
         ))}
       </div>
