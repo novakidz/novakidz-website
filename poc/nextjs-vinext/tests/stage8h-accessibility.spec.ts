@@ -65,7 +65,7 @@ test("counting uses one-to-one apple selection before asking for the total", asy
   await expect(page.getByRole("status").last()).toHaveText("Let's touch each apple once and count together again.");
   await page.getByRole("button", { name: "Count the apples again" }).press("Enter");
   await expect(page.getByText("Apples counted: 0 / 3")).toBeVisible();
-  await expect(page.getByText("How many apples did we count?")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "How many apples did we count?" })).toHaveCount(0);
 });
 
 test("seed activity is a controllable still-picture sequence with explicit safety guidance", async ({ page }) => {
