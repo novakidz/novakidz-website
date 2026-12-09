@@ -7,6 +7,9 @@ on:
     paths:
       - "poc/nextjs-vinext/package.json"
       - ".github/workflows/novakidz-fflate-override-review.yml"
+  pull_request:
+    branches:
+      - security/cloudflare-cf-chain-patch
   workflow_dispatch:
 
 permissions:
