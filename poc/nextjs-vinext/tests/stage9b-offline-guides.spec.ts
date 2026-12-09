@@ -8,7 +8,12 @@ for (const locale of ["en", "id", "ar"] as const) {
     await expect(section.locator("article")).toHaveCount(3);
     const guideButton = section.getByRole("button", { name: /see the offline idea|lihat kegiatan di luar layar|اعرض النشاط خارج الشاشة/i }).first();
     await expect(guideButton).toHaveAttribute("aria-controls", /^beyond-guide-/);
+    const guideId = await guideButton.getAttribute("aria-controls");
+    const guidePanel = section.locator(`#${guideId}`);
+    await expect(guidePanel).toHaveCount(1);
+    await expect(guidePanel).toBeHidden();
     await guideButton.click();
+    await expect(guidePanel).toBeVisible();
     await expect(section.getByText(/Before you begin|Sebelum mulai|قبل البدء/i).first()).toBeVisible();
     await expect(section.getByText(/Safety and supervision|Keamanan dan pendampingan|السلامة والإشراف/i).first()).toBeVisible();
     const guide = section.getByRole("region", { name: /For grown-ups|Untuk orang dewasa|إرشادات للكبار/i });
