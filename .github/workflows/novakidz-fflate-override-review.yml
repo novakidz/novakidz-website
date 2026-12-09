@@ -1,0 +1,93 @@
+name: NovaKidz fflate compatibility remediation review
+
+on:
+  push:
+    branches:
+      - security/fflate-0.7.5-override-review
+    paths:
+      - "poc/nextjs-vinext/package.json"
+      - ".github/workflows/novakidz-fflate-override-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novakidz-fflate-override-review
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out isolated review branch
+        uses: actions/checkout@v4
+        with:
+          ref: security/fflate-0.7.5-override-review
+          fetch-depth: 0
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Regenerate lockfile with scoped fflate override
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit generated lockfile
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poc/nextjs-vinext/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile already matches manifest."
+          else
+            git commit -m "fix(security): resolve nested fflate advisory"
+            git push origin HEAD:security/fflate-0.7.5-override-review
+          fi
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify resolved archive dependency
+        run: |
+          npm ls fflate satori @vercel/og vinext @vinext/cloudflare
+          node -e "const p=require('fflate/package.json'); if(p.version!=='0.7.5') process.exit(1); console.log('fflate='+p.version)"
+      - name: Build production Worker bundle
+        run: npm run build:vinext
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run full browser regression suite
+        run: npm run test:e2e
+        env:
+          CI: true
+      - name: Generate npm audit report
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json
+          status=$?
+          set -e
+          node - <<'NODE'
+          const a = require('./npm-audit.json');
+          const v = a.metadata?.vulnerabilities ?? {};
+          console.log(JSON.stringify(v, null, 2));
+          if ((v.high ?? 0) > 0 || (v.critical ?? 0) > 0) {
+            console.error('High or critical dependency findings remain.');
+            process.exit(1);
+          }
+          NODE
+          echo "npm audit exit code: $status (moderate findings, if any, are recorded for review)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > npm-sbom.cdx.json
+      - name: Upload audit and SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: novakidz-fflate-override-review-${{ github.sha }}
+          path: |
+            poc/nextjs-vinext/npm-audit.json
+            poc/nextjs-vinext/npm-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
