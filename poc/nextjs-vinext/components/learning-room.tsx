@@ -199,7 +199,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
             ))}
           </div>
           <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
-          <ContinueBeyondScreen locale={locale} ageBand={ageBand === "2-3" || ageBand === "3-4" || ageBand === "4-5" ? ageBand : "4-5"} />
+          <ContinueBeyondScreen locale={learningLocale} ageBand={ageBand === "2-3" || ageBand === "3-4" || ageBand === "4-5" ? ageBand : "4-5"} />
         </>
       ) : (
         <div className="age-unavailable" role="status">

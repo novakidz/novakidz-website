@@ -14,8 +14,8 @@ for (const locale of ["en", "id", "ar"] as const) {
     const guide = section.getByRole("region", { name: /For grown-ups|Untuk orang dewasa|إرشادات للكبار/i });
     await expect(guide).toHaveAttribute("lang", locale);
     await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-    if (locale === "id") await expect(guide.getByText("Berburu Suara Kecil")).toBeVisible();
-    if (locale === "ar") await expect(guide.getByText("رحلة البحث عن الأصوات الصغيرة")).toBeVisible();
+    if (locale === "id") await expect(guide.getByText("Membayangkan Taman")).toBeVisible();
+    if (locale === "ar") await expect(guide.getByText("لنتخيّل حديقة")).toBeVisible();
     const guide = section.getByRole("region", { name: /caregiver guide/i });
     await expect(guide).toHaveAttribute("lang", locale);
     await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
@@ -42,4 +42,17 @@ test("Stage 9 guide can be closed without storing a child response", async ({ pa
   await expect(finish).toBeVisible();
   await finish.click();
   await expect(button).toHaveAttribute("aria-expanded", "false");
+});
+
+
+test("caregiver guide follows the selected learning language", async ({ page }) => {
+  await page.goto("/en/play");
+  const language = page.locator(".learning-language-control select");
+  await language.selectOption("id");
+  const section = page.getByRole("region", { name: /Lanjutkan di luar layar/i });
+  await expect(section).toBeVisible();
+  await section.getByRole("button", { name: "Lihat kegiatan di luar layar" }).first().click();
+  const guide = section.getByRole("region", { name: /Untuk orang dewasa/i });
+  await expect(guide).toHaveAttribute("lang", "id");
+  await expect(guide.getByText("Membayangkan Taman")).toBeVisible();
 });
