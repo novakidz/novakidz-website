@@ -1,0 +1,86 @@
+name: NovaKidz Vite 8.3.8 security patch review
+
+on:
+  push:
+    branches:
+      - security/vite-8.3.8-patch
+    paths:
+      - ".github/workflows/novakidz-vite-patch-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novakidz-vite-patch-review
+  cancel-in-progress: true
+
+jobs:
+  patch-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out isolated review branch
+        uses: actions/checkout@v4
+        with:
+          ref: security/vite-8.3.8-patch
+          fetch-depth: 0
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Update Vite within the existing major line
+        run: npm install --save-dev vite@8.3.8 --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit npm-generated manifest and lockfile
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poc/nextjs-vinext/package.json poc/nextjs-vinext/package-lock.json
+          if git diff --cached --quiet; then
+            echo "No dependency changes were generated." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "fix(security): patch Vite to 8.3.8"
+            git push origin HEAD:security/vite-8.3.8-patch
+          fi
+      - name: Install exact locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Confirm resolved Vite version
+        run: |
+          npm ls vite
+          node -e "const p=require('./node_modules/vite/package.json'); if(p.version!=='8.3.8') process.exit(1); console.log('Verified Vite '+p.version)"
+      - name: Build production Worker bundle
+        run: npm run build:vinext
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run full browser regression suite
+        run: npm run test:e2e
+        env:
+          CI: true
+      - name: Generate npm audit report
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json
+          status=$?
+          echo "npm audit exit code: $status" >> "$GITHUB_STEP_SUMMARY"
+          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities ?? {},null,2))" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > npm-sbom.cdx.json
+      - name: Upload audit and SBOM evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: novakidz-vite-patch-review-${{ github.sha }}
+          path: |
+            poc/nextjs-vinext/npm-audit.json
+            poc/nextjs-vinext/npm-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
