@@ -22,7 +22,7 @@ for (const locale of ["en", "id", "ar"] as const) {
     await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
     if (locale === "id") await expect(section.getByRole("heading", { name: "Membayangkan Taman" })).toBeVisible();
     if (locale === "ar") await expect(section.getByRole("heading", { name: "لنتخيّل حديقة" })).toBeVisible();
-    await expect(section.locator("ol li")).toHaveCount(4);
+    await expect(guide.locator("ol li")).toHaveCount(4);
     if (locale !== "en") {
       await expect(section.getByRole("note").filter({ hasText: /draft|draf|درافت|أولية|مراجعة/i })).toBeVisible();
     }
