@@ -11,6 +11,11 @@ for (const locale of ["en", "id", "ar"] as const) {
     await guideButton.click();
     await expect(section.getByText(/Before you begin|Sebelum mulai|قبل البدء/i).first()).toBeVisible();
     await expect(section.getByText(/Safety and supervision|Keamanan dan pendampingan|السلامة والإشراف/i).first()).toBeVisible();
+    const guide = section.getByRole("region", { name: /For grown-ups|Untuk orang dewasa|إرشادات للكبار/i });
+    await expect(guide).toHaveAttribute("lang", locale);
+    await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+    if (locale === "id") await expect(guide.getByText("Berburu Suara Kecil")).toBeVisible();
+    if (locale === "ar") await expect(guide.getByText("رحلة البحث عن الأصوات الصغيرة")).toBeVisible();
     const guide = section.getByRole("region", { name: /caregiver guide/i });
     await expect(guide).toHaveAttribute("lang", locale);
     await expect(guide).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
