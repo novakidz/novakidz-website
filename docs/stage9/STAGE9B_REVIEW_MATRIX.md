@@ -1,0 +1,79 @@
+# Stage 9B — Content, language and accessibility review matrix
+
+**Release state:** Draft / not approved / not published  
+**Applies to:** Stage 9B Continue Beyond the Screen caregiver guides  
+**Code baseline:** `stage9b/continue-beyond-screen`  
+**Rule:** A passing build or automated test is not educator, safeguarding, language or accessibility approval.
+
+## 1. Activity review matrix
+
+| Activity | Age band | English source | Indonesian draft | Arabic draft | Educator review | Safeguarding review |
+|---|---:|---|---|---|---|---|
+| The Little Sound Hunt | 2–3 | Draft | Draft | Draft | Pending | Pending |
+| Count the Fruit | 3–4 | Draft | Draft | Draft | Pending | Pending |
+| Imagine a Garden | 4–5 | Draft | Draft | Draft | Pending | Pending |
+| From Seed to Plant | 4–5 | Draft | Draft | Draft | Pending | Pending |
+| A Kindness Moment | 3–5 | Draft | Draft | Draft | Pending | Pending |
+
+The Indonesian and Arabic versions are working translations prepared for review. They must not be described as native-reviewed or publication-ready. Each reviewer must assess the exact content version, including headings, materials, steps, alternatives, safety notes and reflection prompts.
+
+## 2. Language review checklist
+
+For each of EN, ID and AR:
+
+- [ ] A qualified reviewer checks meaning and age-appropriate vocabulary.
+- [ ] Instructions are natural for caregivers in the intended locale.
+- [ ] No wording adds a new developmental, medical or educational claim.
+- [ ] Safety instructions retain the full meaning of the English source.
+- [ ] Cultural examples and caregiver assumptions are appropriate.
+- [ ] Reading level, tone and sentence length are suitable for quick caregiver use.
+- [ ] Arabic spelling, punctuation, numerals, text direction and mixed-direction text are checked.
+- [ ] Reviewer identity/role, date, locale and exact content version are recorded.
+- [ ] Required corrections are applied and re-reviewed before approval.
+
+## 3. Accessibility and interaction review
+
+Automated Playwright coverage supplements, but does not replace, manual review.
+
+- [ ] Complete all journeys with keyboard only; verify logical focus order and visible focus.
+- [ ] Confirm every disclosure control announces its expanded/collapsed state.
+- [ ] Confirm guide regions have useful accessible names and correct `lang` metadata.
+- [ ] Test Arabic reading order with a screen reader and right-to-left navigation.
+- [ ] Test at 200% zoom and narrow mobile widths without loss of content or horizontal scrolling.
+- [ ] Check text and control contrast against WCAG 2.2 AA criteria.
+- [ ] Test with NVDA and at least one of VoiceOver or TalkBack.
+- [ ] Check touch target size and spacing on representative mobile devices.
+- [ ] Confirm reduced-motion preferences are respected.
+- [ ] Confirm the user can open, close and finish a guide without a forced response or saved child data.
+
+## 4. Content safety review
+
+For each activity, reviewer must explicitly assess:
+
+- Age suitability and caregiver supervision.
+- Small-parts, choking, food, plant, tool and environmental hazards.
+- Sensory, speech, hearing, vision and motor-access alternatives.
+- Whether any step pressures a child to disclose feelings or personal experiences.
+- Whether the child can decline, pause or stop without penalty.
+- Whether the caregiver is asked to do anything unsafe or beyond ordinary supervision.
+
+## 5. Approval record
+
+Record one entry per activity and per locale:
+
+| Field | Required evidence |
+|---|---|
+| Activity ID and content version | Exact version/hash reviewed |
+| Locale | EN, ID or AR |
+| Reviewer | Name and relevant qualification/role |
+| Review date | Date completed |
+| Findings | Issues and requested changes |
+| Decision | Draft / changes required / approved |
+| Safeguarding check | Named reviewer and dated outcome |
+| Re-review | Required after material changes |
+
+No approval should be inferred from a reviewer being available, a conversation, a successful CI run or a prior version's sign-off. Material changes invalidate the affected approval until reviewed again.
+
+## 6. Current engineering validation
+
+CI covers dependency installation, production Worker build and Playwright browser regression. It does not provide manual assistive-technology, native-language, educator or safeguarding evidence. Keep all five activities in draft state until the review record is complete and the owner separately authorises release.
