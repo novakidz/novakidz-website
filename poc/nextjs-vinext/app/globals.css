@@ -740,3 +740,31 @@ body{color:var(--ink);background:radial-gradient(ellipse at 4% 0%,#dff3ff 0,tran
 @media(hover:hover) and (pointer:fine){.platform-nav a:hover,.language-nav a:hover{background:#e8f6ff;color:#075b99}.learning-tile:hover{border-color:#9bd8f6}.activity-picker button:hover{border-color:#8bcff0}.environment-card .text-link:hover{background:#cceeff}}
 @media(max-width:760px){.platform-nav{border-color:#cfe3f5;background:#fff}.platform-hero{box-shadow:0 10px 28px #0b3a7a10}}
 @media(prefers-reduced-motion:reduce){.platform-nav a,.language-nav a,.learning-tile,.activity-picker button,.environment-card .text-link{transition:none!important}}
+
+
+/* Stage 9 — Continue Beyond the Screen */
+.beyond-screen{margin:2.5rem 0 1rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--line,#d9e3e8);border-radius:1.5rem;background:var(--surface-soft,#f6faf9)}
+.beyond-screen h2{margin:.25rem 0 .5rem;font-size:clamp(1.45rem,3vw,2rem)}
+.beyond-intro{max-width:52rem;color:var(--muted,#53636d);line-height:1.65}
+.beyond-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1.25rem}
+.beyond-card{min-width:0;padding:1.1rem;border:1px solid var(--line,#d9e3e8);border-radius:1rem;background:var(--surface,#fff)}
+.beyond-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.beyond-card h3{margin:0;font-size:1.1rem}
+.beyond-card-heading p{margin:.35rem 0;color:var(--muted,#53636d);font-size:.88rem}
+.beyond-card>p{line-height:1.6}
+.beyond-toggle{min-height:44px;padding:.65rem 1rem;border:1px solid currentColor;border-radius:999px;background:transparent;font:inherit;font-weight:650;cursor:pointer}
+.beyond-guide{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line,#d9e3e8);line-height:1.65}
+.beyond-guide[hidden]{display:none}
+.beyond-guide h4{margin:1rem 0 .35rem;font-size:1rem}
+.beyond-guide p{margin:.35rem 0}
+.beyond-guide ol,.beyond-guide ul{padding-inline-start:1.35rem}
+.beyond-guide li{margin:.45rem 0}
+.beyond-grownup{font-weight:700;color:var(--accent,#276c67)}
+.beyond-finish{margin-top:1rem;padding:.8rem;border-radius:.75rem;background:var(--surface-soft,#f6faf9);font-weight:600}
+.beyond-toggle:focus-visible{outline:3px solid var(--focus,#1b78a5);outline-offset:3px}
+
+.beyond-language-note{padding:.75rem .9rem;border-inline-start:3px solid var(--accent,#276c67);border-radius:.5rem;background:#fff8e8;color:#51452d;font-size:.92rem}
+.beyond-finish-button{min-height:44px;margin-top:.75rem;padding:.7rem 1.1rem;border:0;border-radius:999px;background:var(--ink,#0b3a7a);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.beyond-finish-button:hover{filter:brightness(1.08)}
+.beyond-finish-button:focus-visible{outline:3px solid var(--focus,#1b78a5);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.beyond-finish-button{transition:none!important}}
