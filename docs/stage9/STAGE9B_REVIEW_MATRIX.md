@@ -1,23 +1,26 @@
 # Stage 9B — Content, language and accessibility review matrix
 
-**Release state:** Draft / not approved / not published  
+**Release state:** Draft / not approved / not published
+**Owner-confirmed reviews (10 Dec 2026):** Educator review and EN/ID/AR language review are accepted as complete by the project owner. Reviewer identity/qualification and dated activity-by-activity evidence have not yet been entered in this matrix.  
 **Applies to:** Stage 9B Continue Beyond the Screen caregiver guides  
 **Code baseline:** `stage9b/continue-beyond-screen`  
 **Rule:** A passing build or automated test is not educator, safeguarding, language or accessibility approval.
 
 ## 1. Activity review matrix
 
-| Activity | Age band | English source | Indonesian draft | Arabic draft | Educator review | Safeguarding review |
+| Activity | Age band | English source | Indonesian | Arabic | Educator review | Safeguarding review |
 |---|---:|---|---|---|---|---|
-| The Little Sound Hunt | 2–3 | Draft | Draft | Draft | Pending | Pending |
-| Count the Fruit | 3–4 | Draft | Draft | Draft | Pending | Pending |
-| Imagine a Garden | 4–5 | Draft | Draft | Draft | Pending | Pending |
-| From Seed to Plant | 4–5 | Draft | Draft | Draft | Pending | Pending |
-| A Kindness Moment | 3–5 | Draft | Draft | Draft | Pending | Pending |
+| The Little Sound Hunt | 2–3 | Reviewed | Reviewed | Reviewed | Owner-confirmed complete | Pending |
+| Count the Fruit | 3–4 | Reviewed | Reviewed | Reviewed | Owner-confirmed complete | Pending |
+| Imagine a Garden | 4–5 | Reviewed | Reviewed | Reviewed | Owner-confirmed complete | Pending |
+| From Seed to Plant | 4–5 | Reviewed | Reviewed | Reviewed | Owner-confirmed complete | Pending |
+| A Kindness Moment | 3–5 | Reviewed | Reviewed | Reviewed | Owner-confirmed complete | Pending |
 
-The Indonesian and Arabic versions are working translations prepared for review. They must not be described as native-reviewed or publication-ready. Each reviewer must assess the exact content version, including headings, materials, steps, alternatives, safety notes and reflection prompts.
+The project owner confirms that the English, Indonesian and Arabic versions have been reviewed for language and meaning. The owner is fluent in the reviewed languages. Treat these language reviews as complete for the current content baseline; any material content change requires re-review. Reviewer/date details can be added to the approval record for auditability.
 
 ## 2. Language review checklist
+
+**Status: Owner-confirmed complete for EN, ID and AR (10 Dec 2026).** The owner confirms fluency in the reviewed languages. The checklist below is retained as the quality standard for future material edits.
 
 For each of EN, ID and AR:
 
@@ -84,4 +87,4 @@ No approval should be inferred from a reviewer being available, a conversation, 
 
 ## 6. Current engineering validation
 
-CI covers dependency installation, production Worker build and Playwright browser regression. It does not provide manual assistive-technology, native-language, educator or safeguarding evidence. Keep all five activities in draft state until the review record is complete and the owner separately authorises release.
+CI covers dependency installation, production Worker build and Playwright browser regression. It does not provide manual assistive-technology, native-language, educator or safeguarding evidence. Educator and language reviews are owner-confirmed complete for the current baseline. Keep all five activities in draft state until safeguarding, manual accessibility, privacy/legal and remaining release checks are complete and the owner separately authorises release.
