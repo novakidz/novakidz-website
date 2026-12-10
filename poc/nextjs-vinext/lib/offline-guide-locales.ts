@@ -12,8 +12,9 @@ export type OfflineGuideCopy = {
 };
 
 /**
- * Working translations for review. These are not approved publication copy.
- * A native-language reviewer must check meaning, register, cultural fit and safety.
+ * Indonesian and Arabic copy reviewed by the project owner for language and meaning
+ * on 10 Dec 2026. This does not constitute independent safeguarding approval.
+ * Re-review after any material content change; retain safety review as a separate gate.
  */
 export const offlineGuideTranslations: Partial<Record<Locale, Record<string, OfflineGuideCopy>>> = {
   id: {
