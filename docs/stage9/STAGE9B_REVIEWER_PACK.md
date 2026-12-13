@@ -23,6 +23,7 @@ The complete content must be reviewed in its implemented form, including the ide
 
 - **English source and complete guide structure:** [continue-beyond-screen.tsx](https://github.com/novakidz/novakidz-website/blob/stage9b/continue-beyond-screen/poc/nextjs-vinext/components/continue-beyond-screen.tsx)
 - **Indonesian and Arabic activity translations:** [offline-guide-locales.ts](https://github.com/novakidz/novakidz-website/blob/stage9b/continue-beyond-screen/poc/nextjs-vinext/lib/offline-guide-locales.ts)
+- **Independent child-safeguarding review brief:** [STAGE9B_SAFEGUARDING_REVIEW_BRIEF.md](https://github.com/novakidz/novakidz-website/blob/stage9b/continue-beyond-screen/docs/stage9/STAGE9B_SAFEGUARDING_REVIEW_BRIEF.md)
 - **Current review matrix and release gates:** [STAGE9B_REVIEW_MATRIX.md](https://github.com/novakidz/novakidz-website/blob/stage9b/continue-beyond-screen/docs/stage9/STAGE9B_REVIEW_MATRIX.md)
 
 The application selects the guide language using the learning-language setting. Arabic guide content is marked RTL. Reviewers should inspect each of the five activities in EN, ID and AR, not assume that reviewing one sample validates the whole set.
