@@ -38,6 +38,8 @@ Language review: project owner; fluent in EN, ID and AR; owner-confirmed complet
 
 ## 3. Independent safeguarding review — pending
 
+**Reviewer instructions and sign-off template:** [STAGE9B_SAFEGUARDING_REVIEW_BRIEF.md](https://github.com/novakidz/novakidz-website/blob/stage9b/continue-beyond-screen/docs/stage9/STAGE9B_SAFEGUARDING_REVIEW_BRIEF.md)
+
 A suitably qualified child-safeguarding reviewer must assess every activity and its caregiver instructions. This review is not completed by the educator review, translation review or automated tests.
 
 | Activity | Specific risk areas to assess | Reviewer | Date | Findings / mitigations | Decision |
