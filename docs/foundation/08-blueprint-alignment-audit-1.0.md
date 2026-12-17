@@ -38,7 +38,7 @@ This is a repository and design audit, not a penetration test, legal opinion, ed
 | Child learning philosophy | **Aligned in direction** | Five learning pillars and purposeful/non-game activity types are represented. Specialist review remains outstanding. |
 | Age bands 2–3, 3–4, 4–5 | **Partially aligned** | Flexible guidance is documented. Activity/objective age-band links now receive automated validation; real-world developmental review remains required. |
 | Activity content contract | **Partially aligned** | Most required fields are represented. Some records still need complete story/audio/media content and specialist review. |
-| English, Arabic, Indonesian | **Not ready** | New activity records have English draft copy; Arabic and Indonesian are not started. No locale is approved. |
+| English, Arabic, Indonesian | **Copy exists; independent review pending** | EN/ID/AR copy exists for the five launch activities; the owner reviewed it on 10 Dec (not independent); no locale is approved. |
 | Accessibility | **Not ready for release** | Alternatives are recorded, but no full assistive-technology, keyboard, contrast, caption or RTL activity review is evidenced. WCAG 2.2 AA remains a target, not a certification. |
 | Media rights | **Not ready** | Placeholder media rights remain pending on several activities. No uncleared asset may be published. |
 | Parent-owned identity and child profiles | **Not implemented** | No Supabase Auth or family/child records exist in the POC. This is an intentional boundary, not a completed feature. |
@@ -75,9 +75,8 @@ The source changes above improve the records and validation only. They do **not*
 
 ### 4.3 Translation and media gates
 
-- English: draft only.
-- Arabic: not started.
-- Indonesian: not started.
+- EN/ID/AR copy exists for the five launch activities; the owner reviewed it on 10 Dec (not independent).
+- No locale is approved; independent language review remains outstanding.
 - Media rights: pending for all placeholder assets that declare media.
 - Activities with no media still require a recorded confirmation that no unreviewed external asset has been introduced.
 

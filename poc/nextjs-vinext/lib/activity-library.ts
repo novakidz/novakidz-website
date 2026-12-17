@@ -11,6 +11,7 @@ export type ActivityKind =
   | "parent-child-offline";
 
 export type ActivityReviewState = "draft" | "in-review" | "approved" | "published";
+// Translation states: draft = copy exists; reviewed = an independent reviewer is recorded; approved = owner sign-off on a recorded review.
 export type TranslationState = "not-started" | "draft" | "reviewed" | "approved";
 export type MediaRightsState = "pending" | "cleared" | "rejected";
 
@@ -95,11 +96,11 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
       safetyNotes: ["A grown-up stays with the child throughout.", "Do not use sudden, loud or startling sounds; stop if the child is uncomfortable.", "Do not approach roads, machinery, unfamiliar animals or other sound sources that may be unsafe.", "No recording or microphone use is needed."],
       inclusiveAlternatives: ["Use a picture or name the source instead of listening; this is a vocabulary alternative, not a listening assessment.", "Accept gaze, pointing, gesture, speech or quiet observation.", "The child may remain seated, pause or stop."],
       reflectionPrompts: ["What did you notice?", "Would you like to look for another sound, or finish here?"],
-      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      translations: { en: "draft", ar: "draft", id: "draft" },
       review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
     },
     media: [],
-    translations: { en: "draft", ar: "not-started", id: "not-started" },
+    translations: { en: "draft", ar: "draft", id: "draft" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
   },
   {
@@ -128,11 +129,11 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
       safetyNotes: ["A grown-up selects and supervises all objects.", "Do not use small parts, coins, beads, food pieces or anything that could be a choking hazard.", "Do not ask the child to taste or handle food."],
       inclusiveAlternatives: ["The child may watch, use gaze, point, gesture or count aloud.", "A grown-up can move or point to objects for a child who prefers not to touch them.", "Use a picture-based or spoken counting alternative."],
       reflectionPrompts: ["Which object did we count first?", "Would you like to count them another way?"],
-      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      translations: { en: "draft", ar: "draft", id: "draft" },
       review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
     },
     media: [],
-    translations: { en: "draft", ar: "not-started", id: "not-started" },
+    translations: { en: "draft", ar: "draft", id: "draft" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
   },
   {
@@ -161,11 +162,11 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
       safetyNotes: ["Drawing materials are optional and must be selected and supervised by a grown-up.", "Do not require handling seeds, soil, fertiliser, tools, unknown plants or small loose craft parts."],
       inclusiveAlternatives: ["Offer conversation, pointing, gaze or caregiver-assisted drawing instead of independent drawing.", "The child may observe, imagine silently, pause or stop.", "Use large, easy-to-handle materials only if the grown-up has checked them."],
       reflectionPrompts: ["What would you like in your garden?", "Would you like to tell me about one idea?"],
-      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      translations: { en: "draft", ar: "draft", id: "draft" },
       review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
     },
     media: [],
-    translations: { en: "draft", ar: "not-started", id: "not-started" },
+    translations: { en: "draft", ar: "draft", id: "draft" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
   },
   {
@@ -194,11 +195,11 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
       safetyNotes: ["A grown-up selects the plant and supervises the observation.", "Do not handle loose seeds, small parts, soil additives, fertiliser, tools or unknown plants.", "Do not taste any plant or plant part."],
       inclusiveAlternatives: ["Use a clear picture and spoken description instead of touching or approaching a plant.", "Accept looking, pointing, gesture or caregiver narration.", "The child may remain seated and stop at any time."],
       reflectionPrompts: ["What looks different?", "What part of the plant did you notice?"],
-      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      translations: { en: "draft", ar: "draft", id: "draft" },
       review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
     },
     media: [],
-    translations: { en: "draft", ar: "not-started", id: "not-started" },
+    translations: { en: "draft", ar: "draft", id: "draft" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
   },
   {
@@ -227,11 +228,11 @@ export const DRAFT_ACTIVITIES: readonly LearningActivity[] = [
       safetyNotes: ["Do not ask the child to disclose a personal experience or identify a real person.", "The child is not responsible for fixing another person's feelings or intervening.", "Accept silence, uncertainty, a different interpretation or stopping."],
       inclusiveAlternatives: ["Use pictures, gesture, pointing, speech or listening.", "The grown-up may model more than one possible feeling without presenting one correct answer.", "Skip the reflection or end the activity whenever the child wishes."],
       reflectionPrompts: ["What are some ways someone might feel?", "Who could help if someone needs support?"],
-      translations: { en: "draft", ar: "not-started", id: "not-started" },
+      translations: { en: "draft", ar: "draft", id: "draft" },
       review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
     },
     media: [],
-    translations: { en: "draft", ar: "not-started", id: "not-started" },
+    translations: { en: "draft", ar: "draft", id: "draft" },
     review: { educational: "draft", language: "draft", safety: "draft", accessibility: "draft" }
   },
   {

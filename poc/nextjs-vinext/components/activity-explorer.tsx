@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { Locale } from "../lib/i18n";
+import type { AgeBand } from "../lib/learning-catalogue";
 
-type AgeBand = "2-3" | "3-4" | "4-5" | "6-8" | "9-12";
 type Activity = "sound" | "count" | "garden" | "seed" | "kindness";
 type GardenChoice = "flower" | "tree" | "sun" | "butterfly";
 type Feeling = "sad" | "surprised" | "frustrated" | "unsure";
@@ -17,9 +17,7 @@ const copy = {
     ageGuidance: {
       "2-3": "One short listening-and-language activity, with a grown-up nearby.",
       "3-4": "Practise counting and explore caring choices together.",
-      "4-5": "Create, notice changes and explore different points of view.",
-      "6-8": "Activities for this age group are not available yet.",
-      "9-12": "Activities for this age group are not available yet."
+      "4-5": "Create, notice changes and explore different points of view."
     },
     activities: {
       sound: "The Little Sound Hunt",
@@ -108,9 +106,7 @@ const copy = {
     ageGuidance: {
       "2-3": "Satu aktivitas singkat tentang bunyi dan bahasa, dengan pendampingan orang dewasa.",
       "3-4": "Berlatih berhitung dan menjelajahi pilihan peduli bersama.",
-      "4-5": "Berkreasi, mengamati perubahan, dan memahami berbagai sudut pandang.",
-      "6-8": "Aktivitas untuk kelompok usia ini belum tersedia.",
-      "9-12": "Aktivitas untuk kelompok usia ini belum tersedia."
+      "4-5": "Berkreasi, mengamati perubahan, dan memahami berbagai sudut pandang."
     },
     activities: {
       sound: "Berburu Bunyi Kecil",
@@ -199,9 +195,7 @@ const copy = {
     ageGuidance: {
       "2-3": "نشاط قصير عن الأصوات واللغة، بمشاركة شخص بالغ.",
       "3-4": "تدرّب على العدّ واستكشف اختيارات الرعاية مع شخص بالغ.",
-      "4-5": "أبدع ولاحظ التغيّرات واستكشف وجهات نظر مختلفة.",
-      "6-8": "الأنشطة لهذه الفئة العمرية غير متاحة بعد.",
-      "9-12": "الأنشطة لهذه الفئة العمرية غير متاحة بعد."
+      "4-5": "أبدع ولاحظ التغيّرات واستكشف وجهات نظر مختلفة."
     },
     activities: {
       sound: "رحلة البحث عن الصوت",
@@ -288,8 +282,6 @@ const activityOptions: Record<AgeBand, Activity[]> = {
   "2-3": ["sound"],
   "3-4": ["count", "kindness"],
   "4-5": ["garden", "seed", "kindness"],
-  "6-8": [],
-  "9-12": []
 };
 
 const gardenOptions: GardenChoice[] = ["flower", "tree", "sun", "butterfly"];
@@ -367,8 +359,6 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
       )}
 
       <div className="activity-stage">
-        {availableActivities.length === 0 && <p>{t.ageGuidance[ageBand]}</p>}
-
         {visibleActivity === "sound" && ageBand === "2-3" && (
           <>
             <h3>{t.activities.sound}</h3>

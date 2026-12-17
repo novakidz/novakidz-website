@@ -277,9 +277,6 @@ button { border:0; border-radius:999px; padding:12px 18px; background:var(--ink)
 .age-settings-panel select { width:100%; min-height:48px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font:inherit; }
 .age-settings-panel p,.age-guidance { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
 .age-guidance { margin-top:8px; }
-.age-unavailable { margin-top:18px; padding:clamp(22px,4vw,32px); border:1px solid #e5e9df; border-radius:18px; background:#fffdf9; }
-.age-unavailable h3 { margin:0 0 8px; font-size:21px; }
-.age-unavailable p { max-width:62ch; margin:0; color:var(--muted); line-height:1.65; }
 @media (max-width:560px) {
   .age-settings summary { align-items:flex-start; flex-wrap:wrap; }
   .age-settings summary strong { margin-inline-start:0; }
