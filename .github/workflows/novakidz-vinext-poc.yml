@@ -1,22 +1,60 @@
-name: NovaKidz isolated vinext POC
+name: NovaKidz PR checks
 
 on:
   pull_request:
-    branches: [main]
-    paths:
-      - "poc/nextjs-vinext/**"
-      - ".github/workflows/novakidz-vinext-poc.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: novakidz-vinext-poc-pr-${{ github.event.pull_request.number }}
+  group: novakidz-pr-checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
+  public-site-containment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build allowlisted public website
+        run: node scripts/build-public-site.mjs
+
+      - name: Verify public output and Pages Function
+        run: node scripts/check-public-site.mjs
+
+  detect-poc-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      poc: ${{ steps.filter.outputs.poc }}
+    steps:
+      - name: Check out PR branch and base history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect isolated POC changes
+        id: filter
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+        run: |
+          git fetch origin "$BASE_REF:refs/remotes/origin/$BASE_REF" --depth=1
+          if git diff --name-only "origin/$BASE_REF...HEAD" -- 'poc/nextjs-vinext/**' | grep -q .; then
+            echo "poc=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "poc=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build-and-runtime-test:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    needs: detect-poc-changes
+    if: needs.detect-poc-changes.outputs.poc == 'true' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
