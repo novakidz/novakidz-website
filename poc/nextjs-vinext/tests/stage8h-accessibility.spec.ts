@@ -169,28 +169,35 @@ test("Arabic activity groups retain RTL semantics and translated feedback", asyn
 });
 
 
-test("unavailable age groups are not described as reviewed or approved in all interface locales", async ({ page }) => {
-  await page.goto("/en/play");
-  await page.locator(".age-settings > summary").click();
-  await page.getByLabel("Child's age group").selectOption("6-8");
-  const englishNotice = page.getByRole("status");
-  await expect(englishNotice).toContainText("Activities for this age group are not available yet.");
-  await expect(englishNotice).not.toContainText("Reviewed activities");
+test("age selector offers only the three supported bands in every locale", async ({ page }) => {
+  const locales = [
+    { route: "en", label: "Child's age group" },
+    { route: "id", label: "Kelompok usia anak" },
+    { route: "ar", label: "الفئة العمرية للطفل" },
+  ] as const;
 
-  await page.goto("/id/play");
-  await page.locator(".age-settings > summary").click();
-  await page.getByLabel("Kelompok usia anak").selectOption("6-8");
-  const indonesianNotice = page.getByRole("status");
-  await expect(indonesianNotice).toContainText("Aktivitas untuk kelompok usia ini belum tersedia.");
-  await expect(indonesianNotice).not.toContainText("Aktivitas yang telah ditinjau");
+  for (const locale of locales) {
+    await page.goto(`/${locale.route}/play`);
+    await page.locator(".age-settings > summary").click();
+    const age = page.getByLabel(locale.label);
+    await expect(age).toBeVisible();
 
-  await page.goto("/ar/play");
-  await page.locator(".age-settings > summary").click();
-  await page.getByLabel("الفئة العمرية للطفل").selectOption("6-8");
-  const arabicNotice = page.getByRole("status");
-  await expect(arabicNotice).toContainText("لا تتوفر أنشطة لهذه الفئة العمرية بعد.");
-  await expect(arabicNotice).not.toContainText("أنشطة تمت مراجعتها");
-});
+    const options = await age.locator("option").evaluateAll((elements) =>
+      elements.map((element) => ({
+        value: (element as HTMLOptionElement).value,
+        label: element.textContent?.trim() ?? "",
+      }))
+    );
+    expect(options.map((option) => option.value)).toEqual(["2-3", "3-4", "4-5"]);
+    expect(options.map((option) => option.label).join(" ")).not.toMatch(/reviewed|approved/i);
+
+    if (locale.route === "ar") {
+      await expect(page.locator(".locale-frame")).toHaveAttribute("dir", "rtl");
+      await age.selectOption("2-3");
+      await expect(page.locator("#learning-tiles")).toHaveAttribute("dir", "rtl");
+    }
+  }
+});;
 
 test("parent-facing prompts clearly state that they are not identity verification in every locale", async ({ page }) => {
   const locales = [
