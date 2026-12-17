@@ -160,36 +160,36 @@ export function LearningRoom({ locale }: { locale: Locale }) {
           <p>{copy.ageSettingsNote}</p>
         </div>
       </details>
-          <div className="learning-tabs" role="tablist" aria-label={copy.topicsLabel}>
-            {(["abc","numbers","colours","animals","shapes"] as const).map((item)=>(
-              <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)} onKeyDown={(event)=>{ if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return; event.preventDefault(); const tabs=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []); const current=tabs.indexOf(event.currentTarget); const rtl=locale==="ar"; const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key===(rtl?"ArrowLeft":"ArrowRight")?1:-1)+tabs.length)%tabs.length; tabs[next]?.focus(); tabs[next]?.click(); }}>
-                {topicLabels[locale][item]}
-              </button>
-            ))}
+        <div className="learning-tabs" role="tablist" aria-label={copy.topicsLabel}>
+          {(["abc","numbers","colours","animals","shapes"] as const).map((item)=>(
+            <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)} onKeyDown={(event)=>{ if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return; event.preventDefault(); const tabs=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []); const current=tabs.indexOf(event.currentTarget); const rtl=locale==="ar"; const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key===(rtl?"ArrowLeft":"ArrowRight")?1:-1)+tabs.length)%tabs.length; tabs[next]?.focus(); tabs[next]?.click(); }}>
+              {topicLabels[locale][item]}
+            </button>
+          ))}
+        </div>
+        {topic === "abc" && <div className="letter-stepper" aria-label={copy.step}>
+          <span className="letter-step-count">{copy.step} {letterStep + 1} / {totalLetterSteps}</span>
+          <div className="letter-step-actions">
+            <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.max(0, step - 1)); setSelected(null); }} disabled={letterStep === 0}>{copy.previous}</button>
+            <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.min(totalLetterSteps - 1, step + 1)); setSelected(null); }} disabled={letterStep === totalLetterSteps - 1}>{copy.next}</button>
           </div>
-          {topic === "abc" && <div className="letter-stepper" aria-label={copy.step}>
-            <span className="letter-step-count">{copy.step} {letterStep + 1} / {totalLetterSteps}</span>
-            <div className="letter-step-actions">
-              <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.max(0, step - 1)); setSelected(null); }} disabled={letterStep === 0}>{copy.previous}</button>
-              <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.min(totalLetterSteps - 1, step + 1)); setSelected(null); }} disabled={letterStep === totalLetterSteps - 1}>{copy.next}</button>
-            </div>
-          </div>}
-          <div className="learning-selection" aria-live="polite" aria-atomic="true">
-            {selected ? <>{copy.selected}: <strong>{selected}</strong> ✨</> : copy.choose}
-          </div>
-          <div id="learning-tiles" className="learning-tiles" role="tabpanel" aria-labelledby={`learning-tab-${topic}`} lang={learningLocale} dir={learningLocale==="ar"?"rtl":"ltr"}>
-            {tiles.map((tile,index)=>(
-              <button className={`learning-tile${selected===tile.label?" is-selected":""}`} type="button" key={`${topic}-${index}`} aria-pressed={selected===tile.label} onClick={()=>setSelected(tile.label)}>
-                {topic==="colours" ? <span className="learning-colour" style={{backgroundColor:tile.colour}} aria-hidden="true"/> :
-                 topic==="shapes" ? <span className={`learning-shape ${tile.shape}`} aria-hidden="true"/> :
-                 <span className={`learning-symbol${topic==="abc"?" is-letter":""}`} aria-hidden="true">{tile.symbol}</span>}
-                <span className="learning-tile-label">{tile.label}</span>
-                {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${copy.numberLabel} ${numberSymbols[learningLocale][index]}`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
-              </button>
-            ))}
-          </div>
-          <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
-          <ContinueBeyondScreen locale={learningLocale} ageBand={ageBand} />
+        </div>}
+        <div className="learning-selection" aria-live="polite" aria-atomic="true">
+          {selected ? <>{copy.selected}: <strong>{selected}</strong> ✨</> : copy.choose}
+        </div>
+        <div id="learning-tiles" className="learning-tiles" role="tabpanel" aria-labelledby={`learning-tab-${topic}`} lang={learningLocale} dir={learningLocale==="ar"?"rtl":"ltr"}>
+          {tiles.map((tile,index)=>(
+            <button className={`learning-tile${selected===tile.label?" is-selected":""}`} type="button" key={`${topic}-${index}`} aria-pressed={selected===tile.label} onClick={()=>setSelected(tile.label)}>
+              {topic==="colours" ? <span className="learning-colour" style={{backgroundColor:tile.colour}} aria-hidden="true"/> :
+               topic==="shapes" ? <span className={`learning-shape ${tile.shape}`} aria-hidden="true"/> :
+               <span className={`learning-symbol${topic==="abc"?" is-letter":""}`} aria-hidden="true">{tile.symbol}</span>}
+              <span className="learning-tile-label">{tile.label}</span>
+              {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${copy.numberLabel} ${numberSymbols[learningLocale][index]}`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
+            </button>
+          ))}
+        </div>
+        <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
+        <ContinueBeyondScreen locale={learningLocale} ageBand={ageBand} />
     </section>
     </>
   );
