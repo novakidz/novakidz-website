@@ -425,7 +425,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   }
 
   function countApple(index: number) {
-    if (countedApples.includes(index)) return;
+    if (countedApples.includes(index)) { say(t.child.numbers[countedApples.indexOf(index)]); return; }
     say(t.child.numbers[countedApples.length]);
     setCountedApples([...countedApples, index]);
   }

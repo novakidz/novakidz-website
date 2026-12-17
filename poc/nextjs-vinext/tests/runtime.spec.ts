@@ -386,6 +386,8 @@ for (const item of [
   test("seed picture sequence is navigable in " + item.locale, async ({ page }) => {
     await page.goto("/" + item.locale + "/play");
     await page.getByRole("button", { name: item.activity }).click();
+    // Stage titles are spoken and shown as pictures to the child; the written titles live in the grown-up zone.
+    await page.locator('[data-zone="grown-up"] > summary').click();
     await expect(page.getByRole("heading", { name: item.first, exact: true })).toBeVisible();
     await page.getByRole("button", { name: item.nextButton }).click();
     await expect(page.getByRole("heading", { name: item.next, exact: true })).toBeVisible();
@@ -628,10 +630,10 @@ test("changing age band resets the current activity and its previous answer",asy
   await page.getByRole("button",{name:"Ask if they would like help"}).click();
   await expect(page.getByRole("status")).toBeVisible();
   await age.selectOption("2-3");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveAccessibleName("The Little Sound Hunt");
   await expect(page.getByRole("status")).toHaveCount(0);
   await age.selectOption("4-5");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Imagine a Garden");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveAccessibleName("Imagine a Garden");
 });
 
 test("parent-controlled age selection adapts activities to the selected band", async ({ page }) => {
