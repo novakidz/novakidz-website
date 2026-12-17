@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "../lib/i18n";
 import type { AgeBand } from "../lib/learning-catalogue";
-import { isMuted, playBirdChirp, setMuted, speak } from "../lib/narration";
+import { isMuted, playBirdChirp, setMuted, speak, speakThen } from "../lib/narration";
 
 type Activity = "sound" | "count" | "garden" | "seed" | "kindness";
 type GardenChoice = "flower" | "tree" | "sun" | "butterfly";
@@ -342,6 +342,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   const [kindnessAction, setKindnessAction] = useState<string | null>(null);
   const [voiceOn, setVoiceOn] = useState(!isMuted());
   const speechTimer = useRef<number | null>(null);
+  const cancelSequence = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     setActivity(activityOptions[ageBand][0] ?? "sound");
@@ -354,12 +355,18 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     setKindnessAction(null);
   }, [ageBand]);
 
-  useEffect(() => () => { if (speechTimer.current) window.clearTimeout(speechTimer.current); }, []);
+  useEffect(() => () => cancelPending(), []);
 
   const visibleActivity = availableActivities.includes(activity) ? activity : (availableActivities[0] ?? "sound");
 
-  function say(text: string) {
+  /** Stop any queued Sound Hunt step (chirp or question) so it cannot talk over newer speech. */
+  function cancelPending() {
     if (speechTimer.current) { window.clearTimeout(speechTimer.current); speechTimer.current = null; }
+    if (cancelSequence.current) { cancelSequence.current(); cancelSequence.current = null; }
+  }
+
+  function say(text: string) {
+    cancelPending();
     speak(text, locale);
   }
 
@@ -371,10 +378,20 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     return t.child.kindnessPrompt;
   }
 
-  function playSoundHunt() {
-    const delay = playBirdChirp();
-    if (speechTimer.current) window.clearTimeout(speechTimer.current);
-    speechTimer.current = window.setTimeout(() => { speechTimer.current = null; speak(t.child.soundPrompt, locale); }, delay);
+  /**
+   * Sound Hunt runs strictly in order so nothing talks over the bird:
+   * (title, when opening) -> chirp -> question. The chirp starts only after the
+   * title has finished, and the question only after the chirp has finished.
+   */
+  function playSoundHunt(withTitle = false) {
+    cancelPending();
+    const chirpThenAsk = () => {
+      cancelSequence.current = null;
+      const delay = playBirdChirp();
+      speechTimer.current = window.setTimeout(() => { speechTimer.current = null; speak(t.child.soundPrompt, locale); }, delay);
+    };
+    if (withTitle) cancelSequence.current = speakThen(t.activities.sound, locale, chirpThenAsk);
+    else chirpThenAsk();
   }
 
   function hearAgain() {
@@ -387,6 +404,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     const next = !voiceOn;
     setMuted(!next);
     setVoiceOn(next);
+    cancelPending();
     if (next) speak(t.child.voiceOn, locale);
   }
 
@@ -414,7 +432,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   function chooseActivity(next: Activity) {
     setActivity(next);
     resetActivity();
-    if (next === "sound") { speak(t.activities.sound, locale); playSoundHunt(); }
+    if (next === "sound") playSoundHunt(true);
     else say(`${t.activities[next]}. ${childPrompt(next)}`);
   }
 

@@ -36,6 +36,54 @@ export function speak(text: string, locale: Locale) {
   }
 }
 
+/**
+ * Speak, then call `onDone` once the speech has finished (plus a short gap).
+ * `onend` is not fired reliably on every device, so a length-based fallback
+ * timer also calls `onDone`; whichever comes first wins, and it runs once.
+ * If nothing can be spoken (voice off, no speech support), `onDone` runs now.
+ * Returns a function that cancels the pending `onDone`.
+ */
+export function speakThen(text: string, locale: Locale, onDone: () => void, gapMs = 300): () => void {
+  let finished = false;
+  let cancelled = false;
+  let fallback: number | null = null;
+  let gap: number | null = null;
+  const finish = () => {
+    if (finished || cancelled) return;
+    finished = true;
+    if (fallback !== null) window.clearTimeout(fallback);
+    fallback = null;
+    gap = window.setTimeout(() => { gap = null; if (!cancelled) onDone(); }, gapMs);
+  };
+  const cancel = () => {
+    cancelled = true;
+    if (fallback !== null) window.clearTimeout(fallback);
+    if (gap !== null) window.clearTimeout(gap);
+    fallback = null;
+    gap = null;
+  };
+  if (muted || typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+    onDone();
+    return cancel;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = speechLang[locale] ?? "en-US";
+    utterance.rate = 0.55;
+    utterance.pitch = 1.3;
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    window.speechSynthesis.resume();
+    window.speechSynthesis.speak(utterance);
+    // About 150 ms per character at rate 0.55, never less than 2 s.
+    fallback = window.setTimeout(finish, Math.max(2000, text.length * 150));
+  } catch {
+    onDone();
+  }
+  return cancel;
+}
+
 /** A short, gentle synthesised bird chirp (Web Audio API). No audio file is used. */
 export function playBirdChirp(): number {
   if (muted || typeof window === "undefined") return 0;

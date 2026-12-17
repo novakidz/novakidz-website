@@ -3,22 +3,45 @@ import { expect, test, type Page } from "@playwright/test";
 // Child-first remediation (educator review, 18 Dec 2026): narration, picture-first child zone,
 // grown-up zone, large targets, synthesised Sound Hunt chirp, and no recording or storage.
 
-type Probe = { utterances: { text: string; lang: string }[]; oscillatorStarts: number; getUserMediaCalls: number; storageWrites: number; storageReads: number; cookieWrites: number };
+type Probe = {
+  utterances: { text: string; lang: string }[];
+  // Ordered timeline: "speak:<text>", "end:<text>" and "chirp" (one per oscillator), with times in ms.
+  events: { kind: string; at: number }[];
+  oscillatorStarts: number; getUserMediaCalls: number;
+  storageWrites: number; storageReads: number; storageRemovals: number; storageClears: number; storageKeyReads: number;
+  cookieWrites: number; cookieReads: number; cookieStoreCalls: number; indexedDBOpens: number;
+};
 
-async function installProbes(page: Page) {
-  await page.addInitScript(() => {
-    const probe = { utterances: [] as { text: string; lang: string }[], oscillatorStarts: 0, getUserMediaCalls: 0, storageWrites: 0, storageReads: 0, cookieWrites: 0 };
+// speechMs: how long each fake utterance "lasts" before onend fires. null = onend never fires
+// (as on some devices), so the app must fall back to its own timer.
+async function installProbes(page: Page, options: { speechMs?: number | null } = {}) {
+  const speechMs = options.speechMs === undefined ? 400 : options.speechMs;
+  await page.addInitScript((speechMs: number | null) => {
+    const probe = {
+      utterances: [] as { text: string; lang: string }[], events: [] as { kind: string; at: number }[],
+      oscillatorStarts: 0, getUserMediaCalls: 0,
+      storageWrites: 0, storageReads: 0, storageRemovals: 0, storageClears: 0, storageKeyReads: 0,
+      cookieWrites: 0, cookieReads: 0, cookieStoreCalls: 0, indexedDBOpens: 0,
+    };
     (window as unknown as { __nkProbe: typeof probe }).__nkProbe = probe;
-    class FakeUtterance { text: string; lang = ""; rate = 1; pitch = 1; constructor(text: string) { this.text = text; } }
+    const log = (kind: string) => probe.events.push({ kind, at: performance.now() });
+    class FakeUtterance { text: string; lang = ""; rate = 1; pitch = 1; onend: (() => void) | null = null; onerror: (() => void) | null = null; constructor(text: string) { this.text = text; } }
     (window as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance = FakeUtterance;
     Object.defineProperty(window, "speechSynthesis", {
       configurable: true,
-      value: { speak(u: FakeUtterance) { probe.utterances.push({ text: u.text, lang: u.lang }); }, cancel() {}, resume() {}, pause() {}, getVoices() { return []; } },
+      value: {
+        speak(u: FakeUtterance) {
+          probe.utterances.push({ text: u.text, lang: u.lang });
+          log(`speak:${u.text}`);
+          if (speechMs !== null) window.setTimeout(() => { log(`end:${u.text}`); u.onend?.(); }, speechMs);
+        },
+        cancel() {}, resume() {}, pause() {}, getVoices() { return []; },
+      },
     });
     class FakeAudioContext {
       currentTime = 0;
       destination = {};
-      createOscillator() { return { type: "", frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {}, start() { probe.oscillatorStarts++; }, stop() {} }; }
+      createOscillator() { return { type: "", frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {}, start() { probe.oscillatorStarts++; log("chirp"); }, stop() {} }; }
       createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
       close() { return Promise.resolve(); }
     }
@@ -33,12 +56,47 @@ async function installProbes(page: Page) {
     Storage.prototype.setItem = function (this: Storage, ...args: [string, string]) { probe.storageWrites++; return originalSetItem.apply(this, args); };
     const originalGetItem = Storage.prototype.getItem;
     Storage.prototype.getItem = function (this: Storage, key: string) { probe.storageReads++; return originalGetItem.call(this, key); };
+    const originalRemoveItem = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = function (this: Storage, key: string) { probe.storageRemovals++; return originalRemoveItem.call(this, key); };
+    const originalClear = Storage.prototype.clear;
+    Storage.prototype.clear = function (this: Storage) { probe.storageClears++; return originalClear.call(this); };
+    const originalKey = Storage.prototype.key;
+    Storage.prototype.key = function (this: Storage, index: number) { probe.storageKeyReads++; return originalKey.call(this, index); };
     const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
     if (cookie?.set && cookie.get) {
       const getCookie = cookie.get; const setCookie = cookie.set;
-      Object.defineProperty(document, "cookie", { configurable: true, get() { return getCookie.call(document); }, set(value: string) { probe.cookieWrites++; setCookie.call(document, value); } });
+      Object.defineProperty(document, "cookie", {
+        configurable: true,
+        get() { probe.cookieReads++; return getCookie.call(document); },
+        set(value: string) { probe.cookieWrites++; setCookie.call(document, value); },
+      });
     }
-  });
+    const store = (window as unknown as { cookieStore?: Record<string, unknown> }).cookieStore;
+    if (store) {
+      for (const method of ["get", "getAll", "set", "delete"]) {
+        const original = store[method];
+        if (typeof original === "function") store[method] = (...args: unknown[]) => { probe.cookieStoreCalls++; return (original as (...a: unknown[]) => unknown).apply(store, args); };
+      }
+    }
+    if (window.indexedDB) {
+      const originalOpen = window.indexedDB.open.bind(window.indexedDB);
+      window.indexedDB.open = (...args: Parameters<IDBFactory["open"]>) => { probe.indexedDBOpens++; return originalOpen(...args); };
+    }
+  }, speechMs);
+}
+
+// Every privacy probe must stay at zero: no microphone, no Web Storage or cookie use of any kind.
+function expectNoPrivacyAccess(result: Probe) {
+  expect(result.getUserMediaCalls, "getUserMedia calls").toBe(0);
+  expect(result.storageWrites, "Storage.setItem calls").toBe(0);
+  expect(result.storageReads, "Storage.getItem calls").toBe(0);
+  expect(result.storageRemovals, "Storage.removeItem calls").toBe(0);
+  expect(result.storageClears, "Storage.clear calls").toBe(0);
+  expect(result.storageKeyReads, "Storage.key calls").toBe(0);
+  expect(result.cookieReads, "document.cookie reads").toBe(0);
+  expect(result.cookieWrites, "document.cookie writes").toBe(0);
+  expect(result.cookieStoreCalls, "cookieStore calls").toBe(0);
+  expect(result.indexedDBOpens, "indexedDB.open calls").toBe(0);
 }
 
 const probe = (page: Page) => page.evaluate(() => (window as unknown as { __nkProbe: Probe }).__nkProbe);
@@ -74,10 +132,7 @@ for (const locale of ["en", "id", "ar"] as const) {
       }
     }
     const final = await probe(page);
-    expect(final.getUserMediaCalls).toBe(0);
-    expect(final.storageWrites).toBe(0);
-    expect(final.storageReads).toBe(0);
-    expect(final.cookieWrites).toBe(0);
+    expectNoPrivacyAccess(final);
     expect(foreignRequests).toEqual([]);
   });
 
@@ -141,6 +196,55 @@ test("Sound Hunt plays a synthesised chirp, asks its question and needs no audio
   await page.getByRole("button", { name: "Bird" }).click();
   await expect(page.getByRole("status")).toContainText("You found the bird.");
   await expect(page.locator("audio, video")).toHaveCount(0);
+});
+
+const soundTitle = "The Little Sound Hunt";
+const soundQuestion = "Which one says tweet-tweet?";
+
+function soundSequence(events: Probe["events"]) {
+  const at = (kind: string) => events.find((event) => event.kind === kind)?.at;
+  const chirps = events.filter((event) => event.kind === "chirp");
+  return { titleSpoken: at(`speak:${soundTitle}`), titleEnded: at(`end:${soundTitle}`), firstChirp: chirps[0]?.at, chirps: chirps.length, question: at(`speak:${soundQuestion}`) };
+}
+
+test("opening Sound Hunt plays title, then chirp, then question, with no overlap", async ({ page }) => {
+  await installProbes(page, { speechMs: 600 });
+  await openPlay(page, "en", "2-3");
+  await page.evaluate(() => { (window as unknown as { __nkProbe: Probe }).__nkProbe.events.length = 0; });
+  await page.locator('.activity-picker button[data-activity="sound"]').click();
+  await expect.poll(async () => soundSequence((await probe(page)).events).question).toBeDefined();
+  const s = soundSequence((await probe(page)).events);
+  expect(s.titleSpoken).toBeDefined();
+  expect(s.titleEnded).toBeDefined();
+  expect(s.chirps).toBe(3);
+  // The bird starts only after the title has finished speaking.
+  expect(s.firstChirp!).toBeGreaterThanOrEqual(s.titleEnded!);
+  // The question is asked only after the whole chirp (three notes, ~0.8 s) has played.
+  expect(s.question!).toBeGreaterThanOrEqual(s.firstChirp! + 800);
+});
+
+test("Sound Hunt still waits for the title when the device never reports speech end", async ({ page }) => {
+  await installProbes(page, { speechMs: null });
+  await openPlay(page, "en", "2-3");
+  await page.evaluate(() => { (window as unknown as { __nkProbe: Probe }).__nkProbe.events.length = 0; });
+  await page.locator('.activity-picker button[data-activity="sound"]').click();
+  await expect.poll(async () => soundSequence((await probe(page)).events).question, { timeout: 10_000 }).toBeDefined();
+  const s = soundSequence((await probe(page)).events);
+  // Fallback: at least 2 s (or ~150 ms per character) after the title starts.
+  expect(s.firstChirp! - s.titleSpoken!).toBeGreaterThanOrEqual(Math.max(2000, soundTitle.length * 150));
+  expect(s.question!).toBeGreaterThan(s.firstChirp!);
+});
+
+test("tapping another control during the Sound Hunt title cancels the queued chirp", async ({ page }) => {
+  await installProbes(page, { speechMs: 1500 });
+  await openPlay(page, "en", "2-3");
+  await page.evaluate(() => { (window as unknown as { __nkProbe: Probe }).__nkProbe.events.length = 0; });
+  await page.locator('.activity-picker button[data-activity="sound"]').click();
+  await page.getByRole("button", { name: "Bird" }).click();
+  await page.waitForTimeout(3500);
+  const s = soundSequence((await probe(page)).events);
+  expect(s.chirps).toBe(0);
+  expect(s.question).toBeUndefined();
 });
 
 test("counting speaks one number per apple, in order", async ({ page }) => {
