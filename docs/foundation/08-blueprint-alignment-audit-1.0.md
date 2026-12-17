@@ -75,9 +75,8 @@ The source changes above improve the records and validation only. They do **not*
 
 ### 4.3 Translation and media gates
 
-- English: draft only.
-- Arabic: not started.
-- Indonesian: not started.
+- EN/ID/AR copy exists for the five launch activities; the owner reviewed it on 10 Dec (not independent).
+- No locale is approved; independent language review remains outstanding.
 - Media rights: pending for all placeholder assets that declare media.
 - Activities with no media still require a recorded confirmation that no unreviewed external asset has been introduced.
 
