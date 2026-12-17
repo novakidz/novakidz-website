@@ -630,10 +630,10 @@ test("changing age band resets the current activity and its previous answer",asy
   await page.getByRole("button",{name:"Ask if they would like help"}).click();
   await expect(page.getByRole("status")).toBeVisible();
   await age.selectOption("2-3");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveAccessibleName("The Little Sound Hunt");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("The Little Sound Hunt");
   await expect(page.getByRole("status")).toHaveCount(0);
   await age.selectOption("4-5");
-  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveAccessibleName("Imagine a Garden");
+  await expect(page.locator(".activity-picker button[aria-pressed='true']")).toHaveText("Imagine a Garden");
 });
 
 test("parent-controlled age selection adapts activities to the selected band", async ({ page }) => {

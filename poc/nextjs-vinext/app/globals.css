@@ -771,7 +771,6 @@ body{color:var(--ink);background:radial-gradient(ellipse at 4% 0%,#dff3ff 0,tran
 .voice-toggle { min-height:48px; padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--ink); font:inherit; font-weight:700; }
 .voice-toggle[aria-pressed="false"] { background:#f1ede4; }
 .activity-picker button { min-height:64px; font-size:17px; }
-.activity-picker button span { font-size:26px; }
 .child-zone { display:grid; gap:14px; }
 .child-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .child-title h3 { margin:0; }

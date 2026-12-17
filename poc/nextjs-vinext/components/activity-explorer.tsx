@@ -321,7 +321,6 @@ const activityOptions: Record<AgeBand, Activity[]> = {
   "4-5": ["garden", "seed", "kindness"],
 };
 
-const activityIcons: Record<Activity, string> = { sound: "🐦", count: "🍎", garden: "🌼", seed: "🌱", kindness: "💛" };
 const gardenOptions: GardenChoice[] = ["flower", "tree", "sun", "butterfly"];
 const gardenIcons: Record<GardenChoice, string> = { flower: "🌼", tree: "🌳", sun: "☀️", butterfly: "🦋" };
 const feelingOptions: Feeling[] = ["sad", "surprised", "frustrated", "unsure"];
@@ -492,7 +491,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
         <div className="activity-picker" role="group" aria-label={t.choose}>
           {availableActivities.map((item) => (
             <button key={item} type="button" data-activity={item} aria-pressed={visibleActivity === item} onClick={() => chooseActivity(item)}>
-              <span aria-hidden="true">{activityIcons[item]}</span> {t.activities[item]}
+              {t.activities[item]}
             </button>
           ))}
         </div>
