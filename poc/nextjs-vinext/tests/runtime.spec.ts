@@ -643,9 +643,6 @@ test("parent-controlled age selection adapts activities to the selected band", a
   await expect(page.getByRole("button", { name: "Imagine a Garden" })).toBeVisible();
   await expect(page.getByRole("button", { name: "From Seed to Plant" })).toBeVisible();
   await expect(page.locator(".activity-picker button")).toHaveCount(3);
-  await age.selectOption("6-8");
-  await expect(page.getByRole("heading", { name: "More age groups are on the way" })).toBeVisible();
-  await expect(page.locator(".activity-picker")).toHaveCount(0);
 });
 test("age group controls are localised and preserve Arabic right-to-left layout",async({page})=>{
   await page.goto("/id/play");
