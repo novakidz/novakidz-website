@@ -9,6 +9,7 @@ type Probe = {
   events: { kind: string; at: number }[];
   oscillatorStarts: number; getUserMediaCalls: number;
   storageWrites: number; storageReads: number; storageRemovals: number; storageClears: number; storageKeyReads: number;
+  storageOps: { op: string; area: string; key: string }[];
   cookieWrites: number; cookieReads: number; cookieStoreCalls: number; indexedDBOpens: number;
 };
 
@@ -21,6 +22,7 @@ async function installProbes(page: Page, options: { speechMs?: number | null } =
       utterances: [] as { text: string; lang: string }[], events: [] as { kind: string; at: number }[],
       oscillatorStarts: 0, getUserMediaCalls: 0,
       storageWrites: 0, storageReads: 0, storageRemovals: 0, storageClears: 0, storageKeyReads: 0,
+      storageOps: [] as { op: string; area: string; key: string }[],
       cookieWrites: 0, cookieReads: 0, cookieStoreCalls: 0, indexedDBOpens: 0,
     };
     (window as unknown as { __nkProbe: typeof probe }).__nkProbe = probe;
@@ -52,16 +54,19 @@ async function installProbes(page: Page, options: { speechMs?: number | null } =
     } else {
       Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: fakeGetUserMedia } });
     }
+    // Record every Web Storage call with its area and key, so a failure shows exactly who touched what.
+    const area = (storage: Storage) => { try { return storage === window.sessionStorage ? "session" : "local"; } catch { return "unknown"; } };
+    const record = (op: string, storage: Storage, key: string) => probe.storageOps.push({ op, area: area(storage), key });
     const originalSetItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (this: Storage, ...args: [string, string]) { probe.storageWrites++; return originalSetItem.apply(this, args); };
+    Storage.prototype.setItem = function (this: Storage, key: string, value: string) { probe.storageWrites++; record("setItem", this, key); return originalSetItem.call(this, key, value); };
     const originalGetItem = Storage.prototype.getItem;
-    Storage.prototype.getItem = function (this: Storage, key: string) { probe.storageReads++; return originalGetItem.call(this, key); };
+    Storage.prototype.getItem = function (this: Storage, key: string) { probe.storageReads++; record("getItem", this, key); return originalGetItem.call(this, key); };
     const originalRemoveItem = Storage.prototype.removeItem;
-    Storage.prototype.removeItem = function (this: Storage, key: string) { probe.storageRemovals++; return originalRemoveItem.call(this, key); };
+    Storage.prototype.removeItem = function (this: Storage, key: string) { probe.storageRemovals++; record("removeItem", this, key); return originalRemoveItem.call(this, key); };
     const originalClear = Storage.prototype.clear;
-    Storage.prototype.clear = function (this: Storage) { probe.storageClears++; return originalClear.call(this); };
+    Storage.prototype.clear = function (this: Storage) { probe.storageClears++; record("clear", this, ""); return originalClear.call(this); };
     const originalKey = Storage.prototype.key;
-    Storage.prototype.key = function (this: Storage, index: number) { probe.storageKeyReads++; return originalKey.call(this, index); };
+    Storage.prototype.key = function (this: Storage, index: number) { probe.storageKeyReads++; record("key", this, String(index)); return originalKey.call(this, index); };
     const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
     if (cookie?.set && cookie.get) {
       const getCookie = cookie.get; const setCookie = cookie.set;
@@ -85,18 +90,29 @@ async function installProbes(page: Page, options: { speechMs?: number | null } =
   }, speechMs);
 }
 
-// Every privacy probe must stay at zero: no microphone, no Web Storage or cookie use of any kind.
+// The vinext framework runtime (not NovaKidz code) clears two of its own sessionStorage
+// housekeeping flags on page load. These exact removals are the only storage calls allowed.
+// Source: cloudflare/vinext packages/vinext/src/server/app-browser-entry.ts (clearReloadFlag)
+// and app-browser-navigation-controller.ts (clearHardNavigationLoopGuard).
+const allowedFrameworkStorageOps = new Set([
+  "removeItem session __vinext_rsc_initial_reload__",
+  "removeItem session __vinext_hard_navigation_target__",
+]);
+
+// Every privacy probe must stay at zero: no microphone, no cookie use, and no Web Storage
+// or IndexedDB use apart from the framework removals above. Soft assertions report every probe.
 function expectNoPrivacyAccess(result: Probe) {
-  expect(result.getUserMediaCalls, "getUserMedia calls").toBe(0);
-  expect(result.storageWrites, "Storage.setItem calls").toBe(0);
-  expect(result.storageReads, "Storage.getItem calls").toBe(0);
-  expect(result.storageRemovals, "Storage.removeItem calls").toBe(0);
-  expect(result.storageClears, "Storage.clear calls").toBe(0);
-  expect(result.storageKeyReads, "Storage.key calls").toBe(0);
-  expect(result.cookieReads, "document.cookie reads").toBe(0);
-  expect(result.cookieWrites, "document.cookie writes").toBe(0);
-  expect(result.cookieStoreCalls, "cookieStore calls").toBe(0);
-  expect(result.indexedDBOpens, "indexedDB.open calls").toBe(0);
+  const unexpected = result.storageOps.map((o) => `${o.op} ${o.area} ${o.key}`).filter((o) => !allowedFrameworkStorageOps.has(o));
+  expect.soft(unexpected, "Web Storage calls other than the allowed framework removals").toEqual([]);
+  expect.soft(result.storageWrites, "Storage.setItem calls").toBe(0);
+  expect.soft(result.storageReads, "Storage.getItem calls").toBe(0);
+  expect.soft(result.storageClears, "Storage.clear calls").toBe(0);
+  expect.soft(result.storageKeyReads, "Storage.key calls").toBe(0);
+  expect.soft(result.getUserMediaCalls, "getUserMedia calls").toBe(0);
+  expect.soft(result.cookieReads, "document.cookie reads").toBe(0);
+  expect.soft(result.cookieWrites, "document.cookie writes").toBe(0);
+  expect.soft(result.cookieStoreCalls, "cookieStore calls").toBe(0);
+  expect.soft(result.indexedDBOpens, "indexedDB.open calls").toBe(0);
 }
 
 const probe = (page: Page) => page.evaluate(() => (window as unknown as { __nkProbe: Probe }).__nkProbe);
