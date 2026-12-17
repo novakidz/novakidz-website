@@ -759,7 +759,7 @@ body{color:var(--ink);background:radial-gradient(ellipse at 4% 0%,#dff3ff 0,tran
 .beyond-guide p{margin:.35rem 0}
 .beyond-guide ol,.beyond-guide ul{padding-inline-start:1.35rem}
 .beyond-guide li{margin:.45rem 0}
-.beyond-grownup{font-weight:700;color:var(--accent,#276c67)}
+.beyond-grownup{font-weight:700;color:#075b99}
 .beyond-finish{margin-top:1rem;padding:.8rem;border-radius:.75rem;background:var(--surface-soft,#f6faf9);font-weight:600}
 .beyond-toggle:focus-visible{outline:3px solid var(--focus,#1b78a5);outline-offset:3px}
 
