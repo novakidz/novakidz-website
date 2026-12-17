@@ -7,6 +7,12 @@ on:
     paths:
       - "poc/nextjs-vinext/**"
       - ".github/workflows/novakidz-stage9b.yml"
+  pull_request:
+    branches:
+      - stage9b/continue-beyond-screen
+    paths:
+      - "poc/nextjs-vinext/**"
+      - ".github/workflows/novakidz-stage9b.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +31,6 @@ jobs:
         working-directory: poc/nextjs-vinext
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: stage9b/continue-beyond-screen
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -34,6 +38,8 @@ jobs:
           cache-dependency-path: poc/nextjs-vinext/package-lock.json
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Type-check
+        run: npx tsc --noEmit
       - name: Build production Worker bundle
         run: npm run build:vinext
       - name: Install Chromium
