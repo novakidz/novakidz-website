@@ -153,7 +153,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
         <div className="age-settings-panel">
           <label>
             <span>{copy.ageGroup}</span>
-            <select value={ageBand} onChange={(event) => changeAgeBand(event.target.value as LearningAgeBand)}>
+            <select value={ageBand} onChange={(event) => changeAgeBand(event.target.value as AgeBand)}>
               {(["2-3", "3-4", "4-5"] as const).map((item)=><option key={item} value={item}>{copy.ageBands[item]}</option>)}
             </select>
           </label>
