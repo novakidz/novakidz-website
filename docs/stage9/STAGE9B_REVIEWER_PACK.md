@@ -77,18 +77,18 @@ For every activity and locale, reviewers should assess:
 ## 5. Sign-off record — educator and language reviews
 
 The project owner has already confirmed:
-- Educator review of all five activities by the owner's sister, who is an educator.
+- Educator review of all five activities by the owner's first cousin, who is an educator (corrected 18 Dec 2026; previously recorded as "sister").
 - EN/ID/AR language and meaning review of all five activities by the project owner, who is fluent in those languages.
 
 These confirmations are recorded in the review matrix. Names and activity-level session dates were not supplied, so this pack does not invent them. Use the rows below to add missing audit details if the reviewers are comfortable supplying them.
 
 | Activity | Educator reviewer / role | Date | Exact commit reviewed | Findings / changes | Decision |
 |---|---|---|---|---|---|
-| The Little Sound Hunt | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| Count the Fruit | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| Imagine a Garden | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| From Seed to Plant | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| A Kindness Moment | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| The Little Sound Hunt | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| Count the Fruit | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| Imagine a Garden | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| From Seed to Plant | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| A Kindness Moment | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
 
 ### Language review log
 

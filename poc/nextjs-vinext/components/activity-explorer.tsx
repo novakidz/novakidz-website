@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "../lib/i18n";
 import type { AgeBand } from "../lib/learning-catalogue";
+import { isMuted, playBirdChirp, setMuted, speak } from "../lib/narration";
 
 type Activity = "sound" | "count" | "garden" | "seed" | "kindness";
 type GardenChoice = "flower" | "tree" | "sun" | "butterfly";
@@ -96,6 +97,18 @@ const copy = {
     common: {
       reset: "Start again",
       status: "Your choice"
+    },
+    child: {
+      soundPrompt: "Which one says tweet-tweet?",
+      countPrompt: "Let's count the apples together!",
+      gardenPrompt: "What will you put in your garden?",
+      seedPrompt: "Let's see how a seed grows.",
+      kindnessPrompt: "Oh no! The blocks fell down. How might your friend feel?",
+      numbers: ["one", "two", "three", "four"],
+      hearAgain: "Hear it again",
+      voiceOn: "Voice on",
+      voiceOff: "Voice off",
+      grownUps: "For grown-ups"
     }
   },
   id: {
@@ -185,6 +198,18 @@ const copy = {
     common: {
       reset: "Mulai lagi",
       status: "Pilihanmu"
+    },
+    child: {
+      soundPrompt: "Mana yang berbunyi cit-cit?",
+      countPrompt: "Ayo hitung apel bersama!",
+      gardenPrompt: "Apa yang mau kamu taruh di tamanmu?",
+      seedPrompt: "Ayo lihat bagaimana biji tumbuh.",
+      kindnessPrompt: "Aduh! Baloknya jatuh. Bagaimana perasaan temanmu?",
+      numbers: ["satu", "dua", "tiga", "empat"],
+      hearAgain: "Dengar lagi",
+      voiceOn: "Suara aktif",
+      voiceOff: "Suara mati",
+      grownUps: "Untuk orang dewasa"
     }
   },
   ar: {
@@ -274,6 +299,18 @@ const copy = {
     common: {
       reset: "ابدأ من جديد",
       status: "اختيارك"
+    },
+    child: {
+      soundPrompt: "من يقول تويت تويت؟",
+      countPrompt: "هيا نعدّ التفاح معاً!",
+      gardenPrompt: "ماذا ستضع في حديقتك؟",
+      seedPrompt: "هيا نرى كيف تنمو البذرة.",
+      kindnessPrompt: "أوه! سقطت المكعبات. كيف قد يشعر صديقك؟",
+      numbers: ["واحد", "اثنان", "ثلاثة", "أربعة"],
+      hearAgain: "استمع مرة أخرى",
+      voiceOn: "الصوت يعمل",
+      voiceOff: "الصوت متوقف",
+      grownUps: "إرشادات للكبار"
     }
   }
 } as const;
@@ -284,11 +321,17 @@ const activityOptions: Record<AgeBand, Activity[]> = {
   "4-5": ["garden", "seed", "kindness"],
 };
 
+const activityIcons: Record<Activity, string> = { sound: "🐦", count: "🍎", garden: "🌼", seed: "🌱", kindness: "💛" };
 const gardenOptions: GardenChoice[] = ["flower", "tree", "sun", "butterfly"];
+const gardenIcons: Record<GardenChoice, string> = { flower: "🌼", tree: "🌳", sun: "☀️", butterfly: "🦋" };
 const feelingOptions: Feeling[] = ["sad", "surprised", "frustrated", "unsure"];
+const feelingIcons: Record<Feeling, string> = { sad: "😢", surprised: "😮", frustrated: "😤", unsure: "🤔" };
+const kindnessActionIcons = { ask: "🙋", adult: "👩‍👧", wait: "⏳", unsure: "🤔" } as const;
+const seedIcons = ["🌰", "🌱", "🌿", "🪴"];
 
 export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand: AgeBand }) {
   const t = copy[locale];
+  const rtl = locale === "ar";
   const availableActivities = activityOptions[ageBand];
   const [activity, setActivity] = useState<Activity>("sound");
   const [soundAnswer, setSoundAnswer] = useState<string | null>(null);
@@ -298,6 +341,8 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   const [seedIndex, setSeedIndex] = useState(0);
   const [feelings, setFeelings] = useState<Feeling[]>([]);
   const [kindnessAction, setKindnessAction] = useState<string | null>(null);
+  const [voiceOn, setVoiceOn] = useState(!isMuted());
+  const speechTimer = useRef<number | null>(null);
 
   useEffect(() => {
     setActivity(activityOptions[ageBand][0] ?? "sound");
@@ -310,7 +355,40 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     setKindnessAction(null);
   }, [ageBand]);
 
+  useEffect(() => () => { if (speechTimer.current) window.clearTimeout(speechTimer.current); }, []);
+
   const visibleActivity = availableActivities.includes(activity) ? activity : (availableActivities[0] ?? "sound");
+
+  function say(text: string) {
+    if (speechTimer.current) { window.clearTimeout(speechTimer.current); speechTimer.current = null; }
+    speak(text, locale);
+  }
+
+  function childPrompt(item: Activity) {
+    if (item === "sound") return t.child.soundPrompt;
+    if (item === "count") return t.child.countPrompt;
+    if (item === "garden") return t.child.gardenPrompt;
+    if (item === "seed") return t.child.seedPrompt;
+    return t.child.kindnessPrompt;
+  }
+
+  function playSoundHunt() {
+    const delay = playBirdChirp();
+    if (speechTimer.current) window.clearTimeout(speechTimer.current);
+    speechTimer.current = window.setTimeout(() => { speechTimer.current = null; speak(t.child.soundPrompt, locale); }, delay);
+  }
+
+  function hearAgain() {
+    if (visibleActivity === "sound") playSoundHunt();
+    else if (visibleActivity === "seed") say(`${t.child.seedPrompt} ${t.seed.steps[seedIndex].title}`);
+    else say(childPrompt(visibleActivity));
+  }
+
+  function toggleVoice() {
+    const next = !voiceOn;
+    setMuted(!next);
+    setVoiceOn(next);
+  }
 
   function resetActivity() {
     setSoundAnswer(null);
@@ -325,20 +403,62 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   function chooseActivity(next: Activity) {
     setActivity(next);
     resetActivity();
+    if (next === "sound") playSoundHunt();
+    else say(childPrompt(next));
+  }
+
+  function chooseSound(answer: "bird" | "cat") {
+    setSoundAnswer(answer);
+    say(`${t.sound[answer]}. ${answer === "bird" ? t.sound.match : t.sound.retry}`);
+  }
+
+  function countApple(index: number) {
+    if (countedApples.includes(index)) return;
+    say(t.child.numbers[countedApples.length]);
+    setCountedApples([...countedApples, index]);
+  }
+
+  function answerCount(value: number) {
+    setCountAnswer(String(value));
+    say(`${t.child.numbers[value - 1]}. ${value === 3 ? t.count.done : t.count.again}`);
   }
 
   function toggleGarden(choice: GardenChoice) {
+    say(t.garden[choice]);
     setGarden((current) => current.includes(choice) ? current.filter((item) => item !== choice) : [...current, choice]);
   }
 
+  function moveSeed(next: number) {
+    const bounded = Math.min(t.seed.steps.length - 1, Math.max(0, next));
+    setSeedIndex(bounded);
+    say(t.seed.steps[bounded].title);
+  }
+
   function toggleFeeling(feeling: Feeling) {
+    say(t.kindness.feelings[feeling]);
     setFeelings((current) => current.includes(feeling) ? current.filter((item) => item !== feeling) : [...current, feeling]);
   }
 
+  function chooseKindnessAction(action: keyof typeof kindnessActionIcons) {
+    setKindnessAction(action);
+    say(`${t.kindness.actions[action]}. ${t.kindness.actionNote}`);
+  }
+
   const seedStep = t.seed.steps[seedIndex];
+  const speakButton = (
+    <button type="button" className="speak-again" aria-label={t.child.hearAgain} title={t.child.hearAgain} onClick={hearAgain}>
+      <span aria-hidden="true">🔊</span>
+    </button>
+  );
+  const grownUps = (children: ReactNode) => (
+    <details className="grown-up-zone" data-zone="grown-up">
+      <summary>{t.child.grownUps}</summary>
+      <div className="grown-up-body">{children}</div>
+    </details>
+  );
 
   return (
-    <section className="activity-explorer" aria-labelledby="activity-explorer-title" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <section className="activity-explorer" aria-labelledby="activity-explorer-title" lang={locale} dir={rtl ? "rtl" : "ltr"}>
       <div className="activity-heading">
         <div>
           <p className="eyebrow">{t.eyebrow}</p>
@@ -346,13 +466,16 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
           <p>{t.intro}</p>
           <p className="age-guidance">{t.ageGuidance[ageBand]}</p>
         </div>
+        <button type="button" className="voice-toggle" aria-pressed={voiceOn} onClick={toggleVoice}>
+          <span aria-hidden="true">{voiceOn ? "🔊" : "🔇"}</span> {voiceOn ? t.child.voiceOn : t.child.voiceOff}
+        </button>
       </div>
 
       {availableActivities.length > 0 && (
         <div className="activity-picker" role="group" aria-label={t.choose}>
           {availableActivities.map((item) => (
             <button key={item} type="button" data-activity={item} aria-pressed={visibleActivity === item} onClick={() => chooseActivity(item)}>
-              {t.activities[item]}
+              <span aria-hidden="true">{activityIcons[item]}</span> {t.activities[item]}
             </button>
           ))}
         </div>
@@ -361,135 +484,158 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
       <div className="activity-stage">
         {visibleActivity === "sound" && ageBand === "2-3" && (
           <>
-            <h3>{t.activities.sound}</h3>
-            <p>{t.sound.prompt}</p>
-            <div className="activity-choices" role="group" aria-label={t.sound.prompt}>
-              <button type="button" onClick={() => setSoundAnswer("bird")} aria-pressed={soundAnswer === "bird"}><span aria-hidden="true">🐦</span> {t.sound.bird}</button>
-              <button type="button" onClick={() => setSoundAnswer("cat")} aria-pressed={soundAnswer === "cat"}><span aria-hidden="true">🐱</span> {t.sound.cat}</button>
+            <div className="child-zone" data-zone="child" data-activity-zone="sound">
+              <div className="child-title"><h3>{t.activities.sound}</h3>{speakButton}</div>
+              <div className="activity-choices" role="group" aria-label={t.sound.prompt}>
+                <button type="button" onClick={() => chooseSound("bird")} aria-pressed={soundAnswer === "bird"}><span aria-hidden="true">🐦</span> {t.sound.bird}</button>
+                <button type="button" onClick={() => chooseSound("cat")} aria-pressed={soundAnswer === "cat"}><span aria-hidden="true">🐱</span> {t.sound.cat}</button>
+              </div>
+              {soundAnswer && <p role="status" className="child-status">{soundAnswer === "bird" ? t.sound.match : t.sound.retry}</p>}
             </div>
-            {soundAnswer && <p role="status">{soundAnswer === "bird" ? t.sound.match : t.sound.retry}</p>}
-            <p>{t.sound.nonAudio}</p>
-            <p className="activity-note">{t.sound.noRecording}</p>
+            {grownUps(<>
+              <p>{t.sound.prompt}</p>
+              <p>{t.sound.nonAudio}</p>
+              <p className="activity-note">{t.sound.noRecording}</p>
+            </>)}
           </>
         )}
 
         {visibleActivity === "count" && ageBand === "3-4" && (
           <>
-            <h3>{t.activities.count}</h3>
-            <p>{t.count.prompt}</p>
-            <div className="count-apples" role="group" aria-label={t.count.prompt}>
-              {[0, 1, 2].map((index) => (
-                <button
-                  key={index}
-                  type="button"
-                  className="count-apple"
-                  aria-label={t.count.apple + " " + (index + 1)}
-                  aria-pressed={countedApples.includes(index)}
-                  onClick={() => setCountedApples((current) => current.includes(index) ? current : [...current, index])}
-                >
-                  <span aria-hidden="true">🍎</span>
-                  <small>{countedApples.includes(index) ? "✓" : index + 1}</small>
-                </button>
-              ))}
-            </div>
-            <p className="count-progress" role="status" aria-live="polite">
-              {t.count.counted}: {countedApples.length} / 3
-            </p>
-            <p>{t.count.helper}</p>
-            {countedApples.length === 3 && (
-              <>
-                <h4>{t.count.question}</h4>
-                <div className="activity-choices" role="group" aria-label={t.count.question}>
-                  {t.count.answers.map((answer, index) => (
-                    <button key={answer} type="button" aria-pressed={countAnswer === String(index + 2)} onClick={() => setCountAnswer(String(index + 2))}>
-                      {answer}
-                    </button>
-                  ))}
-                </div>
-                {countAnswer && (
-                  <>
-                    <p role="status">{countAnswer === "3" ? t.count.done : t.count.again}</p>
-                    {countAnswer !== "3" && (
-                      <button className="activity-reset" type="button" onClick={() => { setCountedApples([]); setCountAnswer(null); }}>
-                        {t.count.retryAction}
+            <div className="child-zone" data-zone="child" data-activity-zone="count">
+              <div className="child-title"><h3>{t.activities.count}</h3>{speakButton}</div>
+              <div className="count-apples" role="group" aria-label={t.count.prompt}>
+                {[0, 1, 2].map((index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    className="count-apple"
+                    aria-label={t.count.apple + " " + (index + 1)}
+                    aria-pressed={countedApples.includes(index)}
+                    onClick={() => countApple(index)}
+                  >
+                    <span aria-hidden="true">🍎</span>
+                    <small aria-hidden="true">{countedApples.includes(index) ? "✓" : index + 1}</small>
+                  </button>
+                ))}
+              </div>
+              <p className="count-progress child-status" role="status" aria-live="polite">
+                {t.count.counted}: {countedApples.length} / 3
+              </p>
+              {countedApples.length === 3 && (
+                <>
+                  <h4>{t.count.question}</h4>
+                  <div className="activity-choices count-answers" role="group" aria-label={t.count.question}>
+                    {t.count.answers.map((answer, index) => (
+                      <button key={answer} type="button" aria-pressed={countAnswer === String(index + 2)} onClick={() => answerCount(index + 2)}>
+                        {answer}<span className="count-dots" aria-hidden="true">{"●".repeat(index + 2)}</span>
                       </button>
-                    )}
-                  </>
-                )}
-              </>
-            )}
+                    ))}
+                  </div>
+                  {countAnswer && (
+                    <>
+                      <p role="status" className="child-status">{countAnswer === "3" ? t.count.done : t.count.again}</p>
+                      {countAnswer !== "3" && (
+                        <button className="activity-reset" type="button" onClick={() => { setCountedApples([]); setCountAnswer(null); }}>
+                          {t.count.retryAction}
+                        </button>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+            {grownUps(<>
+              <p>{t.count.prompt}</p>
+              <p>{t.count.helper}</p>
+            </>)}
           </>
         )}
 
         {visibleActivity === "garden" && ageBand === "4-5" && (
           <>
-            <h3>{t.activities.garden}</h3>
-            <p>{t.garden.prompt}</p>
-            <div className="activity-choices" role="group" aria-label={t.garden.prompt}>
-              {gardenOptions.map((item, index) => (
-                <button key={item} type="button" aria-pressed={garden.includes(item)} onClick={() => toggleGarden(item)}>
-                  <span aria-hidden="true">{["🌼", "🌳", "☀️", "🦋"][index]}</span> {t.garden[item]}
-                </button>
-              ))}
+            <div className="child-zone" data-zone="child" data-activity-zone="garden">
+              <div className="child-title"><h3>{t.activities.garden}</h3>{speakButton}</div>
+              <div className="activity-choices garden-choices" role="group" aria-label={t.garden.prompt}>
+                {gardenOptions.map((item) => (
+                  <button key={item} type="button" aria-pressed={garden.includes(item)} onClick={() => toggleGarden(item)}>
+                    <span aria-hidden="true">{gardenIcons[item]}</span> {t.garden[item]}
+                  </button>
+                ))}
+              </div>
+              <div className="garden-preview" role="status" aria-live="polite">
+                <span className="garden-preview-label">{t.garden.selected}</span>
+                {garden.length > 0 ? (
+                  <ul>{garden.map((item) => <li key={item}><span aria-hidden="true">{gardenIcons[item]}</span> {t.garden[item]}</li>)}</ul>
+                ) : <span className="garden-preview-empty">{t.garden.empty}</span>}
+              </div>
             </div>
-            <div className="garden-preview" role="status" aria-live="polite">
-              <p>{t.garden.selected}</p>
-              {garden.length > 0 ? (
-                <ul>{garden.map((item) => <li key={item}>{t.garden[item]}</li>)}</ul>
-              ) : <p>{t.garden.empty}</p>}
-            </div>
-            <p>{t.garden.invitation}</p>
-            <p>{t.garden.offline}</p>
-            <p className="activity-note">{t.garden.privacy}</p>
+            {grownUps(<>
+              <p>{t.garden.prompt}</p>
+              <p>{t.garden.invitation}</p>
+              <p>{t.garden.offline}</p>
+              <p className="activity-note">{t.garden.privacy}</p>
+            </>)}
           </>
         )}
 
         {visibleActivity === "seed" && ageBand === "4-5" && (
           <>
-            <h3>{t.activities.seed}</h3>
-            <p>{t.seed.intro}</p>
-            <div className="seed-sequence" aria-live="polite">
-              <span className="seed-illustration" aria-hidden="true">{["🌰", "🌱", "🌿", "🪴"][seedIndex]}</span>
+            <div className="child-zone" data-zone="child" data-activity-zone="seed">
+              <div className="child-title"><h3>{t.activities.seed}</h3>{speakButton}</div>
+              <div className="seed-sequence" aria-live="polite">
+                <span className="seed-illustration" role="img" aria-label={seedStep.title}>{seedIcons[seedIndex]}</span>
+                <span className="seed-dots" aria-hidden="true">{seedIcons.map((_, index) => <i key={index} className={index === seedIndex ? "is-current" : undefined} />)}</span>
+              </div>
+              <div className="seed-step-actions">
+                <button type="button" className="activity-reset" aria-label={t.seed.previous} disabled={seedIndex === 0} onClick={() => moveSeed(seedIndex - 1)}><span aria-hidden="true">{rtl ? "▶" : "◀"}</span></button>
+                <button type="button" className="activity-reset" aria-label={t.seed.next} disabled={seedIndex === t.seed.steps.length - 1} onClick={() => moveSeed(seedIndex + 1)}><span aria-hidden="true">{rtl ? "◀" : "▶"}</span></button>
+              </div>
+            </div>
+            {grownUps(<>
+              <p>{t.seed.intro}</p>
               <p className="seed-step-count">{t.seed.step} {seedIndex + 1} / {t.seed.steps.length}</p>
               <h4>{seedStep.title}</h4>
               <p>{seedStep.text}</p>
-            </div>
-            <div className="seed-step-actions">
-              <button type="button" className="activity-reset" disabled={seedIndex === 0} onClick={() => setSeedIndex((value) => Math.max(0, value - 1))}>{t.seed.previous}</button>
-              <button type="button" className="activity-reset" disabled={seedIndex === t.seed.steps.length - 1} onClick={() => setSeedIndex((value) => Math.min(t.seed.steps.length - 1, value + 1))}>{t.seed.next}</button>
-            </div>
-            <p>{t.seed.observe}</p>
-            <p className="activity-note">{t.seed.adult}</p>
-            <p className="activity-note">{t.seed.note}</p>
+              <p>{t.seed.observe}</p>
+              <p className="activity-note">{t.seed.adult}</p>
+              <p className="activity-note">{t.seed.note}</p>
+            </>)}
           </>
         )}
 
         {visibleActivity === "kindness" && (ageBand === "3-4" || ageBand === "4-5") && (
           <>
-            <h3>{t.activities.kindness}</h3>
-            <p>{t.kindness.scenario}</p>
-            <h4>{t.kindness.feelingsPrompt}</h4>
-            <div className="activity-choices" role="group" aria-label={t.kindness.feelingsPrompt}>
-              {feelingOptions.map((item) => (
-                <button key={item} type="button" aria-pressed={feelings.includes(item)} onClick={() => toggleFeeling(item)}>
-                  {t.kindness.feelings[item]}
-                </button>
-              ))}
+            <div className="child-zone" data-zone="child" data-activity-zone="kindness">
+              <div className="child-title"><h3>{t.activities.kindness}</h3>{speakButton}</div>
+              <div className="kindness-scene" aria-hidden="true"><span>🧒</span><span className="kindness-blocks">🧱🧱🧱</span><span>😮</span></div>
+              <div className="activity-choices kindness-faces" role="group" aria-label={t.kindness.feelingsPrompt}>
+                {feelingOptions.map((item) => (
+                  <button key={item} type="button" aria-pressed={feelings.includes(item)} onClick={() => toggleFeeling(item)}>
+                    <span aria-hidden="true">{feelingIcons[item]}</span> {t.kindness.feelings[item]}
+                  </button>
+                ))}
+              </div>
+              <div className="activity-choices" role="group" aria-label={t.kindness.actionPrompt}>
+                {(Object.keys(kindnessActionIcons) as (keyof typeof kindnessActionIcons)[]).map((action) => (
+                  <button key={action} type="button" aria-pressed={kindnessAction === action} onClick={() => chooseKindnessAction(action)}>
+                    <span aria-hidden="true">{kindnessActionIcons[action]}</span> {t.kindness.actions[action]}
+                  </button>
+                ))}
+              </div>
+              {kindnessAction && <p role="status" className="child-status">{t.kindness.actionNote}</p>}
             </div>
-            <p>{t.kindness.feelingsNote}</p>
-            <h4>{t.kindness.actionPrompt}</h4>
-            <div className="activity-choices" role="group" aria-label={t.kindness.actionPrompt}>
-              <button type="button" aria-pressed={kindnessAction === "ask"} onClick={() => setKindnessAction("ask")}>{t.kindness.actions.ask}</button>
-              <button type="button" aria-pressed={kindnessAction === "adult"} onClick={() => setKindnessAction("adult")}>{t.kindness.actions.adult}</button>
-              <button type="button" aria-pressed={kindnessAction === "wait"} onClick={() => setKindnessAction("wait")}>{t.kindness.actions.wait}</button>
-              <button type="button" aria-pressed={kindnessAction === "unsure"} onClick={() => setKindnessAction("unsure")}>{t.kindness.actions.unsure}</button>
-            </div>
-            {kindnessAction && <p role="status">{t.kindness.actionNote}</p>}
+            {grownUps(<>
+              <p>{t.kindness.scenario}</p>
+              <p>{t.kindness.feelingsPrompt}</p>
+              <p>{t.kindness.feelingsNote}</p>
+              <p>{t.kindness.actionPrompt}</p>
+            </>)}
           </>
         )}
 
         {availableActivities.length > 0 && (
-          <button className="activity-reset" type="button" onClick={resetActivity}>{t.common.reset}</button>
+          <button className="activity-reset activity-start-again" type="button" onClick={resetActivity}><span aria-hidden="true">↺</span> {t.common.reset}</button>
         )}
       </div>
     </section>
