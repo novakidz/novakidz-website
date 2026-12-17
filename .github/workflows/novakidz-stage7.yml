@@ -1,0 +1,43 @@
+name: NovaKidz Stage 7 product experience checks
+
+on:
+  push:
+    branches: [stage7/product-experience-foundation]
+    paths:
+      - "poc/nextjs-vinext/**"
+      - ".github/workflows/novakidz-stage7.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novakidz-stage7-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-runtime-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out Stage 7
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build production Worker bundle
+        run: npm run build:vinext
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run local Worker and browser tests
+        run: npm run test:e2e
+        env:
+          CI: true

@@ -1,0 +1,45 @@
+name: NovaKidz Stage 8 educational content checks
+
+on:
+  push:
+    branches: [stage8/educational-content-foundation]
+    paths:
+      - "poc/nextjs-vinext/**"
+      - "docs/foundation/06-stage8-educational-content-foundation.md"
+      - ".github/workflows/novakidz-stage8.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novakidz-stage8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-runtime-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out Stage 8
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build production Worker bundle
+        id: build
+        run: npm run build:vinext
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run local Worker and browser tests
+        run: npm run test:e2e
+        env:
+          CI: true
