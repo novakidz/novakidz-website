@@ -5,7 +5,7 @@ import path from "node:path";
 const root = process.cwd();
 const output = path.join(root, "public-site");
 
-const expectedRoot = ["assets", "content", "index.html", "robots.txt", "sitemap.xml"];
+const expectedRoot = ["assets", "content", "404.html", "index.html", "robots.txt", "sitemap.xml"];
 const expectedAssets = [
   "banner-ar.jpg",
   "banner-id.png",
@@ -20,6 +20,12 @@ assert.deepEqual(sorted(await readdir(output)), sorted(expectedRoot));
 const assetsDir = path.join(output, "assets");
 assert.deepEqual(sorted(await readdir(assetsDir)), sorted(expectedAssets));
 assert.deepEqual(await readdir(path.join(output, "content")), ["home.json"]);
+
+const notFound = await readFile(path.join(output, "404.html"), "utf8");
+assert.match(notFound, /lang="en"/);
+assert.match(notFound, /lang="ar"/);
+assert.match(notFound, /lang="id"/);
+assert.match(notFound, /dir="rtl"/);
 
 const html = await readFile(path.join(output, "index.html"), "utf8");
 assert.match(html, /\/content\/home\.json/);
