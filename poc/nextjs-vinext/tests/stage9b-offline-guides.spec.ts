@@ -42,6 +42,7 @@ test("Stage 9 guide can be closed without storing a child response", async ({ pa
   await expect(finish).toBeVisible();
   await finish.click();
   await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(button).toBeFocused();
 });
 
 
