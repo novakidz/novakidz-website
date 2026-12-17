@@ -197,7 +197,7 @@ test("age selector offers only the three supported bands in every locale", async
       await expect(page.locator("#learning-tiles")).toHaveAttribute("dir", "rtl");
     }
   }
-});;
+});
 
 test("parent-facing prompts clearly state that they are not identity verification in every locale", async ({ page }) => {
   const locales = [
