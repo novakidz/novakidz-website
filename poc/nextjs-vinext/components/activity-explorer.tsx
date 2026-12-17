@@ -388,6 +388,18 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     const next = !voiceOn;
     setMuted(!next);
     setVoiceOn(next);
+    if (next) speak(t.child.voiceOn, locale);
+  }
+
+  function startAgain() {
+    resetActivity();
+    say(t.common.reset);
+  }
+
+  function retryCount() {
+    setCountedApples([]);
+    setCountAnswer(null);
+    say(`${t.count.retryAction}. ${t.child.countPrompt}`);
   }
 
   function resetActivity() {
@@ -403,8 +415,8 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
   function chooseActivity(next: Activity) {
     setActivity(next);
     resetActivity();
-    if (next === "sound") playSoundHunt();
-    else say(childPrompt(next));
+    if (next === "sound") { speak(t.activities.sound, locale); playSoundHunt(); }
+    else say(`${t.activities[next]}. ${childPrompt(next)}`);
   }
 
   function chooseSound(answer: "bird" | "cat") {
@@ -450,10 +462,17 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
       <span aria-hidden="true">🔊</span>
     </button>
   );
+  const startAgainButton = (
+    <button className="activity-reset activity-start-again" type="button" onClick={startAgain}><span aria-hidden="true">↺</span> {t.common.reset}</button>
+  );
   const grownUps = (children: ReactNode) => (
     <details className="grown-up-zone" data-zone="grown-up">
       <summary>{t.child.grownUps}</summary>
-      <div className="grown-up-body">{children}</div>
+      <div className="grown-up-body">
+        <p>{t.intro}</p>
+        <p className="age-guidance">{t.ageGuidance[ageBand]}</p>
+        {children}
+      </div>
     </details>
   );
 
@@ -463,8 +482,6 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
         <div>
           <p className="eyebrow">{t.eyebrow}</p>
           <h2 id="activity-explorer-title">{t.heading}</h2>
-          <p>{t.intro}</p>
-          <p className="age-guidance">{t.ageGuidance[ageBand]}</p>
         </div>
         <button type="button" className="voice-toggle" aria-pressed={voiceOn} onClick={toggleVoice}>
           <span aria-hidden="true">{voiceOn ? "🔊" : "🔇"}</span> {voiceOn ? t.child.voiceOn : t.child.voiceOff}
@@ -491,6 +508,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                 <button type="button" onClick={() => chooseSound("cat")} aria-pressed={soundAnswer === "cat"}><span aria-hidden="true">🐱</span> {t.sound.cat}</button>
               </div>
               {soundAnswer && <p role="status" className="child-status">{soundAnswer === "bird" ? t.sound.match : t.sound.retry}</p>}
+              {startAgainButton}
             </div>
             {grownUps(<>
               <p>{t.sound.prompt}</p>
@@ -536,14 +554,15 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                     <>
                       <p role="status" className="child-status">{countAnswer === "3" ? t.count.done : t.count.again}</p>
                       {countAnswer !== "3" && (
-                        <button className="activity-reset" type="button" onClick={() => { setCountedApples([]); setCountAnswer(null); }}>
-                          {t.count.retryAction}
+                        <button className="activity-reset" type="button" onClick={retryCount}>
+                          <span aria-hidden="true">↺</span> {t.count.retryAction}
                         </button>
                       )}
                     </>
                   )}
                 </>
               )}
+              {startAgainButton}
             </div>
             {grownUps(<>
               <p>{t.count.prompt}</p>
@@ -569,6 +588,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                   <ul>{garden.map((item) => <li key={item}><span aria-hidden="true">{gardenIcons[item]}</span> {t.garden[item]}</li>)}</ul>
                 ) : <span className="garden-preview-empty">{t.garden.empty}</span>}
               </div>
+              {startAgainButton}
             </div>
             {grownUps(<>
               <p>{t.garden.prompt}</p>
@@ -591,6 +611,7 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                 <button type="button" className="activity-reset" aria-label={t.seed.previous} disabled={seedIndex === 0} onClick={() => moveSeed(seedIndex - 1)}><span aria-hidden="true">{rtl ? "▶" : "◀"}</span></button>
                 <button type="button" className="activity-reset" aria-label={t.seed.next} disabled={seedIndex === t.seed.steps.length - 1} onClick={() => moveSeed(seedIndex + 1)}><span aria-hidden="true">{rtl ? "◀" : "▶"}</span></button>
               </div>
+              {startAgainButton}
             </div>
             {grownUps(<>
               <p>{t.seed.intro}</p>
@@ -624,19 +645,18 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
                 ))}
               </div>
               {kindnessAction && <p role="status" className="child-status">{t.kindness.actionNote}</p>}
+              {startAgainButton}
             </div>
             {grownUps(<>
               <p>{t.kindness.scenario}</p>
               <p>{t.kindness.feelingsPrompt}</p>
               <p>{t.kindness.feelingsNote}</p>
               <p>{t.kindness.actionPrompt}</p>
+              <p className="activity-note">{t.kindness.actionNote}</p>
             </>)}
           </>
         )}
 
-        {availableActivities.length > 0 && (
-          <button className="activity-reset activity-start-again" type="button" onClick={resetActivity}><span aria-hidden="true">↺</span> {t.common.reset}</button>
-        )}
       </div>
     </section>
   );
