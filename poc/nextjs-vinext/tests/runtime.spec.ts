@@ -129,10 +129,19 @@ test("Stage 8B activity drafts cover all five pillars and validate the full cont
   }
   expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("listening-speaking");
   expect(DRAFT_ACTIVITIES.map((activity) => activity.kind)).toContain("parent-child-offline");
+  const launchIds = new Set([
+    "activity-sound-hunt-001",
+    "activity-count-the-fruit-001",
+    "activity-imagine-a-garden-001",
+    "activity-seed-to-plant-001",
+    "activity-kindness-cards-001",
+  ]);
   for (const activity of DRAFT_ACTIVITIES) {
     expect(activity.version).toBeGreaterThanOrEqual(1);
     expect(activity.review).toEqual({ educational: "draft", language: "draft", safety: "draft", accessibility: "draft" });
-    expect(activity.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
+    expect(activity.translations).toEqual(launchIds.has(activity.id)
+      ? { en: "draft", ar: "draft", id: "draft" }
+      : { en: "draft", ar: "not-started", id: "not-started" });
     expect(activity.accessibilityAlternatives.length).toBeGreaterThan(0);
     expect(Object.keys(activity.feedback).sort()).toEqual(["encouragement", "invitation", "scaffold"]);
     expect(Object.values(activity.feedback).every((message) => message.trim().length > 0)).toBe(true);
@@ -187,7 +196,7 @@ test("Stage 9 offline extension drafts are complete, safe-labelled and remain un
     expect(extension.steps.length).toBeGreaterThanOrEqual(2);
     expect(extension.safetyNotes.length).toBeGreaterThan(0);
     expect(extension.inclusiveAlternatives.length).toBeGreaterThan(0);
-    expect(extension.translations).toEqual({ en: "draft", ar: "not-started", id: "not-started" });
+    expect(extension.translations).toEqual({ en: "draft", ar: "draft", id: "draft" });
     expect(extension.review).toEqual({ educational: "draft", language: "draft", safety: "draft", accessibility: "draft" });
   }
   expect(validateActivityLibrary()).toEqual({ valid: true, errors: [] });
