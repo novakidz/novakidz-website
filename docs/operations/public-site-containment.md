@@ -9,6 +9,7 @@ Publish only the files required by the current public website. Repository docume
 ## Explicit public allowlist
 
 - `index.html`
+- `404.html` (English, Arabic, and Indonesian)
 - `robots.txt`
 - `sitemap.xml`
 - `content/home.json`
@@ -31,7 +32,7 @@ The automated check verifies the public output allowlist and confirms the latest
 
 ## PR-wide CI
 
-`.github/workflows/public-site-containment.yml` runs for every pull request, independent of changed paths. It builds and checks the allowlisted output without installing browser-test dependencies.
+`.github/workflows/novakidz-vinext-poc.yml` contains the `public-site-containment` job, which runs for every pull request, independent of changed paths. It builds and checks the allowlisted output without installing browser-test dependencies.
 
 Do not mark this check as required until GitHub has reported its exact check name on a representative PR and it has passed.
 
@@ -40,6 +41,7 @@ Do not mark this check as required until GitHub has reported its exact check nam
 On a dedicated preview deployment after applying the proposed Pages build settings:
 
 - [ ] `/` returns 200 and the homepage looks unchanged.
+- [ ] A nonexistent path returns the custom multilingual 404 page with HTTP 404.
 - [ ] `/robots.txt` returns 200.
 - [ ] `/sitemap.xml` returns 200.
 - [ ] `/api/latest-video` returns 200 JSON when the public YouTube feed is available.
