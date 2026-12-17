@@ -5,36 +5,36 @@
 **Engineering checkpoint:** Owner-reported successful build and full Chromium Playwright suite on 10 Dec 2026, commit `1208229e8c9a75ce3d835138494571765fbc7371`, workflow [#48388836479](https://github.com/novakidz/novakidz-website/actions/runs/48388836479).  
 **Rule:** Engineering CI, owner confirmation and human release approvals are separate evidence. Nothing in this matrix authorises publication, merge or production deployment.
 
-## 1. Confirmed reviews — current content baseline
+## 1. Owner-reported reviews — current content baseline
 
 The project owner confirmed on 10 Dec 2026:
 
-- **Educator review:** completed by the owner's sister, who is an educator, for the five activities listed below.
-- **Language and meaning review:** completed by the project owner, who is fluent in English, Indonesian and Arabic, for all five activities in all three languages.
-- These are owner-reported reviews for the content baseline above. The reviewers' names, review dates at activity level, findings and exact content-version/hash sign-off have not been recorded. This matrix preserves the confirmation without inventing those details.
+- **Educator review:** the owner reported on 10 Dec that the five activities had been reviewed by the owner's sister (reported by the owner as an educator); written, version-tied evidence is pending.
+- **Language and meaning check:** the owner reported on 10 Dec that they checked all five activities in EN/ID/AR; this was not an independent language review. Written, version-tied evidence is pending.
+- These are owner-reported checks, not independently evidenced approvals. Reviewer identity and qualifications, exact content versions, findings and dated sign-off records remain to be documented.
 - Any material content or translation change requires the affected review to be repeated.
 
 | Activity | Age band | Educator review | EN / ID / AR language review | Independent safeguarding |
 |---|---:|---|---|---|
-| The Little Sound Hunt | 2–3 | Owner-confirmed complete | Owner-confirmed complete | Pending |
-| Count the Fruit | 3–4 | Owner-confirmed complete | Owner-confirmed complete | Pending |
-| Imagine a Garden | 4–5 | Owner-confirmed complete | Owner-confirmed complete | Pending |
-| From Seed to Plant | 4–5 | Owner-confirmed complete | Owner-confirmed complete | Pending |
-| A Kindness Moment | 3–5 | Owner-confirmed complete | Owner-confirmed complete | Pending |
+| The Little Sound Hunt | 2–3 | Owner-reported 10 Dec; written, version-tied evidence pending | Owner-reported 10 Dec; written, version-tied evidence pending | Pending |
+| Count the Fruit | 3–4 | Owner-reported 10 Dec; written, version-tied evidence pending | Owner-reported 10 Dec; written, version-tied evidence pending | Pending |
+| Imagine a Garden | 4–5 | Owner-reported 10 Dec; written, version-tied evidence pending | Owner-reported 10 Dec; written, version-tied evidence pending | Pending |
+| From Seed to Plant | 4–5 | Owner-reported 10 Dec; written, version-tied evidence pending | Owner-reported 10 Dec; written, version-tied evidence pending | Pending |
+| A Kindness Moment | 3–5 | Owner-reported 10 Dec; written, version-tied evidence pending | Owner-reported 10 Dec; written, version-tied evidence pending | Pending |
 
 ## 2. Review evidence still to record
 
-For auditability, add one row per activity for the educator review and one row per activity/locale for the language review. Do not backdate or infer missing information.
+For auditability, add one row per activity for the educator review and one row per activity/locale for the language review. Do not backdate or infer missing information. The authoritative register for gate evidence is `docs/foundation/14-stage8h-gate-evidence-ledger.md`.
 
 | Activity | Review type | Reviewer identity / role | Date | Content version or commit | Findings / corrections | Final decision |
 |---|---|---|---|---|---|---|
-| The Little Sound Hunt | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-confirmed complete |
-| Count the Fruit | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-confirmed complete |
-| Imagine a Garden | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-confirmed complete |
-| From Seed to Plant | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-confirmed complete |
-| A Kindness Moment | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-confirmed complete |
+| The Little Sound Hunt | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| Count the Fruit | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| Imagine a Garden | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| From Seed to Plant | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| A Kindness Moment | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
 
-Language review: project owner; fluent in EN, ID and AR; owner-confirmed complete on 10 Dec 2026 for the current baseline. The per-activity/per-locale review log (date, exact version, findings) remains to be completed if formal audit evidence is required.
+Language and meaning check: owner-reported on 10 Dec 2026 for EN, ID and AR; it was not an independent language review. The per-activity/per-locale review log (reviewer, qualifications, date, exact version and findings) remains pending.
 
 ## 3. Independent safeguarding review — pending
 
