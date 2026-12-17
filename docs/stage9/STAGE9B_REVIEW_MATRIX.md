@@ -7,7 +7,7 @@
 
 ## 1. Owner-reported reviews — current content baseline
 
-The project owner confirmed on 10 Dec 2026:
+The following checks were reported by the project owner on 10 Dec 2026:
 
 - **Educator review:** the owner reported on 10 Dec that the five activities had been reviewed by the owner's sister (reported by the owner as an educator); written, version-tied evidence is pending.
 - **Language and meaning check:** the owner reported on 10 Dec that they checked all five activities in EN/ID/AR; this was not an independent language review. Written, version-tied evidence is pending.
@@ -28,11 +28,11 @@ For auditability, add one row per activity for the educator review and one row p
 
 | Activity | Review type | Reviewer identity / role | Date | Content version or commit | Findings / corrections | Final decision |
 |---|---|---|---|---|---|---|
-| The Little Sound Hunt | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| Count the Fruit | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| Imagine a Garden | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| From Seed to Plant | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| A Kindness Moment | Educator | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| The Little Sound Hunt | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| Count the Fruit | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| Imagine a Garden | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| From Seed to Plant | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| A Kindness Moment | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
 
 Language and meaning check: owner-reported on 10 Dec 2026 for EN, ID and AR; it was not an independent language review. The per-activity/per-locale review log (reviewer, qualifications, date, exact version and findings) remains pending.
 
