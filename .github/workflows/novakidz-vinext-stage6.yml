@@ -67,30 +67,57 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: de9ae5e9d173cd55f731cfecb3c27219
-      # Security: fail loudly if a deploy has re-opened the public workers.dev address.
-      # A disabled workers.dev address returns HTTP 4xx; HTTP 200 means the Worker is public.
-      - name: Verify preview-6 has no public workers.dev address
+      # Security: the Cloudflare API is the authoritative check that this Worker has no public
+      # workers.dev address. Step 1 records what the deploy itself left behind (this shows whether
+      # `cf deploy` honoured workers_dev/preview_urls). Step 2 closes the address if the deploy
+      # re-opened it. Step 3 re-reads the API and fails unless both flags are false. Step 4 is a
+      # secondary content check: it fails if the app's own /api/health marker is publicly served.
+      - name: Enforce and verify preview-6 has no public workers.dev address
         if: success()
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "CLOUDFLARE_API_TOKEN is not configured; nothing was deployed."
             exit 0
           fi
-          url="https://preview-6.novakidz55.workers.dev/"
-          code=000
-          for attempt in 1 2 3 4 5 6; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$url" || true)
-            echo "Attempt $attempt: $url -> HTTP $code"
-            case "$code" in
-              4??) echo "OK: the public workers.dev address is not serving this Worker."; exit 0 ;;
-            esac
-            sleep 10
-          done
-          if [ "$code" = "200" ]; then
-            echo "::error::$url is publicly reachable after deploy. Disable workers.dev for preview-6 in Cloudflare and investigate."
+          set -o pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/preview-6/subdomain"
+          read_state() {
+            curl -fsS --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" \
+              | jq -c '{enabled: .result.enabled, previews_enabled: .result.previews_enabled}'
+          }
+          closed='{"enabled":false,"previews_enabled":false}'
+
+          after_deploy=$(read_state) || { echo "::error::Could not read the Cloudflare API state for preview-6."; exit 1; }
+          echo "1. State left by the deploy: $after_deploy"
+          if [ "$after_deploy" = "$closed" ]; then
+            echo "   The deploy honoured workers_dev=false and preview_urls=false."
           else
-            echo "::error::Could not confirm that $url is closed (last HTTP $code)."
+            echo "::warning::The deploy left the public workers.dev address open ($after_deploy). cf deploy did not honour the config; closing it via the API."
+            curl -fsS --max-time 30 -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" --data "$closed" "$api" > /dev/null
+            echo "2. Closed via the API."
           fi
+
+          final=$(read_state) || { echo "::error::Could not re-read the Cloudflare API state for preview-6."; exit 1; }
+          echo "3. Authoritative API state: $final"
+          if [ "$final" != "$closed" ]; then
+            echo "::error::preview-6 still has a public workers.dev address or preview URLs ($final)."
+            exit 1
+          fi
+
+          url="https://preview-6.novakidz55.workers.dev/api/health"
+          for attempt in 1 2 3 4 5 6; do
+            body=$(curl -s --max-time 15 "$url" || true)
+            if printf '%s' "$body" | grep -q 'novakidz-platform-poc'; then
+              echo "   Attempt $attempt: $url still serves the app (propagation?)"
+              sleep 10
+              continue
+            fi
+            echo "4. $url does not serve the app. Public address closed."
+            exit 0
+          done
+          echo "::error::$url still serves the app after the API reports it closed."
           exit 1
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: de9ae5e9d173cd55f731cfecb3c27219
