@@ -153,6 +153,6 @@ Record actual devices and assistive technologies; do not tick a check based only
 
 ## 8. Release boundary
 
-All five activities remain draft and unpublished. PR #18 remains open, draft and unmerged. No production deployment, publication or merge is authorised.
+All five activities remain draft and unpublished. PR #18 (Stage 9B into Stage 8) remains open, draft and unmerged. PR #28 (child-first remediation into Stage 9B) is a draft and unmerged. No production deployment, publication or merge is authorised.
 
 Safeguarding, manual accessibility, privacy/legal, asset-rights and production-operational reviews remain release gates. Any material change to activity wording, translations or safety instructions requires the affected reviews to be repeated. Final release requires a separate explicit owner decision.

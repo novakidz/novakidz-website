@@ -87,6 +87,6 @@ Automated evidence is limited to the checks below. It does not establish WCAG co
 
 ## 6. Release decision
 
-All five activities remain **draft and unpublished**. PR #18 remains **open, draft and unmerged**. No production deployment, activity publication or merge is authorised.
+All five activities remain **draft and unpublished**. PR #18 (Stage 9B into Stage 8) remains **open, draft and unmerged**. PR #28 (child-first remediation into Stage 9B) is **draft and unmerged**. No production deployment, activity publication or merge is authorised.
 
 Release requires documented safeguarding sign-off, manual accessibility results, privacy/legal and operational clearance, resolution of findings, and a separate explicit owner decision. A successful CI run or owner-confirmed content review does not waive these gates.
