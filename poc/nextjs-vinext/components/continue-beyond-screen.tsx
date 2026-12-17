@@ -87,7 +87,7 @@ export function ContinueBeyondScreen({ locale, ageBand }: { locale: Locale; ageB
                 <h4>{t.safety}</h4><ul>{(translations?.[guide.id]?.safety ?? guide.safety).map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4>{t.reflect}</h4><ul>{(translations?.[guide.id]?.reflection ?? guide.reflection).map((item) => <li key={item}>{item}</li>)}</ul>
                 <p className="beyond-finish">{t.finish}</p>
-                <button type="button" className="beyond-finish-button" onClick={() => setOpened(null)}>{t.finishButton}</button>
+                <button type="button" className="beyond-finish-button" onClick={(event) => { event.currentTarget.closest("article")?.querySelector<HTMLButtonElement>(".beyond-toggle")?.focus(); setOpened(null); }}>{t.finishButton}</button>
             </div>
           </article>
         ))}
