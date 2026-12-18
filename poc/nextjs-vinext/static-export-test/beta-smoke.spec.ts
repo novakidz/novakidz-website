@@ -53,6 +53,7 @@ test("home page card and privacy page work", async ({ page }) => {
   const card = page.locator("#entry-play");
   await expect(card).toBeVisible();
   await expect(card).toHaveAttribute("href", "/en/play");
+  await expect(card).toContainText("4 tap-and-listen activities");
   await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute("content", "gCISdXinZ6aVhVf_BPMAxuWRDuc01leDz6cUqUKNBMU");
   await card.click();
   await expect(page).toHaveURL(/\/en\/play$/);
