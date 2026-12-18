@@ -1,6 +1,6 @@
-// BETA BRANCH (beta/id-en). Option B, 30-day Indonesia test, owner decision 18 Dec 2026.
-// Builds the current public site (from main, unchanged) plus a static export of the learning app,
-// Indonesian and English only, Play and Parents pages only (no caregiver guides, Admin or Platform).
+// BETA BRANCH (beta/id-en). Option B, 30-day test, owner decision 18 Dec 2026.
+// Builds the public site (from main, plus a privacy page) and a static export of the learning app,
+// English only for now, Play and Parents pages only (no caregiver guides, Admin or Platform).
 // Pages runs this for every branch build; on a non-production branch the result sits behind Access.
 // Merging this to main is a production change and needs the owner's approval.
 import { execSync } from "node:child_process";
@@ -10,7 +10,7 @@ import path from "node:path";
 const root = process.cwd();
 const app = path.join(root, "poc", "nextjs-vinext");
 const output = path.join(root, "public-site");
-const LAUNCH_LOCALES = ["id", "en"];
+const LAUNCH_LOCALES = ["en"];
 const LAUNCH_PAGES = ["play", "parents"];
 // Preview builds stay out of search engines. Set NOVAKIDZ_INDEXABLE=1 only for the approved production build.
 const indexable = process.env.NOVAKIDZ_INDEXABLE === "1";
@@ -20,7 +20,7 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
 // 1. The existing public site, same allowlist as main.
-for (const file of ["index.html", "404.html", "robots.txt", "sitemap.xml"]) cpSync(path.join(root, file), path.join(output, file));
+for (const file of ["index.html", "404.html", "privacy.html", "robots.txt", "sitemap.xml"]) cpSync(path.join(root, file), path.join(output, file));
 for (const file of ["banner-ar.jpg", "banner-id.png", "nova-mascot.png", "nova-star-logo.svg", "og-card.svg"]) {
   cpSync(path.join(root, "assets", file), path.join(output, "assets", file));
 }
@@ -50,8 +50,10 @@ if (unexpected.length) throw new Error(`unexpected files in _next/static: ${unex
 // 3. Guard: no trimmed language or page may be referenced by the published app pages.
 for (const locale of LAUNCH_LOCALES) for (const page of LAUNCH_PAGES) {
   const html = readFileSync(path.join(output, locale, `${page}.html`), "utf8");
-  const bad = html.match(/href="\/(ar\/[a-z]+|[a-z]{2}\/(admin|platform))"/);
-  if (bad) throw new Error(`${locale}/${page}.html links to an unpublished page: ${bad[1]}`);
+  for (const [, target] of html.matchAll(/href="\/([a-z]{2}\/[a-z]+)"/g)) {
+    const [l, pg] = target.split("/");
+    if (!LAUNCH_LOCALES.includes(l) || !LAUNCH_PAGES.includes(pg)) throw new Error(`${locale}/${page}.html links to an unpublished page: ${target}`);
+  }
 }
 
 // 4. Headers: vinext's own, then noindex for previews.

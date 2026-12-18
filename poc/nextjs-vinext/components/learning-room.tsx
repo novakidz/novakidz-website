@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Locale } from "../lib/i18n";
+import { launchLocales, type Locale } from "../lib/i18n";
 import type { AgeBand } from "../lib/learning-catalogue";
 import { ActivityExplorer } from "./activity-explorer";
 
@@ -140,12 +140,12 @@ export function LearningRoom({ locale }: { locale: Locale }) {
           <h2 id="learning-room-title">{copy.title}</h2>
           <p className="learning-room-intro">{copy.intro}</p>
         </div>
-        <label className="learning-language-control">
+        {launchLocales.length > 1 && <label className="learning-language-control">
           <span>{copy.language}</span>
           <select value={learningLocale} onChange={(event) => { setLearningLocale(event.target.value as LearningLocale); setSelected(null); setLetterStep(0); }}>
-            {(["id","en"] as const).map((item)=><option key={item} value={item}>{copy.languages[item]}</option>)}
+            {launchLocales.map((item)=><option key={item} value={item}>{copy.languages[item]}</option>)}
           </select>
-        </label>
+        </label>}
       </div>
       <details className="age-settings">
         <summary><span>{copy.ageSettings}</span><strong>{copy.ageBands[ageBand]}</strong></summary>

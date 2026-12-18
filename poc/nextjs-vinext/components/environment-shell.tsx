@@ -16,9 +16,9 @@ export function EnvironmentShell({ audience, title, description, children, local
           <nav className="platform-nav" aria-label={copy.nav.platform}>
             {launchEnvironments.map((key) => <Link key={key} href={`/${locale}/${key}`} aria-current={key === environment ? "page" : undefined}>{copy.nav[key]}</Link>)}
           </nav>
-          <nav className="language-nav" aria-label={copy.languageLabel}>
+          {launchLocales.length > 1 && <nav className="language-nav" aria-label={copy.languageLabel}>
             {launchLocales.map((item) => <Link key={item} href={`/${item}/${environment}`} hrefLang={item} aria-current={item === locale ? "page" : undefined}>{item.toUpperCase()}</Link>)}
-          </nav>
+          </nav>}
         </div>
       </header>
       <section className="platform-hero"><p className="eyebrow">{audience} · NOVAKIDZ</p><h1>{title}</h1><p className="intro">{description}</p></section>

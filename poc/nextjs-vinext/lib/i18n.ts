@@ -1,6 +1,6 @@
 export const locales = ["en", "ar", "id"] as const;
-// Beta launch (Option B, Indonesia): only these languages are built and linked.
-export const launchLocales = ["id", "en"] as const;
+// Beta launch (Option B): English first; Indonesian added after a native-speaker review.
+export const launchLocales = ["en"] as const;
 export const launchEnvironments = ["play", "parents"] as const;
 export type Locale = (typeof locales)[number];
 export type Environment = "platform" | "play" | "parents" | "admin";
@@ -28,7 +28,7 @@ export const messages: Record<Locale, Copy> = {
       play: { title: "What shall we discover today?", description: "A gentle place to explore, practise and create. Grown-ups can join the adventure.", notice: "Activities are for shared exploration. No scores, accounts or saved child progress.", cards: [{title:"Language & stories",description:"Words, sounds, listening and joyful storytelling."},{title:"Numbers & logic",description:"Counting, patterns, shapes and simple reasoning."},{title:"Creativity",description:"Drawing, music, imagination and open-ended making."},{title:"Science & discovery",description:"Nature, observation and curious experiments."},{title:"Growing together",description:"Emotions, empathy, cooperation and confidence."}] },
       parents: { title: "A clearer view of their learning journey.", description: "A preview of possible parent features. Family accounts, profiles, progress and controls are not available yet.", notice: "Prototype only. No sign-in, family records, consent records or progress data are connected.", cards: [{title:"Planned: Family profiles",description:"Planned feature — family-managed child profiles with minimal information."},{title:"Planned: Learning overview",description:"Planned feature — a learning overview that avoids labelling children."},{title:"Planned: Family controls",description:"Planned feature — family language, accessibility and healthy-use preferences."},{title:"Planned: Privacy & consent",description:"Planned feature — purpose-specific consent and family privacy choices."}] },
       admin: { title: "Quality learning starts behind the scenes.", description: "A preview of a proposed staff workflow. No content-management or publishing tools are available yet.", notice: "Prototype only. This route is public and has no staff authentication or administrative capabilities.", cards: [{title:"Proposed: Create",description:"Proposed step — draft structured activities against a learning objective."},{title:"Proposed: Review",description:"Proposed step — review educational quality, safety, accessibility and media rights."},{title:"Proposed: Localise",description:"Proposed step — prepare and review English, Arabic and Indonesian content."},{title:"Proposed: Publish",description:"Proposed step — publish an approved, versioned activity."}] }
-    }, footer: "Prototype only · Synthetic content · No accounts, tracking or child data"
+    }, footer: "Beta · No accounts and no data about your child · Privacy: novakidz.pages.dev/privacy"
   },
   ar: {
     activity: { title: "مستكشف الأشكال", instruction: "انظر إلى الشكل ثم اختر الشكل المطابق.", prompt: "ابحث عن هذا الشكل", correct: "أحسنت! لقد وجدته.", tryAgain: "ليس تماماً. حاول مرة أخرى.", next: "الشكل التالي", restart: "العب مرة أخرى", complete: "اكتشفت الأشكال الثلاثة. أحسنت!", round: "الشكل", shapes: { circle: "دائرة", square: "مربع", triangle: "مثلث" } },
