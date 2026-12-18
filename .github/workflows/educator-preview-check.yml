@@ -31,7 +31,10 @@ jobs:
             for l in en id ar; do for r in play parents platform; do echo "$l/$r.html"; echo "$l/$r.txt"; done; done; } | sort > /tmp/expected.txt
           diff -u /tmp/expected.txt /tmp/actual.txt
           echo "_next files:"; find _next -type f | sort
-          test -z "$(find _next -type f -not -path '_next/static/*')"
+          # _next/static is allowed as a directory, limited to these generated file kinds:
+          bad=$(find _next -type f | sed 's#^_next/##' | grep -Ev '^static/(chunks/[A-Za-z0-9_-]+\.js|css/[A-Za-z0-9_-]+\.css|[0-9a-f-]{36}/_(buildManifest|ssgManifest)\.js)$' || true)
+          if [ -n "$bad" ]; then echo "unexpected _next files:"; echo "$bad"; exit 1; fi
+          grep -q 'a\[href\$="/admin"\]{display:none!important}' _next/static/css/*.css
           echo "total files: $(find . -type f | wc -l)"
       - name: Install Chromium
         working-directory: poc/nextjs-vinext

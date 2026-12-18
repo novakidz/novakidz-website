@@ -7,10 +7,7 @@ const bands = { "2-3": ["sound"], "3-4": ["count", "kindness"], "4-5": ["garden"
 for (const locale of ["en", "id", "ar"] as const) {
   test(`all five activities open from static files only in ${locale}`, async ({ page }) => {
     const problems: string[] = [];
-    // The admin concept pages are deliberately not published (ChatGPT review, 18 Dec). The shared nav
-    // still links to them, so the framework's link prefetch of /<locale>/admin.txt may 404: allowed.
-    const allowed404 = /^\/(en|id|ar)\/admin\.txt$/;
-    page.on("response", (r) => { if (r.status() >= 400 && !(r.status() === 404 && allowed404.test(new URL(r.url()).pathname))) problems.push(`${r.status()} ${r.url()}`); });
+    page.on("response", (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
     page.on("request", (r) => {
       const u = new URL(r.url());
       if (u.hostname !== "127.0.0.1") problems.push(`outside host ${r.url()}`);
@@ -31,9 +28,14 @@ for (const locale of ["en", "id", "ar"] as const) {
       }
     }
     expect([...seen].sort()).toEqual(["count", "garden", "kindness", "seed", "sound"]);
-    for (const path of [`/${locale}/play`, `/${locale}/parents`]) {
+    for (const path of [`/${locale}/play`, `/${locale}/parents`, `/${locale}/platform`]) {
       const response = await page.goto(path);
       expect(response?.status(), path).toBe(200);
+    }
+    // No visible link leads to the unpublished Admin page (hidden by the preview-only CSS rule).
+    for (const path of [`/${locale}/play`, `/${locale}/parents`, `/${locale}/platform`]) {
+      await page.goto(path);
+      await expect(page.locator('a[href$="/admin"]:visible'), `${path} admin links`).toHaveCount(0);
     }
     // Excluded routes are really absent.
     for (const path of [`/${locale}/admin`, "/runtime-check", "/streaming", "/vinext-client-entry-manifest.json"]) {
