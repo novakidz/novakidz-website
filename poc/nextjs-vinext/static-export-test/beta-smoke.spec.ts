@@ -34,6 +34,7 @@ test("removed parts are really gone", async ({ page }) => {
   for (const path of ["/en/play"]) {
     await page.goto(path);
     await expect(page.locator(".beyond-screen"), `${path} caregiver guides`).toHaveCount(0);
+    await expect(page.locator(".learning-tabs, .learning-tiles"), `${path} duplicate topic tiles`).toHaveCount(0);
     await expect(page.getByLabel("Learning language"), `${path} language selector`).toHaveCount(0);
     await expect(page.locator(".language-nav"), `${path} language nav`).toHaveCount(0);
     const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));

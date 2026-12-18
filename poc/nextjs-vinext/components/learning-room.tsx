@@ -100,6 +100,8 @@ function getTiles(topic: Topic, locale: LearningLocale): Tile[] {
   return shapes[locale].map((label,i)=>({symbol:"",label,shape:shapeKinds[i]}));
 }
 
+const SHOW_TOPIC_TILES = false;
+
 export function LearningRoom({ locale }: { locale: Locale }) {
   const [topic, setTopic] = useState<Topic>("abc");
   const [learningLocale, setLearningLocale] = useState<LearningLocale>(locale);
@@ -159,6 +161,8 @@ export function LearningRoom({ locale }: { locale: Locale }) {
           <p>{copy.ageSettingsNote}</p>
         </div>
       </details>
+        {/* Beta: ABC/123/colours/animals/shapes live on the home page (with narration); the Play page shows only the activities. */}
+        {SHOW_TOPIC_TILES && <>
         <div className="learning-tabs" role="tablist" aria-label={copy.topicsLabel}>
           {(["abc","numbers","colours","animals","shapes"] as const).map((item)=>(
             <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)} onKeyDown={(event)=>{ if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return; event.preventDefault(); const tabs=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []); const current=tabs.indexOf(event.currentTarget); const rtl=locale==="ar"; const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key===(rtl?"ArrowLeft":"ArrowRight")?1:-1)+tabs.length)%tabs.length; tabs[next]?.focus(); tabs[next]?.click(); }}>
@@ -187,6 +191,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
             </button>
           ))}
         </div>
+        </>}
         <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
     </section>
     </>
