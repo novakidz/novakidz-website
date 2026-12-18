@@ -18,7 +18,8 @@ for (const locale of ["en", "id", "ar"] as const) {
     if (locale !== "en") await page.getByLabel("Learning language").selectOption(locale);
     const seen = new Set<string>();
     for (const [band, activities] of Object.entries(bands)) {
-      await page.locator(".age-settings > summary").click();
+      const settingsOpen = await page.locator(".age-settings").evaluate((el) => (el as HTMLDetailsElement).open);
+      if (!settingsOpen) await page.locator(".age-settings > summary").click();
       await page.getByLabel("Child's age group").selectOption(band);
       for (const activity of activities) {
         await page.locator(`.activity-picker button[data-activity="${activity}"]`).click();
