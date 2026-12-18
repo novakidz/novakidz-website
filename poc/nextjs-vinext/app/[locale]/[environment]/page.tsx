@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { EnvironmentShell } from "../../../components/environment-shell";
 import { LearningRoom } from "../../../components/learning-room";
-import { isEnvironment, isLocale, locales, messages, type Environment } from "../../../lib/i18n";
+import { isEnvironment, isLocale, launchEnvironments, launchLocales, messages, type Environment } from "../../../lib/i18n";
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => (["platform","play","parents","admin"] as const).map((environment) => ({locale,environment})));
+  return launchLocales.flatMap((locale) => launchEnvironments.map((environment) => ({locale,environment})));
 }
 export default async function LocalisedEnvironmentPage({params}:{params:Promise<{locale:string;environment:string}>}) {
   const {locale:rawLocale,environment:rawEnvironment}=await params;

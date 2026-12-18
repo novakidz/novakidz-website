@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import type { Locale } from "../lib/i18n";
 import type { AgeBand } from "../lib/learning-catalogue";
 import { ActivityExplorer } from "./activity-explorer";
-import { ContinueBeyondScreen } from "./continue-beyond-screen";
 
 type Topic = "abc" | "numbers" | "colours" | "animals" | "shapes";
 type LearningLocale = "en" | "ar" | "id";
@@ -144,7 +143,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
         <label className="learning-language-control">
           <span>{copy.language}</span>
           <select value={learningLocale} onChange={(event) => { setLearningLocale(event.target.value as LearningLocale); setSelected(null); setLetterStep(0); }}>
-            {(["en","ar","id"] as const).map((item)=><option key={item} value={item}>{copy.languages[item]}</option>)}
+            {(["id","en"] as const).map((item)=><option key={item} value={item}>{copy.languages[item]}</option>)}
           </select>
         </label>
       </div>
@@ -189,7 +188,6 @@ export function LearningRoom({ locale }: { locale: Locale }) {
           ))}
         </div>
         <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
-        <ContinueBeyondScreen locale={learningLocale} ageBand={ageBand} />
     </section>
     </>
   );

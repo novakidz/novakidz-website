@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { locales, messages, type Locale, type Environment } from "../lib/i18n";
+import { launchEnvironments, launchLocales, messages, type Locale, type Environment } from "../lib/i18n";
 import { LocaleDocumentSync } from "./locale-document-sync";
 
 export function EnvironmentShell({ audience, title, description, children, locale = "en", environment = "platform" }: {
@@ -11,13 +11,13 @@ export function EnvironmentShell({ audience, title, description, children, local
     <LocaleDocumentSync locale={locale} />
     <main className="platform-shell">
       <header className="platform-header">
-        <Link className="brand" href={`/${locale}/platform`} aria-label={copy.brandLabel}><span className="brand-mark" aria-hidden="true">★</span><span>{copy.brandLabel}</span></Link>
+        <Link className="brand" href={`/${locale}/play`} aria-label={copy.brandLabel}><span className="brand-mark" aria-hidden="true">★</span><span>{copy.brandLabel}</span></Link>
         <div className="header-tools">
           <nav className="platform-nav" aria-label={copy.nav.platform}>
-            {(Object.keys(copy.nav) as Environment[]).map((key) => <Link key={key} href={`/${locale}/${key}`} aria-current={key === environment ? "page" : undefined}>{copy.nav[key]}</Link>)}
+            {launchEnvironments.map((key) => <Link key={key} href={`/${locale}/${key}`} aria-current={key === environment ? "page" : undefined}>{copy.nav[key]}</Link>)}
           </nav>
           <nav className="language-nav" aria-label={copy.languageLabel}>
-            {locales.map((item) => <Link key={item} href={`/${item}/${environment}`} hrefLang={item} aria-current={item === locale ? "page" : undefined}>{item.toUpperCase()}</Link>)}
+            {launchLocales.map((item) => <Link key={item} href={`/${item}/${environment}`} hrefLang={item} aria-current={item === locale ? "page" : undefined}>{item.toUpperCase()}</Link>)}
           </nav>
         </div>
       </header>

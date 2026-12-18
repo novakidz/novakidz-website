@@ -1,4 +1,7 @@
 export const locales = ["en", "ar", "id"] as const;
+// Beta launch (Option B, Indonesia): only these languages are built and linked.
+export const launchLocales = ["id", "en"] as const;
+export const launchEnvironments = ["play", "parents"] as const;
 export type Locale = (typeof locales)[number];
 export type Environment = "platform" | "play" | "parents" | "admin";
 
