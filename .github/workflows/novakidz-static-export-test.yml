@@ -27,7 +27,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Switch to static export (test-only config, not committed)
-        run: printf 'export default { output: "export" };\n' > next.config.mjs
+        run: |
+          printf 'export default { output: "export" };\n' > next.config.mjs
+          cat next.config.mjs
       - name: Build static export
         run: npx vinext build 2>&1 | tee static-build.log
       - name: Locate export output
