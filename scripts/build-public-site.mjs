@@ -1,4 +1,4 @@
-// EDUCATOR PREVIEW BRANCH ONLY (preview/educator-rc). Never merge.
+// EDUCATOR PREVIEW BRANCH ONLY (educator-preview). Never merge.
 // Owner-approved 18 Dec 2026. Cloudflare Pages runs this file for every branch build; on this
 // branch it publishes a static export of the Stage 9B app (commit 6163d64) as an Access-protected
 // preview. No Pages Functions, no Workers, no server code, no Cloudflare settings change.
