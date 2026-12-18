@@ -1,0 +1,46 @@
+# TEST ONLY (handoff step 4, TEST FIRST). Not for merge. Builds a static export of the app
+# and tests it from a local static server. No deploy, no Cloudflare access, no secrets.
+name: NovaKidz static export test (do not merge)
+
+on:
+  push:
+    branches:
+      - claude/static-export-test
+
+permissions:
+  contents: read
+
+jobs:
+  static-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Switch to static export (test-only config, not committed)
+        run: printf 'export default { output: "export" };\n' > next.config.mjs
+      - name: Build static export
+        run: npx vinext build 2>&1 | tee static-build.log
+      - name: Locate export output
+        run: |
+          for d in out dist/client dist; do
+            if [ -f "$d/en/play.html" ] || [ -f "$d/en/play/index.html" ]; then echo "EXPORT_DIR=$PWD/$d" >> "$GITHUB_ENV"; echo "export dir: $d"; break; fi
+          done
+          echo "--- html files ---"; find out dist -name '*.html' 2>/dev/null | sort | head -60
+          echo "--- server-side files in export? ---"; find out dist -name '*.js' -path '*server*' 2>/dev/null | head -5
+          test -n "$(grep EXPORT_DIR "$GITHUB_ENV" || true)"
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test the export from static files only
+        run: npx playwright test -c static-export-test/playwright.static.config.ts
+        env:
+          CI: true
