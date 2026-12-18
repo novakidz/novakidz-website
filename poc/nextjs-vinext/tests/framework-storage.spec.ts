@@ -32,7 +32,9 @@ test("installed vinext uses no browser storage beyond its documented sessionStor
     const lines = readFileSync(file, "utf8").split("\n");
     lines.forEach((line, index) => {
       const where = `${file.slice(vinextDir.length + 1)}:${index + 1}`;
-      if (/\blocalStorage\b|\bindexedDB\b|\bcookieStore\b|document\.cookie/.test(line)) otherStorage.push(`${where} ${line.trim().slice(0, 160)}`);
+      // Browser Cookie Store API only (window./globalThis./self. prefix or a bare cookieStore.get/set/...
+      // call); vinext's server-side next/headers shim has an unrelated local variable named cookieStore.
+      if (/\blocalStorage\b|\bindexedDB\b|document\.cookie|\b(?:window|globalThis|self)\.cookieStore\b|(?<![\w.$])cookieStore\.(?:get|getAll|set|delete)\(/.test(line)) otherStorage.push(`${where} ${line.trim().slice(0, 160)}`);
       if (/sessionStorage/.test(line)) sessionLines.push(`${where} ${line.trim().slice(0, 160)}`);
       for (const match of line.matchAll(/sessionStorage\.(?:setItem|getItem|removeItem)\(\s*["'`]([^"'`]+)["'`]/g)) literalKeys.add(match[1]);
     });
