@@ -2,8 +2,8 @@
 
 **Purpose:** Provide a controlled review packet for the five “Continue Beyond the Screen” caregiver activities.  
 **Release state:** Draft / unpublished. This pack is for review only; it is not an approval or release authorisation.  
-**Review baseline:** `stage9b/continue-beyond-screen`; owner-confirmed educator and EN/ID/AR language reviews recorded 10 Dec 2026.  
-**Important:** Review the source files at the same branch revision. If content changes, record the new commit and repeat affected reviews.
+**Review baseline (from 18 Dec 2026):** [RC1](RC1_REVIEW_BASELINE.md), application commit `6163d64497669d166513af660ae79fec373278a6`, review preview https://educator-preview.novakidz.pages.dev (see the RC1 baseline for access). Earlier baseline: `stage9b/continue-beyond-screen` with owner-confirmed educator and EN/ID/AR language reviews recorded 10 Dec 2026 (historical).  
+**Important:** Review the source files at the RC1 commit. If content changes, record the new commit and repeat affected reviews.
 
 ## 1. What reviewers are being asked to assess
 
