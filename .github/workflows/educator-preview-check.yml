@@ -1,0 +1,44 @@
+# EDUCATOR PREVIEW BRANCH ONLY. Never merge. Runs the exact Pages build script and tests its
+# output (public-site): file allowlist, then the child-first and static-only suites. No deploy.
+name: Educator preview output check (do not merge)
+
+on:
+  push:
+    branches:
+      - educator-preview
+
+permissions:
+  contents: read
+
+jobs:
+  preview-output:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Run the Pages build script
+        run: node scripts/build-public-site.mjs
+      - name: Published files must match the allowlist exactly
+        run: |
+          cd public-site
+          find . -type f -not -path './_next/*' | sed 's#^\./##' | sort > /tmp/actual.txt
+          { echo 404.html; echo _headers; echo _redirects
+            for l in en id ar; do for r in play parents platform; do echo "$l/$r.html"; echo "$l/$r.txt"; done; done; } | sort > /tmp/expected.txt
+          diff -u /tmp/expected.txt /tmp/actual.txt
+          echo "_next files:"; find _next -type f | sort
+          test -z "$(find _next -type f -not -path '_next/static/*')"
+          echo "total files: $(find . -type f | wc -l)"
+      - name: Install Chromium
+        working-directory: poc/nextjs-vinext
+        run: npx playwright install --with-deps chromium
+      - name: Test the published output
+        working-directory: poc/nextjs-vinext
+        run: npx playwright test -c static-export-test/playwright.static.config.ts
+        env:
+          CI: true
+          EXPORT_DIR: ${{ github.workspace }}/public-site
