@@ -5,7 +5,7 @@ import { extname, join, normalize } from "node:path";
 
 const root = process.argv[2];
 const port = Number(process.argv[3] ?? 4173);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".txt": "text/plain", ".rsc": "text/x-component", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".png": "image/png", ".woff2": "font/woff2" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".txt": "text/plain; charset=utf-8", ".rsc": "text/x-component", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".png": "image/png", ".woff2": "font/woff2" };
 const isFile = async (p) => { try { return (await stat(p)).isFile(); } catch { return false; } };
 
 createServer(async (req, res) => {
