@@ -34,12 +34,14 @@ jobs:
         run: npx vinext build 2>&1 | tee static-build.log
       - name: Locate export output
         run: |
-          for d in out dist/client dist; do
-            if [ -f "$d/en/play.html" ] || [ -f "$d/en/play/index.html" ]; then echo "EXPORT_DIR=$PWD/$d" >> "$GITHUB_ENV"; echo "export dir: $d"; break; fi
-          done
-          echo "--- html files ---"; find out dist -name '*.html' 2>/dev/null | sort | head -60
-          echo "--- server-side files in export? ---"; find out dist -name '*.js' -path '*server*' 2>/dev/null | head -5
-          test -n "$(grep EXPORT_DIR "$GITHUB_ENV" || true)"
+          echo "--- html files outside node_modules ---"
+          find . -name '*.html' -not -path './node_modules/*' | sort | head -80
+          f=$(find . -path ./node_modules -prune -o \( -path '*/en/play.html' -o -path '*/en/play/index.html' \) -print | head -1)
+          echo "match: $f"
+          test -n "$f"
+          d=$(echo "$f" | sed -E 's#/en/play(\.html|/index\.html)$##')
+          echo "EXPORT_DIR=$PWD/${d#./}" >> "$GITHUB_ENV"
+          echo "export dir: $d"; du -sh "$d"; find "$d" -type f | sed "s#^$d/##" | sort | head -120
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Test the export from static files only
