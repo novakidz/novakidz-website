@@ -80,6 +80,15 @@ Automated evidence is limited to the checks below. It does not establish WCAG co
 
 - [ ] Confirm the intended launch jurisdictions and obtain qualified local privacy/legal review for each.
 - [ ] Review child-data flows, cookies, analytics, hosting logs, retention, access and deletion across the full deployed system—not only the activity component state.
+- [ ] Clear or reject the framework storage exception below.
+
+**Framework storage exception. Owner-approved 18 Dec 2026, conditional; NOT cleared for release.** NovaKidz code uses no browser storage. The vinext 1.4.7 framework (verified at source tag `vinext@1.4.7`) uses tab-scoped `sessionStorage` for two reload-loop guards:
+
+- `__vinext_rsc_initial_reload__`: removed on every successful page load. It is set only when the first page-data request fails. The value is the page path plus query string (for example `/en/play`). It is cleared on the next successful load or after the single retry.
+- `__vinext_hard_navigation_target__`: removed on every successful page load. It is set only when the framework falls back to a full-page navigation. The value is the full target URL, including query string and fragment.
+
+NovaKidz builds no URLs with query strings, and no child input reaches the URL. However, a visitor's arrival link could carry query parameters (for example campaign tags), and on those error paths they would be held in that tab's `sessionStorage`. The mechanism does not send them anywhere, and they are normally cleared when the tab closes. There is no localStorage, cookie, cookieStore or IndexedDB use. CI enforces these limits (`child-first-activities` and `framework-storage` tests) and pins vinext 1.4.7, so an upgrade forces re-review. Privacy/legal clearance is required. Do not describe the app as using zero browser storage.
+
 - [ ] Confirm data-controller/operator roles, notices, parental consent/age-assurance requirements where applicable, vendor terms and incident handling.
 - [ ] Complete asset-by-asset provenance and usage-rights records.
 - [ ] Complete production architecture, authentication, security, dependency/licence, backup, monitoring, incident-response and rollback review.
