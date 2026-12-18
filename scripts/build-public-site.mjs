@@ -4,7 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const output = path.join(root, "public-site");
 
-const publicFiles = ["index.html", "404.html", "robots.txt", "sitemap.xml"];
+const publicFiles = ["index.html", "404.html", "privacy.html", "robots.txt", "sitemap.xml"];
 const publicAssets = [
   "banner-ar.jpg",
   "banner-id.png",
