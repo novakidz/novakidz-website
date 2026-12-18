@@ -7,9 +7,10 @@
 ## 1. Review baseline and scope
 
 - Repository: `novakidz/novakidz-website`
-- Review branch: `stage9b/continue-beyond-screen`
-- Pull request: [#18 — Stage 9B](https://github.com/novakidz/novakidz-website/pull/18)
-- Review the exact branch revision and record its full commit SHA: ____________________
+- Release candidate: **RC1**, application commit `6163d64497669d166513af660ae79fec373278a6` ([RC1 baseline](RC1_REVIEW_BASELINE.md))
+- Review preview: https://educator-preview.novakidz.pages.dev (Access login; your own email is added by the owner)
+- Review branch: `stage9b/continue-beyond-screen` (pointer branch `rc/novakidz-rc1`); Stage 9B pull request: [#18](https://github.com/novakidz/novakidz-website/pull/18)
+- Record the commit SHA you reviewed (expected: `6163d64…`) and the preview deployment ID: ____________________
 - Review all five activities in English, Indonesian and Arabic, including the full idea, preparation, materials, steps, alternatives, safety notes and reflection prompts.
 - Review the actual caregiver-facing experience, not only this brief or the activity summaries.
 

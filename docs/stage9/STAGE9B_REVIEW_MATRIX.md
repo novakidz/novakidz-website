@@ -3,6 +3,7 @@
 **Release state:** Draft / not approved / not published  
 **Content baseline:** Stage 9B caregiver-guide content on `stage9b/continue-beyond-screen`; translation-review note recorded in commit `771bf2e6736993db48f084be59dc006bb436fbdb`.  
 **Engineering checkpoint:** Owner-reported successful build and full Chromium Playwright suite on 10 Dec 2026, commit `1208229e8c9a75ce3d835138494571765fbc7371`, workflow [#48388836479](https://github.com/novakidz/novakidz-website/actions/runs/48388836479).  
+**Current review baseline (18 Dec 2026):** [RC1](RC1_REVIEW_BASELINE.md), application commit `6163d64497669d166513af660ae79fec373278a6`; post-merge CI run [50255824251](https://github.com/novakidz/novakidz-website/actions/runs/50255824251) passed 113/113. The baseline and checkpoint lines above are historical.  
 **Rule:** Engineering CI, owner confirmation and human release approvals are separate evidence. Nothing in this matrix authorises publication, merge or production deployment.
 
 ## 1. Owner-reported reviews — current content baseline

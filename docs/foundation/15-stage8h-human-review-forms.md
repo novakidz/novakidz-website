@@ -1,10 +1,10 @@
 # Stage 8H — Human Review Forms and Evidence Templates
 
 **Status:** Prepared for independent review; no review has been performed or approved by this document.  
-**Branch:** `stage8/educational-content-foundation`  
-**PR:** #14 — draft, open, unmerged  
-**Preview:** https://preview-8.novakidz55.workers.dev/en/platform  
-**Scope:** Five exposed draft activities for ages 2–5.
+**Current release candidate (18 Dec 2026):** RC1, application commit `6163d64497669d166513af660ae79fec373278a6`. Baseline, access and status: [`docs/stage9/RC1_REVIEW_BASELINE.md`](../stage9/RC1_REVIEW_BASELINE.md).  
+**Review preview:** https://educator-preview.novakidz.pages.dev (Cloudflare Access login with your own email).  
+**Scope:** Five draft activities for ages 2–5, English / Indonesian / Arabic.  
+*Historical:* these forms were first prepared for `stage8/educational-content-foundation` (PR #14) and the `preview-8` Worker, which was taken offline on 17 Dec 2026. Do not use that address.
 
 ## 1. Review control sheet
 
@@ -12,14 +12,14 @@ Complete this sheet separately for every review. Do not combine reviewers' opini
 
 | Field | Record |
 |---|---|
-| Review type | Educator / Safeguarding / Accessibility / Localization / Media rights |
+| Review type | Educator / Safeguarding / Accessibility / Localization (Indonesian / Arabic) / Media rights |
 | Reviewer name | |
 | Role and organisation (if consented) | |
 | Relevant qualifications / experience | |
 | Independence and conflicts of interest | |
 | Review date and time (with timezone) | |
 | Preview URL | |
-| Exact Preview Worker version | |
+| Preview deployment ID (Cloudflare Pages) | |
 | Application commit reviewed | |
 | Browser, OS and device(s) | |
 | Activities / routes reviewed | |
@@ -183,6 +183,19 @@ I'm seeking an independent accessibility assessment of an isolated web prototype
 Please identify the standard/version and assistive technology/browser/device combinations used, criteria tested, defects with reproducible evidence, areas not assessed, and retest results. Automated browser tests are available as supporting evidence but are not being represented as certification.
 
 The prototype remains unpublished and no production release is authorised.
+
+Thank you.
+
+### Language reviewer (Indonesian or Arabic)
+Subject: Independent language review request — NovaKidz early-years activities (Indonesian / Arabic)
+
+Hello,
+
+I'm seeking an independent review of the Indonesian [or Arabic] text and spoken narration in five draft learning activities for children aged 2–5. Please check that the wording is natural, age-appropriate and accurate. Please also check that the narration (the device's built-in voice) is understandable and, for Arabic, that the right-to-left layout reads correctly. Please also confirm whether the word used for "frustrated" (Indonesian "Kesal", Arabic "منزعج") reads as *frustrated* rather than *angry*.
+
+The review uses a protected preview. No child testing or child/family data collection is requested. Please provide written findings with suggested corrections, your relevant qualifications and any conflicts of interest.
+
+The activities remain unpublished drafts.
 
 Thank you.
 

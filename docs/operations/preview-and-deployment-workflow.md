@@ -82,6 +82,8 @@ The following live Cloudflare control-plane state was checked for the connected 
 - Pages build command: `exit 0`; destination directory: repository root (`.`).
 - Canonical production deployment is a separate `main` deployment. The Pages preview generated from the Stage 8 branch is not the intended running vinext application preview; do not use it as a substitute for Preview 8.
 
+> **Superseded, 17–18 Dec 2026.** The `preview-8` Worker was taken offline on 17 Dec 2026, and Worker deploy steps were removed from the stage workflows. Cloudflare Access now protects every `*.novakidz.pages.dev` preview, so the Access statements below are out of date. The current review preview for release candidate RC1 is https://educator-preview.novakidz.pages.dev (a static export; see `docs/stage9/RC1_REVIEW_BASELINE.md`). The section below is kept as a historical record.
+
 ### Isolated application Worker
 
 - Dedicated Worker name: `preview-8`.
