@@ -1,0 +1,65 @@
+name: NovaKidz Stage 7 product experience checks
+
+on:
+  push:
+    branches: [stage7/product-experience-foundation]
+    paths:
+      - "poc/nextjs-vinext/**"
+      - ".github/workflows/novakidz-stage7.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novakidz-stage7-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-runtime-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: poc/nextjs-vinext
+    steps:
+      - name: Check out Stage 7
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build production Worker bundle
+        run: npm run build:vinext
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run local Worker and browser tests
+        run: npm run test:e2e
+        env:
+          CI: true
+
+      - name: Set isolated preview Worker name
+        if: success()
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            node -e "const fs=require('node:fs'); const p='.cloudflare/output/v1/workers/default/worker.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.name='preview-7'; fs.writeFileSync(p, JSON.stringify(c));"
+          else
+            echo "CLOUDFLARE_API_TOKEN is not configured; deployment will be skipped."
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Deploy isolated Preview 7 Worker
+        if: success()
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            npx cf deploy --prebuilt --mode production
+          else
+            echo "Skipping deployment because CLOUDFLARE_API_TOKEN is missing."
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: de9ae5e9d173cd55f731cfecb3c27219

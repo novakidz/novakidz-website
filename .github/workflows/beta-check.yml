@@ -1,0 +1,42 @@
+# BETA BRANCH. Runs the exact Pages build script, checks the published file list, then smoke-tests it.
+name: Beta build check
+
+on:
+  push:
+    branches:
+      - beta/id-en
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  beta-output:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: poc/nextjs-vinext/package-lock.json
+      - name: Run the Pages build script
+        run: node scripts/build-public-site.mjs
+      - name: Published files must match the allowlist exactly
+        run: |
+          cd public-site
+          find . -type f -not -path './_next/*' -not -path './assets/*' | sed 's#^\./##' | sort > /tmp/actual.txt
+          printf '%s\n' 404.html _headers content/home.json en/play.html en/play.txt index.html privacy.html robots.txt sitemap.xml | sort > /tmp/expected.txt
+          diff -u /tmp/expected.txt /tmp/actual.txt
+          grep -q 'X-Robots-Tag: noindex' _headers
+          echo "total files: $(find . -type f | wc -l)"
+      - name: Install Chromium
+        working-directory: poc/nextjs-vinext
+        run: npx playwright install --with-deps chromium
+      - name: Smoke-test the published output
+        working-directory: poc/nextjs-vinext
+        run: npx playwright test -c static-export-test/beta.config.ts
+        env:
+          CI: true
+          EXPORT_DIR: ${{ github.workspace }}/public-site

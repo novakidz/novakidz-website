@@ -1,17 +1,18 @@
 # Hosting Compatibility Proof of Concept
 
-**Status:** Test plan only — no application scaffold, dependencies, database, or deployment created.
+**Status:** Partial application-runtime proof of concept; hosting decision remains open.  
+**Scope:** Isolated Next.js/vinext application in `poc/nextjs-vinext/`, deployed only to the dedicated Preview 8 Worker. No production application, database, authentication or child data is connected.
 
 ## 1. Objective
 
-Choose a hosting path for the future NovaKidz learning application using evidence from a small, disposable compatibility test. The existing public website and its Cloudflare Pages deployment must remain untouched.
+Evaluate whether the new NovaKidz application can run on Cloudflare Workers using vinext, while preserving the existing public website and its deployment. This is an incremental compatibility test, not a production architecture decision.
 
 ## 2. Candidates
 
 | Candidate | Role in evaluation | Important caveat |
 |---|---|---|
-| Cloudflare Workers + vinext | Primary Cloudflare candidate for a new full-stack Next.js app | Cloudflare currently recommends vinext for new Next.js apps on Workers, but documents it as beta; compatibility must be demonstrated |
-| Vercel + standard Next.js | Baseline/reference deployment | Compare operational simplicity, preview workflow, cost, and required services |
+| Cloudflare Workers + vinext | Current isolated proof-of-concept candidate | Cloudflare documents vinext as beta; compatibility and operational suitability must be demonstrated |
+| Vercel + standard Next.js | Baseline/reference deployment | Must be compared using the same representative feature set, cost assumptions and operational criteria |
 | Cloudflare Workers + OpenNext | Fallback only if a concrete vinext compatibility gap requires it | Cloudflare positions OpenNext mainly for maintaining existing OpenNext apps and recommends vinext for new projects |
 
 Official references:
@@ -19,53 +20,54 @@ Official references:
 - https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/
 - https://developers.cloudflare.com/workers/static-assets/migration-guides/vercel-to-workers/nextjs/
 
-## 3. Keep the test isolated
+## 3. Isolation and deployment boundaries
 
-- Create a separate proof-of-concept repository or isolated application directory only after implementation approval.
-- Use synthetic test data only. Never use real child or family data.
-- Use a separate Supabase test project if Supabase is included.
-- Store credentials only in the platform's secret manager; never commit secrets.
-- Deploy only to provider-generated preview addresses.
-- Do not modify the current Pages project, its production branch, DNS, or custom domains.
-- Do not build production features or migrate the public site during this test.
+- The POC lives under `poc/nextjs-vinext/` on the Stage 8 feature branch.
+- Preview deployment uses the dedicated Worker name `preview-8`.
+- Stage 6 and Stage 7 use separate Worker names; do not reuse or repurpose them for production.
+- The pull-request validation workflow builds and runs tests locally; it does not deploy.
+- The Stage 8 branch workflow deploys only to the Preview 8 Worker after successful build and browser tests.
+- Synthetic content only. No real child or family data.
+- No changes to the existing public website's root `index.html`, custom domains, DNS, production database or production application settings as part of this POC.
+- No production deployment or cutover is authorised by this proof of concept.
 
-## 4. Minimum test application
+## 4. What has actually been tested
 
-Build only the smallest representative vertical slice:
+The current POC includes:
+- Next.js App Router-style route structure and localised environment routes.
+- React Server Component rendering and client hydration.
+- A streaming SSR test route.
+- A synthetic health endpoint.
+- Platform, Play, Parents and Admin prototype routes.
+- English, Arabic and Indonesian locale handling, including basic RTL direction.
+- Interactive Learning Room and activity prototypes.
+- Playwright browser tests against a locally built Worker.
+- Build and preview deployment to the isolated Preview 8 Worker.
 
-1. A public landing route.
-2. A protected parent route with sign-in and sign-out.
-3. A server-rendered page that reads a synthetic family record.
-4. A server route/handler that performs one authenticated, validated write.
-5. A child-facing route with a scoped, non-sensitive demo profile.
-6. One simple activity screen that records a synthetic learning event.
-7. A small media asset and responsive image handling.
+These results establish a useful first runtime slice. They do **not** establish full Next.js feature compatibility or production readiness.
 
-No payment processing, real child profiles, analytics tracking, messaging, AI features, or production content management in this proof of concept.
+## 5. Compatibility tests still required
 
-## 5. Compatibility tests
+| Area | Current evidence | Remaining work |
+|---|---|---|
+| App Router | Prototype routes render and route tests pass | Test loading/error boundaries, dynamic rendering and the exact features planned for production |
+| React Server Components | SSR, hydration and streaming checks exist | Broader compatibility and regression coverage |
+| Supabase SSR/Auth | Not connected | Test cookies, PKCE callback, session refresh, sign-in/out and revocation in a separate synthetic-data project |
+| Database security | No database connected | Implement schema, grants and RLS; prove cross-family reads/writes are denied |
+| Route Handlers | Synthetic health endpoint exists | Test authenticated, validated reads and writes and error handling |
+| Middleware/proxy | Not established as a security boundary | Test protected-route enforcement and bypass attempts |
+| Runtime compatibility | Worker build and local browser tests exist | Audit Node API compatibility, limits, timeouts and production observability |
+| Media | Placeholder only | Test image delivery, caching, upload and private asset access |
+| Preview workflow | Dedicated Preview 8 deployment exists | Test rollback, concurrent deployments, secret scope and branch protections |
+| Operations | Not established | Test logs, error reporting, backups, restore, incident response and rollback |
+| Performance | No comparative benchmark | Measure mobile load, server response and interaction in intended launch markets |
+| Cost | No validated estimate | Model pilot and growth scenarios across candidates |
 
-| Area | What must pass |
-|---|---|
-| Next.js App Router | Layouts, nested routes, loading/error states |
-| React Server Components | Server rendering and client interaction behave correctly |
-| Supabase SSR/Auth | Cookie handling, PKCE callback, session refresh, sign-in/out |
-| Database security | Row Level Security blocks cross-family reads and writes |
-| Route Handlers | Authenticated read/write, validation, error handling |
-| Middleware/proxy | Protected routes cannot be bypassed |
-| Runtime compatibility | No unsupported Node APIs or hidden platform assumptions |
-| Media | Image delivery, caching, and upload strategy are viable |
-| Preview workflow | PR/branch preview builds reliably without touching production |
-| Operations | Logs, error visibility, rollback, backups, and secrets management |
-| Performance | Mobile load, server response, and interaction responsiveness |
-| Cost | Expected cost at pilot scale and realistic growth scenarios |
-
-Security tests must include unauthenticated access, expired sessions, a user attempting to access another family's records, and a child-scoped session attempting a parent-only action.
+Security testing must include unauthenticated access, expired/revoked sessions, cross-family access attempts and child-scoped sessions attempting parent-only actions.
 
 ## 6. Decision method
 
 Score each candidate from 1–5 against:
-
 - Compatibility and reliability: 25%
 - Security and Supabase integration: 20%
 - Preview/deployment workflow: 15%
@@ -78,15 +80,16 @@ A platform must pass every security-critical test before its weighted score is c
 
 ## 7. Exit criteria
 
-The proof of concept is complete only when:
-
-- The same minimal feature set has been tested on the viable candidates.
+The hosting proof of concept is complete only when:
+- The same representative feature set has been tested on viable candidates.
 - All security-critical tests pass.
 - Known compatibility gaps and workarounds are documented.
-- Preview and rollback procedures are demonstrated.
-- A cost estimate is documented with assumptions.
-- A recommendation is presented for approval before production architecture is locked.
+- Preview, secret handling and rollback procedures are demonstrated.
+- Performance and cost estimates are documented with assumptions.
+- A recommendation is presented for owner approval before production architecture is locked.
 
 ## 8. Current decision
 
-No hosting provider is selected yet. The current evidence makes Workers + vinext the Cloudflare candidate worth testing first, not an automatic final decision. The test must account for vinext's beta status and compare it with standard Next.js hosting. The existing static site remains on its current deployment throughout.
+**No hosting provider is selected.** Workers + vinext has passed an initial application-runtime and preview-deployment slice, so it is a credible candidate for further testing—not an automatic final choice. The beta status and missing Supabase/security/operations tests remain material limitations. Compare it with standard Next.js hosting before committing the production architecture.
+
+The existing public website remains on its current deployment throughout this evaluation.
