@@ -8,7 +8,7 @@
 
 ## 1. Decision summary
 
-None of the five activities is ready for child-facing publication or can be described as educator-validated. All five have draft review states; English is draft, Arabic and Indonesian are not started, and every listed media asset has rights pending.
+None of the five activities is ready for child-facing publication or can be described as educator-validated. All five have draft review states. EN/AR/ID copy exists for the five launch activities; the owner reviewed it on 10 Dec (not independent); no locale is approved. Every listed media asset has rights pending.
 
 | Activity | Pillar | Desktop decision | Main reason |
 |---|---|---|---|

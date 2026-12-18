@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import type { Locale } from "../lib/i18n";
+import type { AgeBand } from "../lib/learning-catalogue";
 import { ActivityExplorer } from "./activity-explorer";
+import { ContinueBeyondScreen } from "./continue-beyond-screen";
 
 type Topic = "abc" | "numbers" | "colours" | "animals" | "shapes";
 type LearningLocale = "en" | "ar" | "id";
-type LearningAgeBand = "2-3" | "3-4" | "4-5" | "6-8" | "9-12";
 type Tile = { symbol: string; label: string; detail?: string; colour?: string; shape?: string };
 
 const topicLabels: Record<Locale, Record<Topic, string>> = {
@@ -18,8 +19,7 @@ const topicLabels: Record<Locale, Record<Topic, string>> = {
 const interfaceCopy: Record<Locale, {
   title: string; intro: string; language: string; choose: string; selected: string; step: string; previous: string; next: string;
   languages: Record<LearningLocale, string>; topicsLabel: string; numberLabel: string;
-  ageSettings: string; ageGroup: string; ageSettingsNote: string; ageBands: Record<LearningAgeBand, string>;
-  ageUnavailableTitle: string; ageUnavailable: string;
+  ageSettings: string; ageGroup: string; ageSettingsNote: string; ageBands: Record<AgeBand, string>;
 }> = {
   en: {
     title: "Learning room", intro: "Little steps, big discoveries. Choose something to explore.",
@@ -27,9 +27,7 @@ const interfaceCopy: Record<Locale, {
     languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Learning topics", numberLabel: "Number",
     ageSettings: "Grown-up settings", ageGroup: "Child's age group",
     ageSettingsNote: "This preview setting is not identity verification and is not saved to a child profile.",
-    ageBands: { "2-3": "Ages 2–3", "3-4": "Ages 3–4", "4-5": "Ages 4–5", "6-8": "Ages 6–8", "9-12": "Ages 9–12" },
-    ageUnavailableTitle: "More age groups are on the way",
-    ageUnavailable: "Activities for this age group are not available yet. The current learning experience is designed for ages 2–5. Choose an age group from 2–5 to explore the available activities.",
+    ageBands: { "2-3": "Ages 2–3", "3-4": "Ages 3–4", "4-5": "Ages 4–5" },
   },
   ar: {
     title: "غرفة التعلّم", intro: "خطوات صغيرة واكتشافات كبيرة. اختر موضوعاً لاستكشافه.",
@@ -37,9 +35,7 @@ const interfaceCopy: Record<Locale, {
     languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "موضوعات التعلّم", numberLabel: "العدد",
     ageSettings: "إعدادات الكبار", ageGroup: "الفئة العمرية للطفل",
     ageSettingsNote: "هذا إعداد تجريبي، وليس تحققاً من هوية الوالدين، ولا يُحفظ في ملف للطفل.",
-    ageBands: { "2-3": "من ٢ إلى ٣ سنوات", "3-4": "من ٣ إلى ٤ سنوات", "4-5": "من ٤ إلى ٥ سنوات", "6-8": "من ٦ إلى ٨ سنوات", "9-12": "من ٩ إلى ١٢ سنة" },
-    ageUnavailableTitle: "المزيد من الفئات العمرية قادم",
-    ageUnavailable: "لا تتوفر أنشطة لهذه الفئة العمرية بعد. تجربة التعلّم الحالية مصممة للأطفال من عمر سنتين إلى خمس سنوات. اختر فئة من عمر سنتين إلى خمس سنوات لاستكشاف الأنشطة المتاحة.",
+    ageBands: { "2-3": "من ٢ إلى ٣ سنوات", "3-4": "من ٣ إلى ٤ سنوات", "4-5": "من ٤ إلى ٥ سنوات" },
   },
   id: {
     title: "Ruang Belajar", intro: "Langkah kecil, penemuan besar. Pilih sesuatu untuk dijelajahi.",
@@ -47,9 +43,7 @@ const interfaceCopy: Record<Locale, {
     languages: { en: "English", ar: "العربية", id: "Bahasa Indonesia" }, topicsLabel: "Topik belajar", numberLabel: "Angka",
     ageSettings: "Pengaturan Orang Dewasa", ageGroup: "Kelompok usia anak",
     ageSettingsNote: "Pengaturan pratinjau ini bukan verifikasi identitas orang tua dan tidak disimpan ke profil anak.",
-    ageBands: { "2-3": "Usia 2–3 tahun", "3-4": "Usia 3–4 tahun", "4-5": "Usia 4–5 tahun", "6-8": "Usia 6–8 tahun", "9-12": "Usia 9–12 tahun" },
-    ageUnavailableTitle: "Kelompok usia lainnya sedang disiapkan",
-    ageUnavailable: "Aktivitas untuk kelompok usia ini belum tersedia. Pengalaman belajar saat ini dirancang untuk anak usia 2–5 tahun. Pilih kelompok usia 2–5 tahun untuk menjelajahi aktivitas yang tersedia.",
+    ageBands: { "2-3": "Usia 2–3 tahun", "3-4": "Usia 3–4 tahun", "4-5": "Usia 4–5 tahun" },
   },
 };
 
@@ -112,7 +106,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
   const [learningLocale, setLearningLocale] = useState<LearningLocale>(locale);
   const [selected, setSelected] = useState<string | null>(null);
   const [letterStep, setLetterStep] = useState(0);
-  const [ageBand, setAgeBand] = useState<LearningAgeBand>("4-5");
+  const [ageBand, setAgeBand] = useState<AgeBand>("4-5");
   const copy = interfaceCopy[locale];
   const allTiles = useMemo(() => getTiles(topic, learningLocale), [topic, learningLocale]);
   const ageTiles = useMemo(() => {
@@ -125,7 +119,6 @@ export function LearningRoom({ locale }: { locale: Locale }) {
   const lettersPerStep = 6;
   const totalLetterSteps = Math.ceil(ageTiles.length / lettersPerStep);
   const tiles = topic === "abc" ? ageTiles.slice(letterStep * lettersPerStep, (letterStep + 1) * lettersPerStep) : ageTiles;
-  const ageBandSupported = ageBand === "2-3" || ageBand === "3-4" || ageBand === "4-5";
 
   function changeTopic(next: Topic) {
     setTopic(next);
@@ -133,7 +126,7 @@ export function LearningRoom({ locale }: { locale: Locale }) {
     setLetterStep(0);
   }
 
-  function changeAgeBand(next: LearningAgeBand) {
+  function changeAgeBand(next: AgeBand) {
     setAgeBand(next);
     setSelected(null);
     setLetterStep(0);
@@ -160,51 +153,43 @@ export function LearningRoom({ locale }: { locale: Locale }) {
         <div className="age-settings-panel">
           <label>
             <span>{copy.ageGroup}</span>
-            <select value={ageBand} onChange={(event) => changeAgeBand(event.target.value as LearningAgeBand)}>
-              {(["2-3", "3-4", "4-5", "6-8", "9-12"] as const).map((item)=><option key={item} value={item}>{copy.ageBands[item]}</option>)}
+            <select value={ageBand} onChange={(event) => changeAgeBand(event.target.value as AgeBand)}>
+              {(["2-3", "3-4", "4-5"] as const).map((item)=><option key={item} value={item}>{copy.ageBands[item]}</option>)}
             </select>
           </label>
           <p>{copy.ageSettingsNote}</p>
         </div>
       </details>
-      {ageBandSupported ? (
-        <>
-          <div className="learning-tabs" role="tablist" aria-label={copy.topicsLabel}>
-            {(["abc","numbers","colours","animals","shapes"] as const).map((item)=>(
-              <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)} onKeyDown={(event)=>{ if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return; event.preventDefault(); const tabs=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []); const current=tabs.indexOf(event.currentTarget); const rtl=locale==="ar"; const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key===(rtl?"ArrowLeft":"ArrowRight")?1:-1)+tabs.length)%tabs.length; tabs[next]?.focus(); tabs[next]?.click(); }}>
-                {topicLabels[locale][item]}
-              </button>
-            ))}
-          </div>
-          {topic === "abc" && <div className="letter-stepper" aria-label={copy.step}>
-            <span className="letter-step-count">{copy.step} {letterStep + 1} / {totalLetterSteps}</span>
-            <div className="letter-step-actions">
-              <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.max(0, step - 1)); setSelected(null); }} disabled={letterStep === 0}>{copy.previous}</button>
-              <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.min(totalLetterSteps - 1, step + 1)); setSelected(null); }} disabled={letterStep === totalLetterSteps - 1}>{copy.next}</button>
-            </div>
-          </div>}
-          <div className="learning-selection" aria-live="polite" aria-atomic="true">
-            {selected ? <>{copy.selected}: <strong>{selected}</strong> ✨</> : copy.choose}
-          </div>
-          <div id="learning-tiles" className="learning-tiles" role="tabpanel" aria-labelledby={`learning-tab-${topic}`} lang={learningLocale} dir={learningLocale==="ar"?"rtl":"ltr"}>
-            {tiles.map((tile,index)=>(
-              <button className={`learning-tile${selected===tile.label?" is-selected":""}`} type="button" key={`${topic}-${index}`} aria-pressed={selected===tile.label} onClick={()=>setSelected(tile.label)}>
-                {topic==="colours" ? <span className="learning-colour" style={{backgroundColor:tile.colour}} aria-hidden="true"/> :
-                 topic==="shapes" ? <span className={`learning-shape ${tile.shape}`} aria-hidden="true"/> :
-                 <span className={`learning-symbol${topic==="abc"?" is-letter":""}`} aria-hidden="true">{tile.symbol}</span>}
-                <span className="learning-tile-label">{tile.label}</span>
-                {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${copy.numberLabel} ${numberSymbols[learningLocale][index]}`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
-              </button>
-            ))}
-          </div>
-          <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
-        </>
-      ) : (
-        <div className="age-unavailable" role="status">
-          <h3>{copy.ageUnavailableTitle}</h3>
-          <p>{copy.ageUnavailable}</p>
+        <div className="learning-tabs" role="tablist" aria-label={copy.topicsLabel}>
+          {(["abc","numbers","colours","animals","shapes"] as const).map((item)=>(
+            <button key={item} type="button" role="tab" id={`learning-tab-${item}`} aria-selected={topic===item} aria-controls="learning-tiles" tabIndex={topic===item?0:-1} onClick={()=>changeTopic(item)} onKeyDown={(event)=>{ if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return; event.preventDefault(); const tabs=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []); const current=tabs.indexOf(event.currentTarget); const rtl=locale==="ar"; const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(current+(event.key===(rtl?"ArrowLeft":"ArrowRight")?1:-1)+tabs.length)%tabs.length; tabs[next]?.focus(); tabs[next]?.click(); }}>
+              {topicLabels[locale][item]}
+            </button>
+          ))}
         </div>
-      )}
+        {topic === "abc" && <div className="letter-stepper" aria-label={copy.step}>
+          <span className="letter-step-count">{copy.step} {letterStep + 1} / {totalLetterSteps}</span>
+          <div className="letter-step-actions">
+            <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.max(0, step - 1)); setSelected(null); }} disabled={letterStep === 0}>{copy.previous}</button>
+            <button type="button" className="letter-step-button" onClick={() => { setLetterStep((step) => Math.min(totalLetterSteps - 1, step + 1)); setSelected(null); }} disabled={letterStep === totalLetterSteps - 1}>{copy.next}</button>
+          </div>
+        </div>}
+        <div className="learning-selection" aria-live="polite" aria-atomic="true">
+          {selected ? <>{copy.selected}: <strong>{selected}</strong> ✨</> : copy.choose}
+        </div>
+        <div id="learning-tiles" className="learning-tiles" role="tabpanel" aria-labelledby={`learning-tab-${topic}`} lang={learningLocale} dir={learningLocale==="ar"?"rtl":"ltr"}>
+          {tiles.map((tile,index)=>(
+            <button className={`learning-tile${selected===tile.label?" is-selected":""}`} type="button" key={`${topic}-${index}`} aria-pressed={selected===tile.label} onClick={()=>setSelected(tile.label)}>
+              {topic==="colours" ? <span className="learning-colour" style={{backgroundColor:tile.colour}} aria-hidden="true"/> :
+               topic==="shapes" ? <span className={`learning-shape ${tile.shape}`} aria-hidden="true"/> :
+               <span className={`learning-symbol${topic==="abc"?" is-letter":""}`} aria-hidden="true">{tile.symbol}</span>}
+              <span className="learning-tile-label">{tile.label}</span>
+              {topic === "numbers" ? <span className="learning-number-count" role="img" aria-label={`${copy.numberLabel} ${numberSymbols[learningLocale][index]}`}>{Array.from({length:index + 1},(_,dot)=><i key={dot}/>)}</span> : tile.detail && <span className="learning-tile-detail">{tile.detail}</span>}
+            </button>
+          ))}
+        </div>
+        <ActivityExplorer locale={learningLocale} ageBand={ageBand} />
+        <ContinueBeyondScreen locale={learningLocale} ageBand={ageBand} />
     </section>
     </>
   );

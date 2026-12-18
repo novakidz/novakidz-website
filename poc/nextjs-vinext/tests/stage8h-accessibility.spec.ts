@@ -56,7 +56,7 @@ test("counting uses one-to-one apple selection before asking for the total", asy
   await apples.getByRole("button", { name: "Apple 2" }).press("Enter");
   await apples.getByRole("button", { name: "Apple 3" }).press("Enter");
   await expect(page.getByText("Apples counted: 3 / 3")).toBeVisible();
-  await expect(page.getByText("How many apples did we count?")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How many apples did we count?" })).toBeVisible();
 
   await page.getByRole("button", { name: "3", exact: true }).press("Enter");
   await expect(page.getByRole("status").last()).toHaveText("We counted three apples together!");
@@ -65,12 +65,14 @@ test("counting uses one-to-one apple selection before asking for the total", asy
   await expect(page.getByRole("status").last()).toHaveText("Let's touch each apple once and count together again.");
   await page.getByRole("button", { name: "Count the apples again" }).press("Enter");
   await expect(page.getByText("Apples counted: 0 / 3")).toBeVisible();
-  await expect(page.getByText("How many apples did we count?")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "How many apples did we count?" })).toHaveCount(0);
 });
 
 test("seed activity is a controllable still-picture sequence with explicit safety guidance", async ({ page }) => {
   await page.goto("/en/play");
   await page.getByRole("button", { name: "From Seed to Plant" }).click();
+  // Written stage text and safety guidance now live in the grown-up zone (child screens are picture-first).
+  await page.locator('[data-zone="grown-up"] > summary').click();
 
   await expect(page.getByText("A seed contains the beginning of a new plant.")).toBeVisible();
   await expect(page.getByText(/Do not handle loose seeds or small parts/)).toBeVisible();
@@ -125,6 +127,8 @@ test("sound hunt is caregiver-led and does not record or embed media", async ({ 
   await page.locator(".age-settings > summary").click();
   await page.getByLabel("Child's age group").selectOption("2-3");
   await page.getByRole("button", { name: "The Little Sound Hunt" }).click();
+  // Caregiver guidance (including the caregiver-made-sound alternative) is in the grown-up zone.
+  await page.locator('[data-zone="grown-up"] > summary').click();
 
   await expect(page.getByText(/A grown-up can gently make a bird sound/)).toBeVisible();
   await page.getByRole("button", { name: "Bird" }).press("Enter");
@@ -169,27 +173,34 @@ test("Arabic activity groups retain RTL semantics and translated feedback", asyn
 });
 
 
-test("unavailable age groups are not described as reviewed or approved in all interface locales", async ({ page }) => {
-  await page.goto("/en/play");
-  await page.locator(".age-settings > summary").click();
-  await page.getByLabel("Child's age group").selectOption("6-8");
-  const englishNotice = page.getByRole("status");
-  await expect(englishNotice).toContainText("Activities for this age group are not available yet.");
-  await expect(englishNotice).not.toContainText("Reviewed activities");
+test("age selector offers only the three supported bands in every locale", async ({ page }) => {
+  const locales = [
+    { route: "en", label: "Child's age group" },
+    { route: "id", label: "Kelompok usia anak" },
+    { route: "ar", label: "الفئة العمرية للطفل" },
+  ] as const;
 
-  await page.goto("/id/play");
-  await page.locator(".age-settings > summary").click();
-  await page.getByLabel("Kelompok usia anak").selectOption("6-8");
-  const indonesianNotice = page.getByRole("status");
-  await expect(indonesianNotice).toContainText("Aktivitas untuk kelompok usia ini belum tersedia.");
-  await expect(indonesianNotice).not.toContainText("Aktivitas yang telah ditinjau");
+  for (const locale of locales) {
+    await page.goto(`/${locale.route}/play`);
+    await page.locator(".age-settings > summary").click();
+    const age = page.getByLabel(locale.label);
+    await expect(age).toBeVisible();
 
-  await page.goto("/ar/play");
-  await page.locator(".age-settings > summary").click();
-  await page.getByLabel("الفئة العمرية للطفل").selectOption("6-8");
-  const arabicNotice = page.getByRole("status");
-  await expect(arabicNotice).toContainText("لا تتوفر أنشطة لهذه الفئة العمرية بعد.");
-  await expect(arabicNotice).not.toContainText("أنشطة تمت مراجعتها");
+    const options = await age.locator("option").evaluateAll((elements) =>
+      elements.map((element) => ({
+        value: (element as HTMLOptionElement).value,
+        label: element.textContent?.trim() ?? "",
+      }))
+    );
+    expect(options.map((option) => option.value)).toEqual(["2-3", "3-4", "4-5"]);
+    expect(options.map((option) => option.label).join(" ")).not.toMatch(/reviewed|approved/i);
+
+    if (locale.route === "ar") {
+      await expect(page.locator(".locale-frame")).toHaveAttribute("dir", "rtl");
+      await age.selectOption("2-3");
+      await expect(page.locator("#learning-tiles")).toHaveAttribute("dir", "rtl");
+    }
+  }
 });
 
 test("parent-facing prompts clearly state that they are not identity verification in every locale", async ({ page }) => {
