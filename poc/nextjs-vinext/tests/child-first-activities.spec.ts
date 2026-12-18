@@ -29,15 +29,20 @@ async function installProbes(page: Page, options: { speechMs?: number | null } =
     const log = (kind: string) => probe.events.push({ kind, at: performance.now() });
     class FakeUtterance { text: string; lang = ""; rate = 1; pitch = 1; onend: (() => void) | null = null; onerror: (() => void) | null = null; constructor(text: string) { this.text = text; } }
     (window as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance = FakeUtterance;
+    let current: FakeUtterance | null = null;
     Object.defineProperty(window, "speechSynthesis", {
       configurable: true,
       value: {
         speak(u: FakeUtterance) {
           probe.utterances.push({ text: u.text, lang: u.lang });
           log(`speak:${u.text}`);
-          if (speechMs !== null) window.setTimeout(() => { log(`end:${u.text}`); u.onend?.(); }, speechMs);
+          current = u;
+          if (speechMs !== null) window.setTimeout(() => { if (current !== u) return; current = null; log(`end:${u.text}`); u.onend?.(); }, speechMs);
         },
-        cancel() {}, resume() {}, pause() {}, getVoices() { return []; },
+        // Like a real browser: cancelling stops the utterance that is playing and fires its onerror.
+        // "cancel:<text>" is logged only when an utterance was actually cut off.
+        cancel() { const u = current; current = null; if (u) { log(`cancel:${u.text}`); u.onerror?.(); } },
+        resume() {}, pause() {}, getVoices() { return []; },
       },
     });
     class FakeAudioContext {
@@ -261,6 +266,45 @@ test("tapping another control during the Sound Hunt title cancels the queued chi
   const s = soundSequence((await probe(page)).events);
   expect(s.chirps).toBe(0);
   expect(s.question).toBeUndefined();
+});
+
+async function startSoundHuntTitle(page: Page) {
+  await installProbes(page, { speechMs: 1500 });
+  await openPlay(page, "en", "2-3");
+  await page.evaluate(() => { (window as unknown as { __nkProbe: Probe }).__nkProbe.events.length = 0; });
+  await page.locator('.activity-picker button[data-activity="sound"]').click();
+  await expect.poll(async () => soundSequence((await probe(page)).events).titleSpoken).toBeDefined();
+}
+
+async function expectTitleStoppedAndNothingQueued(page: Page) {
+  await page.waitForTimeout(3500);
+  const events = (await probe(page)).events;
+  const s = soundSequence(events);
+  expect(s.titleSpoken, "same document: the title was spoken before the change").toBeDefined();
+  expect(events.map((e) => e.kind), "the title still playing was stopped").toContain(`cancel:${soundTitle}`);
+  expect(s.titleEnded, "the title was not left to finish").toBeUndefined();
+  expect(s.chirps, "no queued chirp").toBe(0);
+  expect(s.question, "no queued question").toBeUndefined();
+}
+
+test("changing the age group during the Sound Hunt title stops it and the queued steps", async ({ page }) => {
+  await startSoundHuntTitle(page);
+  await page.getByLabel("Child's age group").selectOption("3-4");
+  await expectTitleStoppedAndNothingQueued(page);
+});
+
+test("changing the learning language during the Sound Hunt title stops it and the queued steps", async ({ page }) => {
+  await startSoundHuntTitle(page);
+  await page.getByLabel("Learning language").selectOption("id");
+  await expectTitleStoppedAndNothingQueued(page);
+});
+
+test("leaving Play during the Sound Hunt title stops it and the queued steps", async ({ page }) => {
+  await startSoundHuntTitle(page);
+  await page.getByRole("link", { name: "Parents" }).click();
+  await expect(page).toHaveURL(/\/en\/parents$/);
+  await expect(page.locator(".activity-explorer")).toHaveCount(0);
+  await expectTitleStoppedAndNothingQueued(page);
 });
 
 test("counting speaks one number per apple, in order", async ({ page }) => {

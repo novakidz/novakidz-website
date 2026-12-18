@@ -21,6 +21,12 @@ export function setMuted(value: boolean) {
   }
 }
 
+/** Stop any speech that is playing now. Safe to call when nothing is speaking or speech is unsupported. */
+export function stopSpeech() {
+  if (typeof window === "undefined" || !window.speechSynthesis) return;
+  try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+}
+
 export function speak(text: string, locale: Locale) {
   if (muted || typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
   try {

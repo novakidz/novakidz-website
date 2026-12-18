@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "../lib/i18n";
 import type { AgeBand } from "../lib/learning-catalogue";
-import { isMuted, playBirdChirp, setMuted, speak, speakThen } from "../lib/narration";
+import { isMuted, playBirdChirp, setMuted, speak, speakThen, stopSpeech } from "../lib/narration";
 
 type Activity = "sound" | "count" | "garden" | "seed" | "kindness";
 type GardenChoice = "flower" | "tree" | "sun" | "butterfly";
@@ -355,14 +355,17 @@ export function ActivityExplorer({ locale, ageBand }: { locale: Locale; ageBand:
     setKindnessAction(null);
   }, [ageBand]);
 
-  useEffect(() => () => cancelPending(), []);
+  // When the age group or learning language changes, and when this component unmounts,
+  // stop the speech that is playing and drop any queued Sound Hunt step.
+  useEffect(() => () => cancelPending(), [ageBand, locale]);
 
   const visibleActivity = availableActivities.includes(activity) ? activity : (availableActivities[0] ?? "sound");
 
-  /** Stop any queued Sound Hunt step (chirp or question) so it cannot talk over newer speech. */
+  /** Drop any queued Sound Hunt step (chirp or question), then stop the speech playing now. */
   function cancelPending() {
     if (speechTimer.current) { window.clearTimeout(speechTimer.current); speechTimer.current = null; }
     if (cancelSequence.current) { cancelSequence.current(); cancelSequence.current = null; }
+    stopSpeech();
   }
 
   function say(text: string) {
