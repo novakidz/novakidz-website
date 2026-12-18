@@ -9,7 +9,7 @@
 
 The following checks were reported by the project owner on 10 Dec 2026:
 
-- **Educator review:** the owner reported on 10 Dec that the five activities had been reviewed by the owner's sister (reported by the owner as an educator); written, version-tied evidence is pending.
+- **Educator review:** the owner reported on 10 Dec that the five activities had been reviewed by the owner's first cousin (reported by the owner as an educator; corrected 18 Dec 2026, previously recorded as "sister"); written, version-tied evidence is pending.
 - **Language and meaning check:** the owner reported on 10 Dec that they checked all five activities in EN/ID/AR; this was not an independent language review. Written, version-tied evidence is pending.
 - These are owner-reported checks, not independently evidenced approvals. Reviewer identity and qualifications, exact content versions, findings and dated sign-off records remain to be documented.
 - Any material content or translation change requires the affected review to be repeated.
@@ -28,11 +28,11 @@ For auditability, add one row per activity for the educator review and one row p
 
 | Activity | Review type | Reviewer identity / role | Date | Content version or commit | Findings / corrections | Final decision |
 |---|---|---|---|---|---|---|
-| The Little Sound Hunt | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| Count the Fruit | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| Imagine a Garden | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| From Seed to Plant | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
-| A Kindness Moment | Educator | Owner's sister (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| The Little Sound Hunt | Educator | Owner's first cousin (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| Count the Fruit | Educator | Owner's first cousin (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| Imagine a Garden | Educator | Owner's first cousin (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| From Seed to Plant | Educator | Owner's first cousin (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
+| A Kindness Moment | Educator | Owner's first cousin (reported educator); name not recorded | Owner-reported 10 Dec 2026; exact session date not recorded | Record exact reviewed version | Not recorded | Owner-reported 10 Dec; written, version-tied evidence pending |
 
 Language and meaning check: owner-reported on 10 Dec 2026 for EN, ID and AR; it was not an independent language review. The per-activity/per-locale review log (reviewer, qualifications, date, exact version and findings) remains pending.
 
@@ -80,6 +80,15 @@ Automated evidence is limited to the checks below. It does not establish WCAG co
 
 - [ ] Confirm the intended launch jurisdictions and obtain qualified local privacy/legal review for each.
 - [ ] Review child-data flows, cookies, analytics, hosting logs, retention, access and deletion across the full deployed system—not only the activity component state.
+- [ ] Clear or reject the framework storage exception below.
+
+**Framework storage exception. Owner-approved 18 Dec 2026, conditional; NOT cleared for release.** NovaKidz code uses no browser storage. The vinext 1.4.7 framework (verified at source tag `vinext@1.4.7`) uses tab-scoped `sessionStorage` for two reload-loop guards:
+
+- `__vinext_rsc_initial_reload__`: removed on every successful page load. It is set only when the first page-data request fails. The value is the page path plus query string (for example `/en/play`). It is cleared on the next successful load or after the single retry.
+- `__vinext_hard_navigation_target__`: removed on every successful page load. It is set only when the framework falls back to a full-page navigation. The value is the full target URL, including query string and fragment.
+
+NovaKidz builds no URLs with query strings, and no child input reaches the URL. However, a visitor's arrival link could carry query parameters (for example campaign tags), and on those error paths they would be held in that tab's `sessionStorage`. The mechanism does not send them anywhere, and they are normally cleared when the tab closes. vinext's Pages Router shim (`next/router`) also contains `sessionStorage` scroll-restoration code (`__next`, `__next_scroll_*`). NovaKidz does not import `next/router`, and the runtime probes observed no such calls. There is no localStorage, cookie, cookieStore or IndexedDB use. CI enforces these limits (`child-first-activities` and `framework-storage` tests) and pins vinext 1.4.7, so an upgrade forces re-review. Privacy/legal clearance is required. Do not describe the app as using zero browser storage.
+
 - [ ] Confirm data-controller/operator roles, notices, parental consent/age-assurance requirements where applicable, vendor terms and incident handling.
 - [ ] Complete asset-by-asset provenance and usage-rights records.
 - [ ] Complete production architecture, authentication, security, dependency/licence, backup, monitoring, incident-response and rollback review.
@@ -87,6 +96,6 @@ Automated evidence is limited to the checks below. It does not establish WCAG co
 
 ## 6. Release decision
 
-All five activities remain **draft and unpublished**. PR #18 remains **open, draft and unmerged**. No production deployment, activity publication or merge is authorised.
+All five activities remain **draft and unpublished**. PR #18 (Stage 9B into Stage 8) remains **open, draft and unmerged**. PR #28 (child-first remediation into Stage 9B) is **draft and unmerged**. No production deployment, activity publication or merge is authorised.
 
 Release requires documented safeguarding sign-off, manual accessibility results, privacy/legal and operational clearance, resolution of findings, and a separate explicit owner decision. A successful CI run or owner-confirmed content review does not waive these gates.

@@ -77,18 +77,18 @@ For every activity and locale, reviewers should assess:
 ## 5. Sign-off record — educator and language reviews
 
 The project owner has already confirmed:
-- Educator review of all five activities by the owner's sister, who is an educator.
+- Educator review of all five activities by the owner's first cousin, who is an educator (corrected 18 Dec 2026; previously recorded as "sister").
 - EN/ID/AR language and meaning review of all five activities by the project owner, who is fluent in those languages.
 
 These confirmations are recorded in the review matrix. Names and activity-level session dates were not supplied, so this pack does not invent them. Use the rows below to add missing audit details if the reviewers are comfortable supplying them.
 
 | Activity | Educator reviewer / role | Date | Exact commit reviewed | Findings / changes | Decision |
 |---|---|---|---|---|---|
-| The Little Sound Hunt | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| Count the Fruit | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| Imagine a Garden | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| From Seed to Plant | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
-| A Kindness Moment | Owner's sister — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| The Little Sound Hunt | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| Count the Fruit | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| Imagine a Garden | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| From Seed to Plant | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
+| A Kindness Moment | Owner's first cousin — educator; name not recorded | Owner-confirmed 10 Dec 2026; session date not recorded | __________ | __________ | Owner-confirmed complete |
 
 ### Language review log
 
@@ -153,6 +153,13 @@ Record actual devices and assistive technologies; do not tick a check based only
 
 ## 8. Release boundary
 
-All five activities remain draft and unpublished. PR #18 remains open, draft and unmerged. No production deployment, publication or merge is authorised.
+All five activities remain draft and unpublished. PR #18 (Stage 9B into Stage 8) remains open, draft and unmerged. PR #28 (child-first remediation into Stage 9B) is a draft and unmerged. No production deployment, publication or merge is authorised.
+
+**Framework storage exception. Owner-approved 18 Dec 2026, conditional; NOT cleared for release.** NovaKidz code uses no browser storage. The vinext 1.4.7 framework (verified at source tag `vinext@1.4.7`) uses tab-scoped `sessionStorage` for two reload-loop guards:
+
+- `__vinext_rsc_initial_reload__`: removed on every successful page load. It is set only when the first page-data request fails. The value is the page path plus query string (for example `/en/play`). It is cleared on the next successful load or after the single retry.
+- `__vinext_hard_navigation_target__`: removed on every successful page load. It is set only when the framework falls back to a full-page navigation. The value is the full target URL, including query string and fragment.
+
+NovaKidz builds no URLs with query strings, and no child input reaches the URL. However, a visitor's arrival link could carry query parameters (for example campaign tags), and on those error paths they would be held in that tab's `sessionStorage`. The mechanism does not send them anywhere, and they are normally cleared when the tab closes. vinext's Pages Router shim (`next/router`) also contains `sessionStorage` scroll-restoration code (`__next`, `__next_scroll_*`). NovaKidz does not import `next/router`, and the runtime probes observed no such calls. There is no localStorage, cookie, cookieStore or IndexedDB use. CI enforces these limits (`child-first-activities` and `framework-storage` tests) and pins vinext 1.4.7, so an upgrade forces re-review. Privacy/legal clearance is required. Do not describe the app as using zero browser storage.
 
 Safeguarding, manual accessibility, privacy/legal, asset-rights and production-operational reviews remain release gates. Any material change to activity wording, translations or safety instructions requires the affected reviews to be repeated. Final release requires a separate explicit owner decision.

@@ -162,7 +162,7 @@ Exit criteria:
 | Digital journey | Existing five interactions still behave as Stage 8 |
 | Offline-first | Caregiver can reach guide without completing digital interaction |
 | Exit/skip | No penalty, loss state, forced answer or forced reflection |
-| Privacy | No local/session storage, account API, child free-text submission or media capture |
+| Privacy | No localStorage, cookies, cookieStore or IndexedDB; no sessionStorage except the documented vinext framework exception (Stage 9B review matrix §5); no account API, child free-text submission or media capture |
 | Locales | EN/ID/AR routes, translation status, Arabic RTL, long-string wrapping |
 | Accessibility | Keyboard, focus, semantic structure, screen readers, zoom/reflow, contrast, touch |
 | Responsive | Small mobile, tablet and desktop |

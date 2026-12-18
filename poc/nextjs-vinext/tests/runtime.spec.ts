@@ -386,6 +386,8 @@ for (const item of [
   test("seed picture sequence is navigable in " + item.locale, async ({ page }) => {
     await page.goto("/" + item.locale + "/play");
     await page.getByRole("button", { name: item.activity }).click();
+    // Stage titles are spoken and shown as pictures to the child; the written titles live in the grown-up zone.
+    await page.locator('[data-zone="grown-up"] > summary').click();
     await expect(page.getByRole("heading", { name: item.first, exact: true })).toBeVisible();
     await page.getByRole("button", { name: item.nextButton }).click();
     await expect(page.getByRole("heading", { name: item.next, exact: true })).toBeVisible();

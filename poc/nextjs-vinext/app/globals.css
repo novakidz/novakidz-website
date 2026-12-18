@@ -765,3 +765,41 @@ body{color:var(--ink);background:radial-gradient(ellipse at 4% 0%,#dff3ff 0,tran
 .beyond-finish-button:hover{filter:brightness(1.08)}
 .beyond-finish-button:focus-visible{outline:3px solid var(--focus,#1b78a5);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.beyond-finish-button{transition:none!important}}
+
+/* Child-first activity screens (educator review, 18 Dec 2026): big pictures, big taps, voice. */
+.activity-heading { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; }
+.voice-toggle { min-height:48px; padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--ink); font:inherit; font-weight:700; }
+.voice-toggle[aria-pressed="false"] { background:#f1ede4; }
+.activity-picker button { min-height:64px; font-size:17px; }
+.child-zone { display:grid; gap:14px; }
+.child-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.child-title h3 { margin:0; }
+.child-zone button { min-width:64px; min-height:64px; font-size:18px; }
+.child-zone .activity-choices,.child-zone .count-apples,.child-zone .seed-step-actions { gap:12px; margin:4px 0; }
+.child-zone .activity-choices button span { font-size:36px; line-height:1; }
+.speak-again { flex:none; width:72px; height:72px; border:2px solid var(--accent); border-radius:50%; background:#eaf4ef; font-size:34px; line-height:1; }
+.child-status { margin:0; color:var(--ink) !important; font-weight:700; font-size:18px; }
+.count-apple span { font-size:44px; }
+.count-answers button { flex-direction:column; font-size:26px; }
+.count-dots { display:block; font-size:14px !important; letter-spacing:3px; color:var(--accent); }
+.garden-preview { display:grid; gap:8px; }
+.garden-preview-label { font-weight:700; }
+.garden-preview ul { font-size:20px; }
+.seed-sequence { min-height:180px; align-content:center; }
+.seed-illustration { font-size:96px; }
+.seed-dots { display:flex; gap:8px; }
+.seed-dots i { width:12px; height:12px; border-radius:50%; background:var(--line); }
+.seed-dots i.is-current { background:var(--accent); }
+.seed-step-actions button { font-size:28px; }
+.kindness-scene { display:flex; justify-content:center; align-items:center; gap:16px; padding:12px; border-radius:18px; background:#f6f3e9; font-size:52px; line-height:1.2; }
+.kindness-blocks { display:inline-block; animation:nk-blocks-fall 1.6s ease-in 0.3s 1 both; }
+@keyframes nk-blocks-fall { 0% { transform:translateY(-18px) rotate(0); } 70% { transform:translateY(6px) rotate(8deg); } 100% { transform:translateY(0) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .kindness-blocks { animation:none; } }
+.grown-up-zone { margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
+.grown-up-zone > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:700; color:var(--ink); }
+.grown-up-body { padding-top:6px; }
+.activity-start-again { min-height:64px; }
+@media(max-width:760px) {
+  .child-zone .activity-choices button,.child-zone .count-apple { min-width:64px; min-height:64px; }
+  .speak-again { width:64px; height:64px; font-size:30px; }
+}
