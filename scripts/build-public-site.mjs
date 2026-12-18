@@ -1,6 +1,6 @@
 // BETA BRANCH (beta/id-en). Option B, 30-day test, owner decision 18 Dec 2026.
 // Builds the public site (from main, plus a privacy page) and a static export of the learning app,
-// English only for now, Play and Parents pages only (no caregiver guides, Admin or Platform).
+// English only for now, Play page only (no Parents, caregiver guides, Admin or Platform; Kindness off).
 // Pages runs this for every branch build; on a non-production branch the result sits behind Access.
 // Merging this to main is a production change and needs the owner's approval.
 import { execSync } from "node:child_process";
@@ -11,9 +11,10 @@ const root = process.cwd();
 const app = path.join(root, "poc", "nextjs-vinext");
 const output = path.join(root, "public-site");
 const LAUNCH_LOCALES = ["en"];
-const LAUNCH_PAGES = ["play", "parents"];
-// Preview builds stay out of search engines. Set NOVAKIDZ_INDEXABLE=1 only for the approved production build.
-const indexable = process.env.NOVAKIDZ_INDEXABLE === "1";
+const LAUNCH_PAGES = ["play"];
+// Only the production build (Cloudflare Pages branch "main") may be indexed; every preview stays noindex.
+// The live home page is indexed today, so a noindex header there would drop it from search results.
+const indexable = process.env.CF_PAGES_BRANCH === "main" || process.env.NOVAKIDZ_INDEXABLE === "1";
 const run = (cmd) => execSync(cmd, { cwd: app, stdio: "inherit" });
 
 rmSync(output, { recursive: true, force: true });

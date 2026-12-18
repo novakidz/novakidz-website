@@ -2,9 +2,9 @@
 // English only, Play + Parents, no caregiver guides, home page card, privacy page.
 import { expect, test } from "@playwright/test";
 
-const bands = { "2-3": ["sound"], "3-4": ["count", "kindness"], "4-5": ["garden", "seed", "kindness"] } as const;
+const bands = { "2-3": ["sound"], "3-4": ["count"], "4-5": ["garden", "seed"] } as const;
 
-test("all five activities open in English from static files only", async ({ page }) => {
+test("the four beta activities open in English from static files only", async ({ page }) => {
   const problems: string[] = [];
   page.on("response", (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
   page.on("request", (r) => {
@@ -25,12 +25,13 @@ test("all five activities open in English from static files only", async ({ page
       seen.add(activity);
     }
   }
-  expect([...seen].sort()).toEqual(["count", "garden", "kindness", "seed", "sound"]);
+  expect([...seen].sort()).toEqual(["count", "garden", "seed", "sound"]);
+  await expect(page.locator('.activity-picker button[data-activity="kindness"]')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
 
 test("removed parts are really gone", async ({ page }) => {
-  for (const path of ["/en/play", "/en/parents"]) {
+  for (const path of ["/en/play"]) {
     await page.goto(path);
     await expect(page.locator(".beyond-screen"), `${path} caregiver guides`).toHaveCount(0);
     await expect(page.getByLabel("Learning language"), `${path} language selector`).toHaveCount(0);
@@ -41,7 +42,7 @@ test("removed parts are really gone", async ({ page }) => {
     await expect(page.locator('footer a[href="/privacy"]'), `${path} privacy link`).toBeVisible();
     await expect(page.locator("body")).not.toContainText(/no (accounts, )?tracking/i);
   }
-  for (const path of ["/en/platform", "/en/admin", "/id/play", "/ar/play", "/runtime-check", "/streaming"]) {
+  for (const path of ["/en/parents", "/en/platform", "/en/admin", "/id/play", "/ar/play", "/runtime-check", "/streaming"]) {
     expect((await page.request.get(path)).status(), path).toBe(404);
   }
 });

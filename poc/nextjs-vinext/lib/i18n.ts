@@ -1,7 +1,7 @@
 export const locales = ["en", "ar", "id"] as const;
 // Beta launch (Option B): English first; Indonesian added after a native-speaker review.
 export const launchLocales = ["en"] as const;
-export const launchEnvironments = ["play", "parents"] as const;
+export const launchEnvironments = ["play"] as const;
 export type Locale = (typeof locales)[number];
 export type Environment = "platform" | "play" | "parents" | "admin";
 

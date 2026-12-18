@@ -317,8 +317,9 @@ const copy = {
 
 const activityOptions: Record<AgeBand, Activity[]> = {
   "2-3": ["sound"],
-  "3-4": ["count", "kindness"],
-  "4-5": ["garden", "seed", "kindness"],
+  // Beta: Kindness removed until its clarity fix is made and checked (owner, 18 Dec).
+  "3-4": ["count"],
+  "4-5": ["garden", "seed"],
 };
 
 const gardenOptions: GardenChoice[] = ["flower", "tree", "sun", "butterfly"];

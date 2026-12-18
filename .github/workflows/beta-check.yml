@@ -27,7 +27,7 @@ jobs:
         run: |
           cd public-site
           find . -type f -not -path './_next/*' -not -path './assets/*' | sed 's#^\./##' | sort > /tmp/actual.txt
-          printf '%s\n' 404.html _headers content/home.json en/parents.html en/parents.txt en/play.html en/play.txt index.html privacy.html robots.txt sitemap.xml | sort > /tmp/expected.txt
+          printf '%s\n' 404.html _headers content/home.json en/play.html en/play.txt index.html privacy.html robots.txt sitemap.xml | sort > /tmp/expected.txt
           diff -u /tmp/expected.txt /tmp/actual.txt
           grep -q 'X-Robots-Tag: noindex' _headers
           echo "total files: $(find . -type f | wc -l)"
