@@ -38,6 +38,7 @@ test("removed parts are really gone", async ({ page }) => {
     const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
     for (const h of hrefs) expect(h, `${path} link`).not.toMatch(/^\/(ar|id)\/|\/(admin|platform)$/);
     await expect(page.locator("a.home-link")).toHaveAttribute("href", "/");
+    await expect(page.locator('footer a[href="/privacy"]'), `${path} privacy link`).toBeVisible();
     await expect(page.locator("body")).not.toContainText(/no (accounts, )?tracking/i);
   }
   for (const path of ["/en/platform", "/en/admin", "/id/play", "/ar/play", "/runtime-check", "/streaming"]) {

@@ -24,7 +24,7 @@ export function EnvironmentShell({ audience, title, description, children, local
       </header>
       <section className="platform-hero"><p className="eyebrow">{audience} · NOVAKIDZ</p><h1>{title}</h1><p className="intro">{description}</p></section>
       <section className="platform-content">{children}</section>
-      <footer className="platform-footer">{copy.footer}</footer>
+      <footer className="platform-footer">{copy.footer} · <a href="/privacy">Privacy</a></footer>
     </main>
   </div>;
 }
